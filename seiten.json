@@ -5,7 +5,9 @@
     "grs/lf2": "LF 2 – Bauwerke erschließen und gründen",
     "fhr": "Fachhochschulreife",
     "fhr/mathe": "Mathematik",
-    "grs/mathe": "Mathematik"
+    "grs/mathe": "Mathematik",
+    "grs/26-1": "Jahrgang 26.1",
+    "grs/26-1/lf3": "LF 3 – Einschalige Baukörper mauern"
   },
   "seiten": [
     {
@@ -53,6 +55,15 @@
       "status": "online",
       "gelistet": true,
       "quelle": "CO GRS\\Mathe GRS26.4\\_Upload-GitHub\\ka1train"
+    },
+    {
+      "pfad": "grs/26-1/lf3/ka-training/",
+      "titel": "LF 3: KA-Training",
+      "fassung": "Lernseite mit Ankreuzfragen und Übungsaufgaben",
+      "stand": "2026-11-30",
+      "status": "online",
+      "gelistet": true,
+      "quelle": "CO GRS\\LF 3 - Einschalige Baukörper mauern\\Lernseite KA-Training LF 3\\_Upload-GitHub"
     }
   ]
 }

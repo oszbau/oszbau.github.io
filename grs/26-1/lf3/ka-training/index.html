@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Tolga Guerdal">
+<meta name="stand" content="2026-11">
+<title>LF 3: KA-Training</title>
+<style>
+:root{--a:#1f2326;--o:#f29100;--g:#eef0f2;--l:#d3d8dc;--r:#b3261e;--t:#4a5057;--gr:#1b6e3c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--a);background:#fff;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;padding:0 0 5.2rem}
+.kopf{background:var(--a);color:#fff;padding:.6rem 1rem;position:sticky;top:0;z-index:5}
+.kopf b{display:block;font-size:1.05rem}
+.kopf nav{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap}
+.kopf nav button{color:#fff;background:none;border:1px solid #fff;border-radius:1rem;padding:.3rem .55rem;font-size:.95rem;min-height:2.4rem}
+.kopf nav button[aria-selected=true]{background:var(--o);border-color:var(--o);color:var(--a);font-weight:700}
+main{max-width:46rem;margin:0 auto;padding:1rem .9rem}
+h1{font-size:1.5rem;line-height:1.2;margin:.6rem 0}
+h2{font-size:1.3rem;line-height:1.25;margin:2.2rem 0 .8rem;padding-top:.6rem;border-top:3px solid var(--o);scroll-margin-top:6.5rem}
+h3{font-size:1.1rem;margin:1.8rem 0 .6rem;scroll-margin-top:6.5rem;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+h3 small{font-weight:400;color:var(--t);font-size:.95rem}
+p{margin:.5rem 0}
+ul,ol{margin:.4rem 0;padding-left:1.3rem}
+li{margin:.3rem 0}
+.kasten{background:var(--g);border-radius:.8rem;padding:.6rem .9rem;margin:.8rem 0}
+.kasten h4{margin:.2rem 0 .3rem;font-size:1rem}
+.teil{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.2rem .6rem;border:1px solid var(--l);border-radius:.8rem;padding:.6rem .7rem;margin:.5rem 0}
+.teil .n{grid-row:span 3;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:700}
+.teil b{line-height:1.3}
+.teil span{font-size:.95rem;color:var(--t)}
+.teil label,.fertig{display:flex;align-items:center;gap:.5rem;font-size:.95rem;min-height:2.4rem}
+input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--o);flex:none}
+details{border:1px solid var(--l);border-radius:.8rem;padding:.2rem .9rem;margin:.8rem 0;background:#fff}
+summary{font-weight:700;padding:.6rem 0;cursor:pointer;min-height:2.4rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.5rem 0 .8rem}
+th,td{border:1px solid var(--l);padding:.3rem .35rem;text-align:left}
+th{background:var(--g)}
+.karte{border:1px solid var(--l);border-radius:.8rem;margin:0 0 1rem;background:#fff;overflow:hidden}
+.karte>header{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--g);font-weight:700}
+.karte>header span{margin-left:auto;font-weight:400;font-size:.95rem}
+.in{padding:.2rem .8rem .8rem}
+.angaben{border:1px solid var(--a);border-radius:.5rem;padding:.4rem .7rem;margin:.6rem 0}
+.angaben b{display:block;font-size:.95rem}
+figure{margin:.6rem -.8rem;padding:0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.95rem;color:var(--t);padding:0 .8rem}
+button{font:inherit;cursor:pointer;color:var(--a)}
+.kn{border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .8rem;min-height:2.75rem}
+.kn.voll{background:var(--a);color:#fff;font-weight:700}
+.reihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
+.tipp{background:var(--g);border-radius:.6rem;padding:.5rem .7rem;margin:.6rem 0 0}
+.lsg{border:2px solid var(--r);color:var(--r);border-radius:.6rem;padding:.5rem .7rem;margin:.6rem 0 0}
+.lsg p{margin:.25rem 0}
+.lsg figure{margin:.4rem -.7rem}
+.pruef{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 1.6rem;gap:.4rem .5rem;align-items:center;margin:.6rem 0 0}
+.pruef label{font-size:.95rem}
+.pruef input{font:inherit;width:100%;padding:.45rem .5rem;border:1px solid var(--a);border-radius:.5rem;min-height:2.6rem}
+.pruef .m{font-weight:700;font-size:1.2rem}
+.gut{color:var(--gr)}.schlecht{color:var(--r)}
+.punkte{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 0;font-size:.95rem}
+select{font:inherit;padding:.4rem .5rem;border:1px solid var(--a);border-radius:.5rem;min-height:2.6rem;background:#fff}
+.opt{display:grid;gap:.4rem;margin:.5rem 0}
+.opt button{text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .7rem;min-height:2.75rem}
+.opt button.gew{border:3px solid var(--a);background:var(--g);font-weight:700}
+.opt button.r{border:2px solid var(--gr);background:#e8f4ec}
+.opt button.f{border:2px solid var(--r);background:#fbeceb}
+.opt button[disabled]{cursor:default;color:var(--a);opacity:1}
+.erkl{font-size:.95rem;margin:.3rem 0 0}
+.fuss{position:fixed;left:0;right:0;bottom:0;background:var(--a);color:#fff;padding:.5rem .9rem;z-index:6}
+.fuss>div{max-width:46rem;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fuss b{font-size:1.05rem}
+.fuss .kn{margin-left:auto;border-color:#fff}
+.fuss .frage{flex-basis:100%;font-size:.95rem}
+.fuss .frage .kn{margin:.3rem .5rem 0 0}
+.klein{font-size:.95rem;color:var(--t)}
+.stern{font-weight:400;font-size:.95rem;border:1px solid var(--a);border-radius:1rem;padding:0 .5rem}
+.rueck{border-radius:.6rem;padding:.5rem .7rem;margin:.6rem 0 0}
+.rueck.gut{border:2px solid var(--gr);background:#e8f4ec}
+.rueck.schlecht{border:2px solid var(--r);background:#fbeceb}
+.wahl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.fertigbox{border:3px solid var(--o);border-radius:.8rem;padding:.7rem .9rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<div class="kopf"><b>LF 3: KA-Training</b>
+<nav role="tablist"><button role="tab" data-reiter="start">Start</button><button role="tab" data-reiter="ankreuzen">Ankreuzen</button><button role="tab" data-reiter="uebung">Übung</button><button role="tab" data-reiter="formeln">Formeln</button></nav></div>
+<main>
+<section class="reiter" id="r-start">
+<h1>KA-Training Lernfeld 3: Einschalige Baukörper mauern</h1>
+<p>Mit dieser Seite bereiten Sie sich auf die Klassenarbeit vor. Im Reiter „Ankreuzen“ wiederholen Sie das Wissen des Lernfelds. Im Reiter „Übung“ bearbeiten Sie die Teile 2 bis 8 an einem neuen Fall.</p>
+
+<h2 id="vor">Vorbereitung</h2>
+<div class="kasten"><h4>Das gilt in der Klassenarbeit</h4>
+<ul>
+<li>Zeit: 80 Minuten. Punkte: 50. Acht Teile; die Reihenfolge ist frei.</li>
+<li>Erlaubt: Tabellenbuch; Taschenrechner; Geodreieck; Stifte.</li>
+<li>Nicht erlaubt: Lehrbuch; Heft; Handy.</li>
+<li>Die Formeln und Tabellenwerte für die Rechnungen stehen auf der letzten Seite der Arbeit. Hier finden Sie sie im Reiter „Formeln“.</li>
+<li>Zu jeder Rechnung gehört der Rechenweg. Zu jedem Ergebnis gehört die Einheit.</li>
+<li>Teil 1 ist zum Ankreuzen: fünf Antworten, genau eine ist richtig.</li>
+<li>Manche Kästen beginnen mit „Rechnen Sie weiter mit diesen Werten“. Diese Werte sind neu. So können Sie weiterrechnen, auch wenn vorher etwas falsch war.</li>
+</ul></div>
+<div class="kasten"><h4>So üben Sie</h4>
+<ol>
+<li><b>Legen Sie</b> Heft, Stift, Taschenrechner, Geodreieck und Tabellenbuch <b>bereit</b>.</li>
+<li>Reiter „Ankreuzen“: <b>Beantworten Sie</b> zehn Fragen. <b>Tippen Sie</b> nach jeder Frage auf „Prüfen“. <b>Lesen Sie</b> die Begründung.</li>
+<li>Reiter „Übung“: <b>Lösen Sie</b> jede Aufgabe zuerst im Heft, mit Rechenweg und Einheit. <b>Tippen Sie</b> erst danach auf „Lösung zeigen“. <b>Tragen Sie</b> Ihre Punkte <b>ein</b>.</li>
+<li><b>Holen Sie</b> sich neue Fragen und neue Zahlen. <b>Wiederholen Sie</b>, bis jeder Teil sitzt.</li>
+</ol>
+<p class="klein">Ihre Antworten und Punkte bleiben nur auf diesem Gerät gespeichert. Niemand sonst sieht sie.</p></div>
+
+<h3>Die acht Teile <small>Haken setzen: Das kann ich.</small></h3>
+<div id="teile"></div>
+<p><b>Üben Sie</b> auch das Nachschlagen im Tabellenbuch: <b>Suchen Sie</b> im Stichwortverzeichnis „Baustoffbedarf (Mauerwerk)“. <b>Suchen Sie</b> auch die Seiten zu Maßordnung, Steinformaten und Mauermörtel.</p>
+
+</section>
+
+<section class="reiter" id="r-formeln" hidden>
+<h2 id="formeln">Formeln und Tabellenwerte</h2>
+<details open><summary>Maße nach der Maßordnung</summary>
+<ul>
+<li>1 Kopf = 12,5&nbsp;cm (Steinbreite 11,5&nbsp;cm und Stoßfuge 1&nbsp;cm)</li>
+<li>Baurichtmaß = Köpfe · 12,5&nbsp;cm</li>
+<li>Außenmaß (beide Enden frei) = Köpfe · 12,5&nbsp;cm − 1&nbsp;cm</li>
+<li>Innenmaß (Öffnung, Raum) = Köpfe · 12,5&nbsp;cm + 1&nbsp;cm</li>
+<li>Anbaumaß (ein Ende angebaut) = Köpfe · 12,5&nbsp;cm</li>
+</ul></details>
+<details><summary>Schichten</summary>
+<ul><li>Schichtzahl = Mauerhöhe : Schichthöhe</li><li>Mauerhöhe = Schichtzahl · Schichthöhe</li></ul>
+<table><tr><th>Format</th><th>DF</th><th>NF</th><th>2&nbsp;DF</th></tr><tr><th>Schichthöhe</th><td>6,25&nbsp;cm</td><td>8,33&nbsp;cm</td><td>12,5&nbsp;cm</td></tr></table></details>
+<details><summary>Mörtel</summary>
+<ul>
+<li>Ausgangsstoffe = Mörtel · Mörtelfaktor</li>
+<li>Mörtelfaktor: 1,6 bei baufeuchtem Sand; 1,4 bei trockenem Sand</li>
+<li>1 Raumteil = Ausgangsstoffe : Summe der Raumteile</li>
+<li>Bestandteil = Zahl im Mischungsverhältnis · 1 Raumteil</li>
+<li>Säcke = Bindemittel : Inhalt von 1 Sack; immer aufrunden</li>
+</ul></details>
+<details><summary>Baustoffbedarf</summary>
+<ul><li>Wandfläche = Länge · Höhe − Öffnungen</li><li>Steine = Wandfläche · Steine je m²; aufrunden</li><li>Mörtel = Wandfläche · Mörtel je m²</li></ul>
+<table><tr><th>Format</th><th>Wanddicke</th><th>Steine je m²</th><th>Mörtel je m²</th></tr>
+<tr><td>NF</td><td>11,5&nbsp;cm</td><td>50</td><td>27&nbsp;l</td></tr><tr><td>NF</td><td>24&nbsp;cm</td><td>100</td><td>70&nbsp;l</td></tr>
+<tr><td>2&nbsp;DF</td><td>11,5&nbsp;cm</td><td>33</td><td>20&nbsp;l</td></tr><tr><td>2&nbsp;DF</td><td>24&nbsp;cm</td><td>66</td><td>55&nbsp;l</td></tr>
+<tr><td>3&nbsp;DF</td><td>17,5&nbsp;cm</td><td>33</td><td>30&nbsp;l</td></tr><tr><td>3&nbsp;DF</td><td>24&nbsp;cm</td><td>44</td><td>50&nbsp;l</td></tr></table></details>
+
+</section>
+
+<section class="reiter" id="r-ankreuzen" hidden>
+<h2>Ankreuzen: zehn Fragen je Runde</h2>
+<p>So ist Teil 1 der Klassenarbeit gebaut: fünf Antworten, genau eine ist richtig. <b>Wählen Sie</b> eine Antwort. <b>Tippen Sie</b> dann auf „Prüfen“.</p>
+<ul>
+<li>Bei einer falschen Antwort lesen Sie, was daran falsch ist. Dann wählen Sie noch einmal.</li>
+<li>Einen Punkt gibt es nur, wenn der erste Versuch stimmt. In der Klassenarbeit haben Sie nur einen Versuch.</li>
+<li>Fragen mit „★ wie in der Prüfung“ sind gebaut wie Fragen der Abschlussprüfung.</li>
+</ul>
+<div class="wahl"><label for="thema">Thema:</label><select id="thema"></select><button class="kn" id="akneu">Neue Fragen</button></div>
+<p class="klein" id="vorrat"></p>
+<div id="runde"></div>
+</section>
+
+<section class="reiter" id="r-uebung" hidden>
+<h2 id="ueben">Übungsarbeit: Aus der Garage wird eine Werkstatt</h2>
+<p><b>Die Lage:</b> Ihre Firma baut eine alte Garage zu einer kleinen Werkstatt um. Innen kommen neue Wände dazu. Am Hof entsteht eine Mauer mit einer Öffnung für das Hoftor. Sie bereiten die Arbeit vor.</p>
+<div id="arbeit"></div>
+
+<h2 id="bilanz">Auswertung</h2>
+<p><b>Vergleichen Sie</b> Ihre Punkte mit den Punkten der Teile. Bei weniger als der Hälfte: <b>Üben Sie</b> diesen Teil noch einmal mit dem Arbeitspaket aus dem Reiter „Start“.</p>
+<table id="tabelle"></table>
+</section>
+</main>
+<div class="fuss"><div><b id="summe"></b><button class="kn" id="neu" hidden>Neue Zahlen</button>
+<div class="frage" id="frage" hidden>Neue Zahlen ziehen? Ihre Punkte dieser Runde werden gelöscht.<br><button class="kn" id="ja">Ja, neue Zahlen</button><button class="kn" id="nein">Nein</button></div></div></div>
+<script>
+/* KA-Training Lernfeld 3: Logik der Uebungsarbeit "Aus der Garage wird eine Werkstatt".
+   Eigener Fall, eigene Texte, eigene Zahlen. Nichts stammt aus der Klassenarbeit.
+   Diese Datei laeuft im Browser (in die Seite eingebettet) und in node (Tests). Autor: Tolga Guerdal. */
+var KT = (function () {
+  'use strict';
+  var NB = ' ';
+
+  /* ---------- Zufall mit Startwert (damit ein Stand wiederhergestellt werden kann) ---------- */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function wahl(r, liste) { return liste[Math.floor(r() * liste.length)]; }
+  function misch(r, liste) {
+    var a = liste.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  /* ---------- Zahlen schreiben ---------- */
+  function de(x, n) { return x.toFixed(n).replace('.', ','); }
+  function knapp(x, max) {                       /* so viele Stellen wie noetig, hoechstens max */
+    var s = x.toFixed(max);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace('.', ',');
+  }
+  function cm(mm) { return knapp(mm / 10, 1) + NB + 'cm'; }
+  function m2(mm) { return de(mm / 1000, mm % 10 ? 3 : 2) + NB + 'm'; }
+  function kette(mm) { return mm < 1000 ? knapp(mm / 10, 1) : de(mm / 1000, mm % 10 ? 3 : 2); }
+  function liter(x) { return knapp(x, 1) + NB + 'l'; }
+  function qm(h) { return de(h / 100, 2) + NB + 'm²'; }            /* h = Hundertstel m² */
+  function pkt(p) { return '[' + knapp(p, 1) + NB + 'P.]'; }
+
+  /* ---------- Wertebereiche ---------- */
+  var BER = {
+    aussen: [12, 13, 14, 16],                    /* Mauerteil 1 der Hofmauer, frei endend: Koepfe */
+    innen: [9, 10, 12, 14],                      /* Oeffnung fuer das Hoftor: Koepfe */
+    anbau: [4, 5, 7, 8],                         /* Mauerteil 2, an die Garage angebaut: Koepfe */
+    dicke: [1, 3],                               /* Dicke der Hofmauer in Koepfen */
+    schicht: [
+      { f: 'NF', sh: 833, h: [1000, 1500, 2000, 2250, 2500] },      /* sh in Hundertstel cm, h in mm */
+      { f: '2' + NB + 'DF', sh: 1250, h: [1000, 1250, 1500, 2000, 2250, 2500] },
+      { f: 'DF', sh: 625, h: [1000, 1250, 1500, 2000] }
+    ],
+    moertel: [180, 220, 240, 260, 280, 360, 380, 420, 440],               /* Liter Moertel in 6.3 */
+    sand: [{ n: 'baufeucht', f: 16 }, { n: 'trocken', f: 14 }],           /* Moertelfaktor mal 10 */
+    mischung: [
+      { text: 'Zement : Sand = 1 : 4', teile: [['Zement', 1], ['Sand', 4]], v: [450, 500, 550, 750, 800, 850] },
+      { text: 'Kalkhydrat : Zement : Sand = 1 : 1 : 6', teile: [['Kalkhydrat', 1], ['Zement', 1], ['Sand', 6]], v: [560, 720, 800, 880, 960] }
+    ],
+    klasse: [
+      { k: 'M' + NB + '1', g: 'I', b: 'Kalk (Kalkmörtel)' },
+      { k: 'M' + NB + '2,5', g: 'II', b: 'Kalk und Zement (Kalkzementmörtel); auch hydraulischer Kalk' },
+      { k: 'M' + NB + '5', g: 'II' + NB + 'a', b: 'Kalk und Zement (Kalkzementmörtel)' }
+    ],
+    wand: [[4240,2500,0,0,2], [4240,2500,0,0,4], [4240,2500,0,2,3], [4240,2500,1,0,4], [4240,2500,1,2,4], [4240,3000,0,0,1], [4240,3000,0,1,3], [4240,3000,0,1,4], [4240,3000,0,2,0], [4240,3000,0,2,2], [4240,3000,0,2,3], [4240,3000,0,2,4], [4240,3000,1,0,1], [4240,3000,1,2,1], [4490,2500,0,0,1], [4490,2500,0,1,3], [4490,2500,1,0,1], [4490,2500,1,0,4], [4490,2500,1,2,3], [4490,3000,0,0,3], [4490,3000,0,0,4], [4490,3000,0,1,2], [4490,3000,0,2,1], [4490,3000,0,2,3], [4490,3000,1,0,0], [4490,3000,1,0,3], [4490,3000,1,2,0], [4490,3000,1,2,4], [4740,2500,0,0,0], [4740,2500,0,2,0], [4740,2500,0,2,2], [4740,2500,0,2,3], [4740,2500,1,0,0], [4740,2500,1,2,1], [4740,3000,0,0,0], [4740,3000,0,0,2], [4740,3000,0,2,2], [4740,3000,0,2,3], [4740,3000,1,0,0], [4740,3000,1,0,4], [4740,3000,1,1,1], [4740,3000,1,1,4], [4990,2500,0,0,0], [4990,2500,0,1,2], [4990,2500,0,1,3], [4990,2500,0,1,4], [4990,2500,0,2,1], [4990,2500,0,2,2], [4990,2500,1,0,2], [4990,2500,1,1,1], [4990,2500,1,1,2], [4990,3000,0,0,2], [4990,3000,0,1,2], [4990,3000,1,0,0], [4990,3000,1,1,3], [4990,3000,1,2,0], [4990,3000,1,2,4], [5490,2500,0,0,1], [5490,2500,0,2,2], [5490,2500,1,0,0], [5490,3000,0,0,2], [5490,3000,0,0,3], [5490,3000,0,1,3], [5490,3000,1,1,1], [5490,3000,1,1,2], [5490,3000,1,2,3], [5740,2500,1,0,0], [5740,2500,1,0,1], [5740,2500,1,0,3], [5740,2500,1,2,2], [5740,3000,0,1,0], [5740,3000,0,1,3], [5740,3000,0,2,0], [5740,3000,0,2,1], [5740,3000,0,2,4], [5740,3000,1,0,2], [6240,2500,0,0,0], [6240,2500,0,0,4], [6240,2500,0,2,0], [6240,2500,0,2,4], [6240,2500,1,0,0], [6240,2500,1,1,0], [6240,2500,1,2,3], [6240,3000,0,0,0], [6240,3000,0,1,2], [6240,3000,0,2,1], [6240,3000,0,2,3], [6240,3000,0,2,4], [6240,3000,1,1,4], [6240,3000,1,2,1]],   /*WAND: Länge mm; Höhe mm; Nr. der Tür; Nr. des Fensters; Nr. des Steins*/
+    tuer: [{ b: 1260, h: 2260 }, { b: 1510, h: 2260 }],                 /* mm */
+    fenster: [{ b: 1260, h: 1260 }, { b: 1510, h: 1260 }, { b: 1760, h: 1260 }],
+    stein: [
+      { f: '2' + NB + 'DF', d: '24' + NB + 'cm', n: 66, m: 55 }, { f: '2' + NB + 'DF', d: '11,5' + NB + 'cm', n: 33, m: 20 },
+      { f: '3' + NB + 'DF', d: '17,5' + NB + 'cm', n: 33, m: 30 }, { f: '3' + NB + 'DF', d: '24' + NB + 'cm', n: 44, m: 50 },
+      { f: 'NF', d: '11,5' + NB + 'cm', n: 50, m: 27 }
+    ],
+    abstand: [40, 45, 50, 60, 65, 70],           /* cm vor der Mauer in 5.3 */
+    k8: {
+      oeffnung: { L: [4000, 5000, 7000], H: [2500, 3250] },
+      saecke: [90, 110, 150, 170, 190],
+      mass: [9, 10, 12, 14],
+      faktor: [200, 250, 350, 450]
+    }
+  };
+
+  /* ---------- Teil 2 und 3: feste Bausteine ---------- */
+  var WAND = {
+    1: { art: 'tragend', grund: 'Außenwand, 24' + NB + 'cm dick; die Decke liegt auf ihr.' },
+    2: { art: 'aussteifend', grund: 'Sie steht rechtwinklig zur tragenden Wand 1 und ist mit ihr im Verband gemauert. So knickt Wand 1 nicht aus.' },
+    3: { art: 'nichttragend', grund: 'nur 11,5' + NB + 'cm dick; sie trennt nur zwei Räume; auf ihr liegt keine Decke.' }
+  };
+  var AUFGABEN = {
+    1: 'Lasten aus der Decke tragen und in den Baugrund leiten; Wind aufnehmen; Wärme dämmen; Schall dämmen',
+    3: 'Räume abgrenzen; Schall dämmen; Wind auf ihrer Fläche aufnehmen und an die tragenden Wände abgeben'
+  };
+  var STEIN = {
+    A: { bez: 'KS 12 – 2,0 – 2' + NB + 'DF', teile: [['KS', 'Kalksand-Vollstein'], ['12', 'Druckfestigkeitsklasse 12 (12' + NB + 'N/mm²)'], ['2,0', 'Rohdichteklasse 2,0 (1' + NB + 'dm³ wiegt bis 2,0' + NB + 'kg)'], ['2' + NB + 'DF', 'Format: 24' + NB + 'cm × 11,5' + NB + 'cm × 11,3' + NB + 'cm']] },
+    B: { bez: 'VHLz 12 – 1,4 – NF', teile: [['VHLz', 'Vormauer-Hochlochziegel'], ['12', 'Druckfestigkeitsklasse 12 (12' + NB + 'N/mm²)'], ['1,4', 'Rohdichteklasse 1,4 (1' + NB + 'dm³ wiegt bis 1,4' + NB + 'kg)'], ['NF', 'Normalformat: 24' + NB + 'cm × 11,5' + NB + 'cm × 7,1' + NB + 'cm']] },
+    C: { bez: 'PP 4 – 0,50 – 499 × 240 × 249' }
+  };
+  var BAUTEIL = [
+    { name: 'Trennwand zwischen Werkstatt und Büro', text: 'In der Werkstatt ist es laut. Im Büro soll es ruhig sein.', stein: 'A', eig: 'Der Kalksandstein ist schwer (Rohdichteklasse 2,0). Schwere Steine dämmen den Schall gut.', bezug: 'Im Büro soll es ruhig sein.' },
+    { name: 'Außenwand des neuen Anbaus', text: 'Der Anbau wird im Winter geheizt. Die Heizkosten sollen niedrig bleiben. Außen kommt Putz auf die Wand.', stein: 'C', eig: 'Porenbeton hat viele Poren und eine geringe Rohdichte (0,50). Er dämmt die Wärme sehr gut.', bezug: 'Der Anbau wird geheizt; der Putz schützt den Stein vor Regen.' },
+    { name: 'Hofmauer', text: 'Sie steht im Freien. Sie bekommt keinen Putz.', stein: 'B', eig: 'Beim Vormauer-Hochlochziegel ist der Frostwiderstand geprüft. Er ist für Sichtmauerwerk gemacht.', bezug: 'Die Mauer steht ohne Putz in Regen und Frost.' }
+  ];
+  var GANG = [
+    'den Stein mit der freien Hand nehmen',
+    'Mörtel für die Stoßfuge an den Stein geben',
+    'Mörtel für die Lagerfuge auftragen und verteilen',
+    'den Stein setzen, an den Nachbarstein schieben und ausrichten',
+    'den herausgequollenen Mörtel mit der Kelle abnehmen'
+  ];
+  var BILD5 = ['Stoßfuge', 'Lagerfuge', 'Kopffläche', 'Lagerfläche'];   /* Ziele der vier Hinweislinien in Bild 3 */
+
+  /* ---------- Werte ziehen ---------- */
+  function ziehe(seed) {
+    var r = rng(seed), W = { seed: seed };
+    W.t2 = { paar: wahl(r, [[1, 2], [1, 3], [2, 3]]), auf: wahl(r, [1, 3]) };
+    W.t3 = { erkl: wahl(r, ['A', 'B']), bauteile: wahl(r, [[0, 1], [0, 2], [1, 2]]) };
+    var sch = wahl(r, BER.schicht);
+    W.t4 = { a: wahl(r, BER.aussen), b: wahl(r, BER.innen), c: wahl(r, BER.anbau), d: wahl(r, BER.dicke), erkl: wahl(r, ['a', 'c']), f: sch.f, sh: sch.sh, h: wahl(r, sch.h) };
+    W.t5 = { buchst: misch(r, [0, 1, 2, 3]), gang: misch(r, [0, 1, 2, 3, 4]), platz: wahl(r, ['abstand', 'abstand', 'seite']), abstand: wahl(r, BER.abstand) };
+    if (W.t5.gang.join('') === '01234') W.t5.gang = [2, 0, 4, 1, 3];
+    var mi = wahl(r, [0, 1]);
+    W.t6 = { ursache: wahl(r, [0, 1]), klasse: wahl(r, [0, 1, 2]), mv: wahl(r, BER.moertel), sand: wahl(r, [0, 1]), mi: mi, v: wahl(r, BER.mischung[mi].v) };
+    var wd = wahl(r, BER.wand);
+    W.t7 = { L: wd[0], H: wd[1], tu: wd[2], fe: wd[3], st: wd[4] };
+    var art = wahl(r, ['oeffnung', 'saecke', 'mass', 'faktor']);
+    W.t8 = { art: art, L: wahl(r, BER.k8.oeffnung.L), H: wahl(r, BER.k8.oeffnung.H), z: wahl(r, BER.k8.saecke), n: wahl(r, BER.k8.mass), v: wahl(r, BER.k8.faktor) };
+    return W;
+  }
+
+  /* ---------- Rechnen (ganze Zahlen, damit nichts durch Gleitkomma verfaelscht wird) ---------- */
+  function hundertstel(mm2) { return Math.floor((mm2 + 5000) / 10000); }    /* mm² -> Hundertstel m², kaufmaennisch */
+  function auf(x100) { return Math.floor((x100 + 99) / 100); }              /* Hundertstel -> ganze Zahl, aufgerundet */
+  function rechne(W) {
+    var R = {};
+    var t = W.t4;
+    R.a = t.a * 125 - 10; R.b = t.b * 125 + 10; R.c = t.c * 125;            /* mm */
+    R.schichtRoh = t.h * 10 / t.sh; R.schichten = Math.round(R.schichtRoh);
+    var s = W.t6, mi = BER.mischung[s.mi];
+    R.faktor = BER.sand[s.sand].f; R.ausgang = s.mv * R.faktor / 10;
+    R.summe = mi.teile.reduce(function (x, y) { return x + y[1]; }, 0);
+    R.rt = s.v / R.summe;
+    R.teile = mi.teile.map(function (y) { return [y[0], y[1], y[1] * R.rt]; });
+    R.zement = R.teile.filter(function (y) { return y[0] === 'Zement'; })[0][2];
+    R.saeckeRoh = R.zement / 20; R.saecke = Math.ceil(R.saeckeRoh - 1e-9);
+    var w = W.t7, tu = BER.tuer[w.tu], fe = BER.fenster[w.fe], st = BER.stein[w.st];
+    R.wandMm2 = w.L * w.H; R.tuMm2 = tu.b * tu.h; R.feMm2 = fe.b * fe.h; R.oeMm2 = R.tuMm2 + R.feMm2;
+    R.aWand = hundertstel(R.wandMm2); R.aTuer = hundertstel(R.tuMm2); R.aFenster = hundertstel(R.feMm2); R.aNetto = R.aWand - R.aTuer - R.aFenster;
+    R.steine100 = R.aNetto * st.n; R.steine = auf(R.steine100);
+    R.moertel100 = R.aNetto * st.m; R.moertel = auf(R.moertel100);
+    R.steineGenau = Math.ceil((R.wandMm2 - R.oeMm2) * st.n / 1e6 - 1e-9);    /* ohne Runden der Flaechen: gilt auch */
+    R.moertelGenau = Math.ceil((R.wandMm2 - R.oeMm2) * st.m / 1e6 - 1e-9);
+    var k = W.t8;
+    if (k.art === 'oeffnung') { R.k8wand = hundertstel(k.L * k.H); R.k8oe = hundertstel(1260 * 1260); R.k8 = R.k8wand - R.k8oe; }
+    if (k.art === 'saecke') { R.k8roh = k.z / 20; R.k8falsch = Math.floor(R.k8roh); R.k8 = Math.ceil(R.k8roh); }
+    if (k.art === 'mass') { R.k8falsch = k.n * 125 - 10; R.k8 = k.n * 125 + 10; }
+    if (k.art === 'faktor') { R.k8 = k.v * 14 / 10; }
+    return R;
+  }
+
+  /* ---------- Texte der Aufgaben und der Loesungen ----------
+     Jede Aufgabe: nr, p (Punkte), text (Absaetze; **fett** = Operator), angaben, bild, tipp, lsg (Zeilen), pruef (Eingabefelder) */
+  function aufgaben(W) {
+    var R = rechne(W), A = [], t, x, i;
+
+    /* Teil 2 */
+    t = W.t2;
+    A.push({ nr: '2.1', teil: 2, p: 2, bild: 'grundriss',
+      angaben: ['Die Decke liegt auf den vier Außenwänden.', 'Wand 2 ist 24' + NB + 'cm dick. Sie ist mit Wand 1 im Verband gemauert.', 'Wand 3 ist 11,5' + NB + 'cm dick.'],
+      text: ['**Ordnen Sie** den Wänden ' + t.paar[0] + ' und ' + t.paar[1] + ' je eine Wandart **zu**: tragend, aussteifend oder nichttragend. **Begründen Sie** mit Bild 1, woran Sie die Wandart erkennen.'],
+      tipp: 'Schauen Sie auf drei Dinge: die Dicke der Wand; ihre Lage; was auf ihr liegt.',
+      lsg: t.paar.map(function (n) { return 'Wand ' + n + ': ' + WAND[n].art + ' ' + pkt(0.5) + '; Begründung: ' + WAND[n].grund + ' ' + pkt(0.5); }) });
+    A.push({ nr: '2.2', teil: 2, p: 1,
+      text: ['Wand ' + t.auf + ' hat mehrere Aufgaben. **Nennen Sie** zwei davon.'],
+      tipp: 'Denken Sie an Lasten, Wind, Wärme, Schall und an die Räume.',
+      lsg: ['Zwei Aufgaben aus dieser Liste, je ' + pkt(0.5) + ': ' + AUFGABEN[t.auf] + '.'] });
+
+    /* Teil 3 */
+    t = W.t3;
+    var st = STEIN[t.erkl];
+    A.push({ nr: '3.1', teil: 3, p: 2,
+      angaben: ['Stein A: ' + STEIN.A.bez, 'Stein B: ' + STEIN.B.bez, 'Stein C: Porenbeton-Planstein ' + STEIN.C.bez],
+      angabenTitel: 'Der Händler hat drei Steine auf Lager.',
+      text: ['**Erklären Sie** bei Stein ' + t.erkl + ' jedes der vier Zeichen der Bezeichnung.'],
+      tipp: 'Die Reihenfolge ist immer gleich: Kurzzeichen; Druckfestigkeitsklasse; Rohdichteklasse; Format.',
+      lsg: st.teile.map(function (y) { return y[0] + ': ' + y[1] + ' ' + pkt(0.5); }) });
+    var bt = t.bauteile.map(function (j) { return BAUTEIL[j]; });
+    A.push({ nr: '3.2', teil: 3, p: 5,
+      angabenTitel: 'Zwei Bauteile der Werkstatt',
+      angaben: bt.map(function (b) { return b.name + ': ' + b.text; }),
+      text: ['**Wählen Sie** für jedes der zwei Bauteile einen Stein aus dem Lager **aus**. **Begründen Sie** Ihre Wahl: Schreiben Sie eine Eigenschaft des Steins auf und was sie für das Bauteil bringt.'],
+      tipp: 'Schwer und dicht: gut gegen Schall. Viele Poren: gut gegen Wärmeverlust. Frost geprüft: gut für Mauern ohne Putz.',
+      lsg: bt.map(function (b) { return b.name + ': Stein ' + b.stein + ' ' + pkt(0.5) + '. ' + b.eig + ' ' + pkt(1) + ' ' + b.bezug + ' ' + pkt(1); }) });
+    A.push({ nr: '3.3', teil: 3, p: 1,
+      text: ['Die Hofmauer steht im Freien und bekommt keinen Putz. **Nennen Sie** einen Stein aus dem Lager, der dafür nicht passt. **Begründen Sie** in einem Satz.'],
+      tipp: 'Welcher Stein braucht Putz als Schutz? Bei welchem Stein ist der Frostwiderstand nicht geprüft?',
+      lsg: ['Stein C ' + pkt(0.5) + ': Porenbeton muss durch Putz vor Regen geschützt werden. ' + pkt(0.5), 'Auch richtig: Stein A. Beim Kalksand-Vollstein KS ist der Frostwiderstand nicht nachgewiesen; das sind nur KS' + NB + 'Vm und KS' + NB + 'Vb.'] });
+
+    /* Teil 4 */
+    t = W.t4;
+    A.push({ nr: '4.1', teil: 4, p: 3, bild: 'entwurf',
+      angabenTitel: 'Im Entwurf der Hofmauer stehen Baurichtmaße in Köpfen.',
+      angaben: ['Maß a, Mauerteil 1 (endet an beiden Seiten frei): ' + t.a + ' Köpfe', 'Maß b, Öffnung für das Hoftor: ' + t.b + ' Köpfe', 'Maß c, Mauerteil 2 (an die Garage angebaut): ' + t.c + ' Köpfe'],
+      text: ['**Bestimmen Sie** für jedes der drei Maße die Maßart. **Berechnen Sie** die Baunennmaße in cm.'],
+      tipp: 'Frei an beiden Enden: Außenmaß. Öffnung zwischen zwei Mauerteilen: Innenmaß. Ein Ende angebaut: Anbaumaß.',
+      lsg: ['a: Außenmaß ' + pkt(0.5) + '; ' + t.a + ' · 12,5' + NB + 'cm − 1' + NB + 'cm = ' + cm(R.a) + ' ' + pkt(0.5),
+        'b: Innenmaß ' + pkt(0.5) + '; ' + t.b + ' · 12,5' + NB + 'cm + 1' + NB + 'cm = ' + cm(R.b) + ' ' + pkt(0.5),
+        'c: Anbaumaß ' + pkt(0.5) + '; ' + t.c + ' · 12,5' + NB + 'cm = ' + cm(R.c) + ' ' + pkt(0.5)],
+      pruef: [{ l: 'a in cm', soll: [R.a / 10] }, { l: 'b in cm', soll: [R.b / 10] }, { l: 'c in cm', soll: [R.c / 10] }] });
+    A.push({ nr: '4.2', teil: 4, p: 1,
+      text: [t.erkl === 'a'
+        ? '**Erklären Sie** mit den Fugen, warum beim Mauerteil 1 vom Baurichtmaß 1' + NB + 'cm abgezogen wird.'
+        : '**Erklären Sie** mit den Fugen, warum beim Mauerteil 2 das Baunennmaß so groß ist wie das Baurichtmaß.'],
+      tipp: 'Zählen Sie: Wie viele Steinbreiten und wie viele Stoßfugen liegen in der Länge?',
+      lsg: [t.erkl === 'a'
+        ? '1 Kopf ist 11,5' + NB + 'cm Stein und 1' + NB + 'cm Stoßfuge. Die Mauer endet an beiden Seiten frei: Nach dem letzten Stein kommt keine Fuge mehr. ' + pkt(0.5) + ' Es gibt eine Fuge weniger als Köpfe: 1' + NB + 'cm weniger. ' + pkt(0.5)
+        : 'Am Ende zur Garage hat die Mauer eine Stoßfuge; am freien Ende hat sie keine. ' + pkt(0.5) + ' So gibt es genau so viele Fugen wie Köpfe: Das Baunennmaß ist so groß wie das Baurichtmaß. ' + pkt(0.5)] });
+    A.push({ nr: '4.3', teil: 4, p: 4, bildLsg: 'kette',
+      text: ['Die Hofmauer wird gezeichnet. Nehmen Sie kariertes Papier, Bleistift und Geodreieck.',
+        'a) **Zeichnen Sie** von oben: den Mauerteil 1, die Öffnung, den Mauerteil 2 und ein Stück der Garage. Maßstab der Zeichnung: 1 Kopf = 1 Kästchen. Dicke der Mauer: ' + (t.d === 1 ? '1 Kopf' : t.d + ' Köpfe') + '.',
+        'b) **Ergänzen Sie** unterhalb der Mauer eine Maßkette mit den drei Baunennmaßen.'],
+      tipp: 'Maßkette: Maßlinie; Maßhilfslinien; an jedem Ende ein kurzer Schrägstrich; die Maßzahl steht über der Linie. Maße unter 1' + NB + 'm in cm, ab 1' + NB + 'm in m.',
+      lsg: ['a) Mauerteil 1: ' + t.a + ' Kästchen; Mauerteil 2: ' + t.c + ' Kästchen ' + pkt(1) + '; Öffnung ' + t.b + ' Kästchen; Dicke ' + t.d + ' Kästchen ' + pkt(1),
+        'b) Maßkette mit Maßlinie, Maßhilfslinien und Schrägstrichen ' + pkt(1) + '; Maßzahlen ' + kette(R.a) + '; ' + kette(R.b) + '; ' + kette(R.c) + ' über der Linie ' + pkt(1)] });
+    A.push({ nr: '4.4', teil: 4, p: 2,
+      angaben: ['Höhe der Hofmauer: ' + m2(t.h), 'Format der Steine: ' + t.f],
+      text: ['**Lesen Sie** die Schichthöhe bei den Formeln **ab**. **Berechnen Sie** die Zahl der Schichten.'],
+      tipp: 'Erst die Höhe in cm umrechnen. Dann: Mauerhöhe : Schichthöhe.',
+      lsg: [t.f + ' hat eine Schichthöhe von ' + de(t.sh / 100, 2) + NB + 'cm; ' + m2(t.h) + ' = ' + cm(t.h) + ' ' + pkt(1),
+        cm(t.h) + ' : ' + de(t.sh / 100, 2) + NB + 'cm ' + ((t.h * 10) % t.sh === 0 ? '= ' + R.schichten : '≈ ' + de(R.schichtRoh, 2)) + '; das sind ' + R.schichten + ' Schichten ' + pkt(1)],
+      pruef: [{ l: 'Schichten', soll: [R.schichten] }] });
+
+    /* Teil 5 */
+    t = W.t5;
+    var B = 'ABCD';
+    A.push({ nr: '5.1', teil: 5, p: 2, bild: 'mauer',
+      text: ['**Benennen Sie** in Bild 3 die vier Teile mit den Buchstaben A, B, C und D.'],
+      tipp: 'Zwei Buchstaben zeigen auf Fugen, zwei auf Flächen des Steins.',
+      lsg: [[0, 1, 2, 3].map(function (j) { return B[j] + ': ' + BILD5[t.buchst[j]] + ' ' + pkt(0.5); }).join('; ')] });
+    var E = 'ABCDE', reihen = [];
+    for (i = 0; i < 5; i++) reihen.push(E[t.gang.indexOf(i)]);
+    A.push({ nr: '5.2', teil: 5, p: 1,
+      angabenTitel: 'Fünf Arbeitsgänge beim Mauern, durcheinander',
+      angaben: t.gang.map(function (g, j) { return E[j] + ': ' + GANG[g]; }),
+      text: ['**Ordnen Sie** die fünf Arbeitsgänge: vom ersten bis zum letzten. **Notieren Sie** die Buchstaben in dieser Reihenfolge.'],
+      tipp: 'Handwerksregel: ein Stein, ein Mörtel. Erst greifen, zuletzt sauber machen.',
+      lsg: ['Reihenfolge: ' + reihen.join('; ') + ' ' + pkt(1) + ' (zwei Nachbarn vertauscht: ' + knapp(0.5, 1) + NB + 'P.)'] });
+    A.push(t.platz === 'abstand'
+      ? { nr: '5.3', teil: 5, p: 1,
+        text: ['Eine Kollegin stellt den Mörtelkübel und den Steinstapel ' + t.abstand + NB + 'cm vor die Mauer. **Prüfen Sie** diesen Abstand. **Nennen Sie** das richtige Maß für den Arbeitsraum.'],
+        tipp: 'Zwischen Mauer und Material brauchen Sie Platz zum Stehen und Drehen.',
+        lsg: [(t.abstand < 60 ? 'Der Abstand ist zu klein.' : 'Der Abstand passt.') + ' ' + pkt(0.5) + ' Richtig ist ein Arbeitsraum von 60' + NB + 'cm bis 70' + NB + 'cm. ' + pkt(0.5)] }
+      : { nr: '5.3', teil: 5, p: 1,
+        text: ['Ein Kollege ist Rechtshänder. Er stapelt die Steine rechts vom Mörtelkasten. **Prüfen Sie** diesen Arbeitsplatz. **Begründen Sie** Ihr Urteil.'],
+        tipp: 'Welche Hand führt die Kelle? Welche Hand greift den Stein?',
+        lsg: ['Das ist falsch: Die Steine gehören links vom Mörtelkasten. ' + pkt(0.5) + ' So greift die linke Hand den Stein und die rechte Hand führt die Kelle. ' + pkt(0.5)] });
+
+    /* Teil 6 */
+    t = W.t6;
+    A.push(t.ursache === 0
+      ? { nr: '6.1', teil: 6, p: 1, text: ['Ein Mörtel bekommt beim Erhärten viele feine Risse. **Nennen Sie** die Ursache.'], tipp: 'Fett oder mager?',
+        lsg: ['zu viel Bindemittel (der Mörtel ist zu fett); er schwindet und reißt ' + pkt(1)] }
+      : { nr: '6.1', teil: 6, p: 1, text: ['Ein Mörtel ist beim Mischen sehr trocken und krümelig. Später ist er nicht fest genug. **Nennen Sie** die Ursache.'], tipp: 'Was macht den Mörtel plastisch?',
+        lsg: ['zu wenig Anmachwasser; die Körner sind nicht ganz mit Bindemittelleim umhüllt ' + pkt(1)] });
+    x = BER.klasse[t.klasse];
+    A.push({ nr: '6.2', teil: 6, p: 2,
+      angaben: ['Für die Innenwände steht im Plan ein Mörtel der Mörtelklasse ' + x.k + '.'],
+      text: ['**Nennen Sie** zu dieser Mörtelklasse die Mörtelgruppe. **Nennen Sie** auch das Bindemittel.'],
+      tipp: 'Fünf Klassen, fünf Gruppen: M' + NB + '1; M' + NB + '2,5; M' + NB + '5; M' + NB + '10; M' + NB + '20 gehören zu I; II; II' + NB + 'a; III; III' + NB + 'a.',
+      lsg: ['Mörtelgruppe ' + x.g + ' ' + pkt(1), 'Bindemittel: ' + x.b + ' ' + pkt(1)] });
+    var sd = BER.sand[t.sand];
+    A.push({ nr: '6.3', teil: 6, p: 1,
+      angaben: ['Mörtel für die Hofmauer: ' + liter(t.mv), 'Der Sand ist ' + sd.n + '.'],
+      text: ['**Lesen Sie** den Mörtelfaktor bei den Formeln **ab**. **Berechnen Sie** das Volumen der Ausgangsstoffe.'],
+      tipp: 'Beim Anmachen wird das Volumen kleiner. Sie brauchen deshalb mehr Ausgangsstoffe als Mörtel.',
+      lsg: ['Mörtelfaktor bei ' + (sd.n === 'trocken' ? 'trockenem' : 'baufeuchtem') + ' Sand: ' + de(sd.f / 10, 1) + '; ' + liter(t.mv) + ' · ' + de(sd.f / 10, 1) + ' = ' + liter(R.ausgang) + ' ' + pkt(1)],
+      pruef: [{ l: 'Ausgangsstoffe in l', soll: [R.ausgang] }] });
+    var mi = BER.mischung[t.mi];
+    A.push({ nr: '6.4 a)', teil: 6, p: 2,
+      angabenTitel: 'Rechnen Sie weiter mit diesen Werten. Sie sind neu.',
+      angaben: ['1 Sack Zement hat 20' + NB + 'l.', 'Ausgangsstoffe: ' + liter(t.v), 'Mischung in Raumteilen: ' + mi.text],
+      text: ['**Berechnen Sie** das Volumen von 1 Raumteil. **Berechnen Sie** dann jeden Bestandteil in Litern.'],
+      tipp: 'Zählen Sie die Raumteile zusammen. Teilen Sie die Ausgangsstoffe durch diese Summe.',
+      lsg: [mi.teile.map(function (y) { return y[1]; }).join(' + ') + ' = ' + R.summe + ' Raumteile; ' + liter(t.v) + ' : ' + R.summe + ' = ' + liter(R.rt) + ' je Raumteil ' + pkt(1),
+        R.teile.map(function (y) { return y[0] + ': ' + y[1] + ' · ' + liter(R.rt) + ' = ' + liter(y[2]); }).join('; ') + ' ' + pkt(1)],
+      pruef: R.teile.map(function (y) { return { l: y[0] + ' in l', soll: [y[2]] }; }) });
+    A.push({ nr: '6.4 b)', teil: 6, p: 1,
+      text: ['**Berechnen Sie** die Zahl der Zementsäcke für die Bestellung. Es gibt nur ganze Säcke.'],
+      tipp: 'Halbe Säcke gibt es nicht. Was machen Sie mit dem Rest?',
+      lsg: [liter(R.zement) + ' : 20' + NB + 'l = ' + knapp(R.saeckeRoh, 2) + (R.saeckeRoh === R.saecke ? '; das sind ' : '; aufgerundet ') + R.saecke + ' Säcke ' + pkt(1)],
+      pruef: [{ l: 'Säcke', soll: [R.saecke] }] });
+    A.push({ nr: '6.5', teil: 6, p: 1,
+      text: ['Ein Kollege mischt Mörtel ohne Handschuhe und ohne Brille. **Begründen Sie**, warum das gefährlich ist. **Nennen Sie** eine Schutzmaßnahme.'],
+      tipp: 'Frischer Mörtel ist eine Lauge.',
+      lsg: ['Frischer Mörtel ist ätzend: Er kann die Haut und die Augen verätzen. ' + pkt(0.5) + ' Schutz: Handschuhe tragen; Schutzbrille tragen; Hautkontakt vermeiden. ' + pkt(0.5)] });
+
+    /* Teil 7 */
+    t = W.t7;
+    var tu = BER.tuer[t.tu], fe = BER.fenster[t.fe], sn = BER.stein[t.st];
+    function genau(mm2) { return knapp(mm2 / 1e6, 6) + NB + 'm²'; }
+    function fl(mm2, h) { return knapp(mm2 / 1e6, 6) === knapp(h / 100, 2) ? qm(h) : genau(mm2) + ' ≈ ' + qm(h); }
+    function bedarf(x100, einheit, erg) { return x100 % 100 === 0 ? erg + NB + einheit : knapp(x100 / 100, 2) + NB + einheit + '; aufgerundet ' + erg + NB + einheit; }
+    A.push({ nr: '7.1', teil: 7, p: 5, bild: 'wand',
+      angabenTitel: 'Eine Wand der Werkstatt mit einer Tür und einem Fenster wird gemauert.',
+      angaben: ['Länge der Wand: ' + m2(t.L), 'Höhe der Wand: ' + m2(t.H), 'Tür: ' + m2(tu.b) + ' breit und ' + m2(tu.h) + ' hoch', 'Fenster: ' + m2(fe.b) + ' breit und ' + m2(fe.h) + ' hoch', 'Format der Steine: ' + sn.f, 'Wanddicke: ' + sn.d],
+      text: ['**Lesen Sie** aus der Tabelle bei den Formeln **ab**, wie viele Steine und wie viel Mörtel 1' + NB + 'm² Wand braucht. **Berechnen Sie** zuerst die Fläche der Wand ohne die Tür und ohne das Fenster. **Berechnen Sie** danach den Bedarf an Steinen und an Mörtel. **Runden Sie** beide Ergebnisse **auf**.'],
+      tipp: 'Vier Schritte: Fläche der Wand; Fläche der Tür und Fläche des Fensters; beide abziehen; mit den Tabellenwerten malnehmen. Flächen auf zwei Stellen nach dem Komma runden.',
+      lsg: ['Tabelle für ' + sn.f + ' und ' + sn.d + ': ' + sn.n + ' Steine je m²; ' + sn.m + NB + 'l Mörtel je m² ' + pkt(1),
+        'Wand: ' + m2(t.L) + ' · ' + m2(t.H) + ' = ' + fl(R.wandMm2, R.aWand),
+        'Tür: ' + m2(tu.b) + ' · ' + m2(tu.h) + ' = ' + fl(R.tuMm2, R.aTuer) + '; Fenster: ' + m2(fe.b) + ' · ' + m2(fe.h) + ' = ' + fl(R.feMm2, R.aFenster) + ' ' + pkt(1),
+        'Wand ohne Öffnungen: ' + qm(R.aWand) + ' − ' + qm(R.aTuer) + ' − ' + qm(R.aFenster) + ' = ' + qm(R.aNetto) + ' ' + pkt(1),
+        'Steine: ' + qm(R.aNetto) + ' · ' + sn.n + ' Steine/m² = ' + bedarf(R.steine100, 'Steine', R.steine) + ' ' + pkt(1),
+        'Mörtel: ' + qm(R.aNetto) + ' · ' + sn.m + NB + 'l/m² = ' + bedarf(R.moertel100, 'l', R.moertel) + ' ' + pkt(1)],
+      pruef: [{ l: 'Fläche in m²', soll: [R.aNetto / 100] }, { l: 'Steine', soll: [R.steine, R.steineGenau] }, { l: 'Mörtel in l', soll: [R.moertel, R.moertelGenau] }] });
+
+    /* Teil 8 */
+    t = W.t8;
+    if (t.art === 'oeffnung') A.push({ nr: '8.1', teil: 8, p: 2,
+      angabenTitel: 'Die Rechnung einer Kollegin',
+      angaben: ['Eine Wand ist ' + m2(t.L) + ' lang und ' + m2(t.H) + ' hoch. Sie hat ein Fenster: ' + m2(1260) + ' breit und ' + m2(1260) + ' hoch.', 'Die Kollegin rechnet: ' + m2(t.L) + ' · ' + m2(t.H) + ' = ' + qm(R.k8wand) + '. Mit dieser Fläche bestellt sie die Steine.'],
+      text: ['**Nennen Sie** den Fehler in dieser Rechnung. **Berechnen Sie** dann die richtige Fläche.'],
+      tipp: 'Wo werden keine Steine gebraucht?',
+      lsg: ['Fehler: Das Fenster ist nicht abgezogen. ' + pkt(1), 'Fenster: ' + m2(1260) + ' · ' + m2(1260) + ' ≈ ' + qm(R.k8oe) + '; ' + qm(R.k8wand) + ' − ' + qm(R.k8oe) + ' = ' + qm(R.k8) + ' ' + pkt(1)],
+      pruef: [{ l: 'Fläche in m²', soll: [R.k8 / 100] }] });
+    if (t.art === 'saecke') A.push({ nr: '8.1', teil: 8, p: 2,
+      angabenTitel: 'Die Rechnung eines Kollegen',
+      angaben: ['Für den Mörtel werden ' + liter(t.z) + ' Zement gebraucht. 1 Sack hat 20' + NB + 'l.', 'Der Kollege rechnet: ' + liter(t.z) + ' : 20' + NB + 'l = ' + knapp(R.k8roh, 1) + '. Er bestellt ' + R.k8falsch + ' Säcke.'],
+      text: ['**Nennen Sie** den Fehler in dieser Bestellung. **Nennen Sie** dann die richtige Zahl der Säcke.'],
+      tipp: 'Reicht der Zement?',
+      lsg: ['Fehler: Er hat abgerundet. Dann fehlt Zement. ' + pkt(1), 'Säcke immer aufrunden: ' + R.k8 + ' Säcke ' + pkt(1)],
+      pruef: [{ l: 'Säcke', soll: [R.k8] }] });
+    if (t.art === 'mass') A.push({ nr: '8.1', teil: 8, p: 2,
+      angabenTitel: 'Die Rechnung eines Kollegen',
+      angaben: ['Eine Türöffnung zwischen zwei Mauerteilen ist im Entwurf ' + t.n + ' Köpfe breit.', 'Der Kollege rechnet: ' + t.n + ' · 12,5' + NB + 'cm − 1' + NB + 'cm = ' + cm(R.k8falsch) + '.'],
+      text: ['**Nennen Sie** den Fehler in dieser Rechnung. **Berechnen Sie** dann das richtige Baunennmaß.'],
+      tipp: 'Welche Maßart hat eine Öffnung?',
+      lsg: ['Fehler: Eine Öffnung ist ein Innenmaß. Er hat wie bei einem Außenmaß 1' + NB + 'cm abgezogen. ' + pkt(1), 'Richtig: ' + t.n + ' · 12,5' + NB + 'cm + 1' + NB + 'cm = ' + cm(R.k8) + ' ' + pkt(1)],
+      pruef: [{ l: 'Maß in cm', soll: [R.k8 / 10] }] });
+    if (t.art === 'faktor') A.push({ nr: '8.1', teil: 8, p: 2,
+      angabenTitel: 'Die Bestellung einer Kollegin',
+      angaben: ['Für eine Wand werden ' + liter(t.v) + ' Mörtel gebraucht. Der Sand ist trocken.', 'Die Kollegin misst ab: Sand und Bindemittel, zusammen ' + liter(t.v) + '.'],
+      text: ['**Nennen Sie** den Fehler in dieser Bestellung. **Berechnen Sie** dann, wie viele Liter Ausgangsstoffe wirklich nötig sind.'],
+      tipp: 'Was passiert mit dem Volumen, wenn Wasser dazukommt?',
+      lsg: ['Fehler: Sie hat ohne Mörtelfaktor gerechnet. Beim Anmachen wird das Volumen kleiner. ' + pkt(1), 'Richtig: ' + liter(t.v) + ' · 1,4 = ' + liter(R.k8) + ' ' + pkt(1)],
+      pruef: [{ l: 'Ausgangsstoffe in l', soll: [R.k8] }] });
+    return A;
+  }
+
+  var TEILE = [
+    { n: 1, t: 'Ankreuzen', p: 10 }, { n: 2, t: 'Die Wände der Werkstatt', p: 3 }, { n: 3, t: 'Die Steine', p: 8 },
+    { n: 4, t: 'Die Maße der Hofmauer', p: 10 }, { n: 5, t: 'Das Mauern', p: 4 }, { n: 6, t: 'Der Mörtel', p: 8 },
+    { n: 7, t: 'Der Baustoffbedarf', p: 5 }, { n: 8, t: 'Kontrollieren', p: 2 }
+  ];
+
+  return { BER: BER, TEILE: TEILE, BILD5: BILD5, ziehe: ziehe, rechne: rechne, aufgaben: aufgaben, kette: kette, cm: cm, m2: m2, de: de, knapp: knapp, NB: NB };
+})();
+if (typeof module !== 'undefined') module.exports = KT;
+
+/* KA-Training Lernfeld 3: Fragenvorrat zum Ankreuzen (Reiter "Ankreuzen").
+   Jede Frage: fünf Antworten, genau eine ist richtig; zu jeder falschen Antwort steht, was daran falsch ist.
+   Eigene Formulierungen. Fragen mit p = 1 sind nach Themen und Form der Abschlussprüfung (gebundene Aufgaben) gebaut, nicht abgeschrieben.
+   Belege: Lehrbuch "Lernfeld Bautechnik Grundstufe", S. 84 bis 117, und die Arbeitsblätter der Klasse. Autor: Tolga Guerdal. */
+var AK = (function () {
+  'use strict';
+  var NB = ' ';
+  function nb(s) {
+    return s.replace(/(\d) (cm|mm|m²|m³|dm³|kg\/dm³|N\/mm²|kg|°C|m|l|%|DF|Köpfe|Kopf|Schichten|Steine|Säcke)(?![A-Za-zäöü])/g, '$1' + NB + '$2')
+      .replace(/S\. (\d)/g, 'S.' + NB + '$1').replace(/\bM (\d)/g, 'M' + NB + '$1').replace(/\bII a\b/g, 'II' + NB + 'a').replace(/\bIII a\b/g, 'III' + NB + 'a')
+      .replace(/(\d) : (\d)/g, '$1' + NB + ':' + NB + '$2');
+  }
+  var F = [];
+  /* id; Thema; p (1 = wie in der Prüfung); Frage; richtige Antwort; Begründung; vier falsche Antworten je mit Grund */
+  function Q(id, t, p, f, r, b, falsch) {
+    F.push({ id: id, t: t, p: p, f: nb(f), o: [[nb(r), nb(b)]].concat(falsch.map(function (x) { return [nb(x[0]), nb(x[1])]; })) });
+  }
+  var THEMEN = [['W', 'Wände'], ['S', 'Steine'], ['M', 'Maße'], ['A', 'Mauern'], ['O', 'Mörtel'], ['B', 'Baustoffbedarf']];
+
+  /* ---------------- Wände ---------------- */
+  Q('W01', 'W', 0, 'Welche Wand trennt nur Räume und trägt keine Decke?', 'die nichttragende Wand', 'Nichttragende Wände grenzen Räume ab. Sie tragen nur ihr eigenes Gewicht. Buch S. 84.',
+    [['die tragende Wand', 'Sie trägt Decke oder Dach und leitet die Lasten in den Baugrund.'], ['die aussteifende Wand', 'Sie stützt eine tragende Wand gegen das Ausknicken.'], ['die Brandwand', 'Sie soll Feuer aufhalten.'], ['die Stützwand', 'Sie stützt Erdreich, zum Beispiel an einem Hang.']]);
+  Q('W02', 'W', 0, 'Wie dick ist eine nichttragende Wand aus Mauerwerk mindestens?', '11,5 cm', 'Mindestdicke 11,5 cm: eine Steinbreite. Buch S. 84.',
+    [['5,2 cm', 'Das ist die Höhe eines Steins im Format DF.'], ['7,1 cm', 'Das ist die Höhe eines Steins im Format NF.'], ['17,5 cm', 'So dick muss sie nicht sein. 17,5 cm ist die Breite eines Steins 3 DF.'], ['24 cm', '24 cm braucht in der Regel eine tragende Wand.']]);
+  Q('W03', 'W', 0, 'Welche Aufgabe hat eine Brandwand?', 'Sie verhindert, dass Feuer auf das Nachbargebäude übergreift.', 'Brandwände halten Feuer auf. Sie sind mindestens 24 cm dick. Buch S. 84.',
+    [['Sie trägt nur ihr eigenes Gewicht.', 'Das gilt für die nichttragende Wand.'], ['Sie hält vor allem den Wind ab.', 'Wind nehmen alle Außenwände auf. Das ist nicht die besondere Aufgabe der Brandwand.'], ['Sie dämmt den Schall zwischen zwei Zimmern.', 'Das macht eine Trennwand.'], ['Sie steift das Dach aus.', 'Mit der Aussteifung hat die Brandwand nichts zu tun.']]);
+  Q('W04', 'W', 0, 'Welche Aufgabe hat eine aussteifende Wand?', 'Sie verhindert, dass eine tragende Wand ausknickt.', 'Sie steht rechtwinklig zur tragenden Wand und ist mit ihr im Verband gemauert. Buch S. 84.',
+    [['Sie trägt allein das Dach.', 'Das Dach liegt auf den tragenden Wänden.'], ['Sie trennt nur zwei Räume.', 'Das ist die nichttragende Wand.'], ['Sie hält Feuer vom Nachbarn fern.', 'Das ist die Brandwand.'], ['Sie hält das Grundwasser ab.', 'Gegen Wasser hilft eine Abdichtung, keine Wandart.']]);
+  Q('W05', 'W', 0, 'Welche Wand leitet die Lasten aus Decke und Dach in den Baugrund?', 'die tragende Wand', 'Tragende Wände nehmen senkrechte Lasten auf und leiten sie in den Baugrund. Buch S. 84.',
+    [['die nichttragende Wand', 'Sie trägt nur ihr eigenes Gewicht.'], ['die leichte Trennwand', 'Sie ist eine nichttragende Wand.'], ['die Brüstung', 'Eine Brüstung ist nur das Wandstück unter einem Fenster.'], ['die Vorsatzschale', 'Sie steht vor einer Wand und trägt keine Decke.']]);
+  Q('W06', 'W', 0, 'Wie dick ist eine tragende Wand in der Regel mindestens?', '24 cm', 'In der Regel 24 cm. Mit bestimmten Steinen, zum Beispiel Kalksandstein, sind bei einschaligen Außenwänden 17,5 cm möglich. Buch S. 84.',
+    [['11,5 cm', 'Das reicht nur für nichttragende Wände.'], ['17,5 cm', 'Das geht nur mit bestimmten Steinen. Die Regel ist dicker.'], ['36,5 cm', 'So dick muss sie nicht sein.'], ['49 cm', 'So dick muss sie nicht sein.']]);
+  Q('W07', 'W', 0, 'Wie ist eine aussteifende Wand mit der tragenden Wand verbunden?', 'Sie ist mit ihr im Verband gemauert.', 'Nur der feste Verband überträgt die Kräfte. Buch S. 84.',
+    [['Sie steht mit einer offenen Fuge davor.', 'Ohne feste Verbindung kann sie die tragende Wand nicht halten.'], ['Sie ist nur angeklebt.', 'Kleben reicht nicht: Die Wände werden im Verband gemauert.'], ['Sie ist mit Holzleisten befestigt.', 'Holzleisten übertragen diese Kräfte nicht.'], ['Sie berührt die tragende Wand nicht.', 'Dann kann sie nichts aussteifen.']]);
+  Q('W08', 'W', 0, 'Wie dick muss eine Brandwand mindestens sein?', '24 cm', 'Brandwände müssen mindestens 24 cm dick sein. Buch S. 84.',
+    [['11,5 cm', 'Das ist die Mindestdicke der nichttragenden Wand.'], ['17,5 cm', '17,5 cm je Schale gilt nur für zweischalige Brandwände bei Einfamilienhäusern.'], ['30 cm', 'So dick muss sie nicht sein.'], ['36,5 cm', 'So dick muss sie nicht sein.']]);
+  Q('W09', 'W', 0, 'Warum sind Außenwände meist dicker als 24 cm?', 'wegen des Wärmeschutzes und des Schallschutzes', 'Aus diesen Gründen sind Außenwände im Allgemeinen mindestens 30 cm dick. Buch S. 84.',
+    [['wegen der Standsicherheit', 'Für die Standsicherheit reichen in der Regel 24 cm.'], ['wegen des Brandschutzes', 'Für eine Brandwand reichen 24 cm.'], ['weil es keine schmaleren Steine gibt', 'Es gibt Steine mit 11,5 cm und 17,5 cm Breite.'], ['wegen des Aussehens', 'Die Dicke sieht man der Wand von außen nicht an.']]);
+  Q('W10', 'W', 0, 'Welche Last nimmt eine Außenwand außer den senkrechten Lasten auf?', 'die waagerechte Last aus dem Wind', 'Tragende Wände müssen auch waagerechte Lasten wie Windlasten aufnehmen. Buch S. 84.',
+    [['keine weitere Last', 'Auf eine Außenwand drückt auch der Wind.'], ['die Last der Möbel', 'Möbel belasten die Decke; das ist eine senkrechte Last.'], ['die Last aus dem Verkehr auf der Straße', 'Der Verkehr belastet die Straße, nicht die Hauswand.'], ['die Last der Fenster', 'Gemeint ist eine Last von der Seite; Fenster sind leicht.']]);
+
+  /* ---------------- Steine ---------------- */
+  Q('S01', 'S', 0, 'Welcher Mauerstein wird nicht gebrannt, sondern unter Dampfdruck gehärtet?', 'der Kalksandstein', 'Kalksandsteine sind ungebrannte Steine. Sie härten unter Dampfdruck. Buch S. 89.',
+    [['der Vollziegel', 'Ziegel werden im Tunnelofen gebrannt.'], ['der Hochlochziegel', 'Ziegel werden im Tunnelofen gebrannt.'], ['der Vollklinker', 'Klinker werden sogar bis zur Sinterung gebrannt.'], ['der Vormauer-Hochlochziegel', 'Auch er ist ein gebrannter Ziegel.']]);
+  Q('S02', 'S', 0, 'Wofür steht das Kurzzeichen HLz?', 'Hochlochziegel', 'HLz = Hochlochziegel. Buch S. 87.',
+    [['Hohlblockstein', 'Hohlblöcke aus Leichtbeton haben das Kurzzeichen Hbl.'], ['Handformziegel', 'Handformziegel haben kein Kurzzeichen.'], ['Hochlochklinker', 'Der Hochlochklinker heißt KHLz.'], ['Vollstein aus Leichtbeton', 'Der Vollstein aus Leichtbeton heißt V.']]);
+  Q('S03', 'S', 1, 'Welches Kurzzeichen hat ein Vollklinker?', 'KMz', 'KMz = Vollklinker. Buch S. 87.',
+    [['KS', 'KS ist der Kalksand-Vollstein.'], ['Mz', 'Mz ist der Vollziegel.'], ['KHLz', 'KHLz ist der Hochlochklinker.'], ['VHLz', 'VHLz ist der Vormauer-Hochlochziegel.']]);
+  Q('S04', 'S', 0, 'Wie hoch ist ein Mauerstein im Format 2 DF?', '11,3 cm', '2 DF: 24 cm lang, 11,5 cm breit, 11,3 cm hoch. Buch S. 85.',
+    [['7,1 cm', 'Das ist die Höhe beim Format NF.'], ['12,5 cm', 'Das ist die Schichthöhe: Stein und Lagerfuge zusammen.'], ['17,5 cm', 'Das ist die Breite eines Steins 3 DF.'], ['24 cm', 'Das ist die Länge des Steins.']]);
+  Q('S05', 'S', 0, 'Wie lang und wie breit ist ein Mauerstein im Normalformat (NF)?', '24 cm und 11,5 cm', 'NF: 24 cm lang, 11,5 cm breit, 7,1 cm hoch. Buch S. 85.',
+    [['24 cm und 17,5 cm', '17,5 cm breit ist das Format 3 DF.'], ['25 cm und 12,5 cm', 'Das sind Baurichtmaße: Stein und Fuge zusammen.'], ['30 cm und 24 cm', 'Das ist ein Mittelformat, zum Beispiel 5 DF.'], ['11,5 cm und 7,1 cm', 'Das sind Breite und Höhe, nicht Länge und Breite.']]);
+  Q('S06', 'S', 0, 'Ein Stein heißt „HLz 12 – 1,2 – 2 DF“. Was bedeutet die Zahl 12?', 'die Druckfestigkeitsklasse', 'Nach dem Kurzzeichen steht die Druckfestigkeitsklasse, dann die Rohdichteklasse, dann das Format. Buch S. 88.',
+    [['die Rohdichteklasse', 'Die Rohdichteklasse ist die zweite Zahl: 1,2.'], ['die Höhe in cm', 'Die Höhe steckt im Format 2 DF: 11,3 cm.'], ['die Zahl der Löcher', 'Die Zahl der Löcher steht nicht in der Bezeichnung.'], ['die Länge in cm', 'Die Länge steckt im Format: 24 cm.']]);
+  Q('S07', 'S', 0, 'Welcher Mauerstein lässt sich leicht sägen und dämmt die Wärme sehr gut?', 'der Porenbetonstein', 'Porenbeton hat eine geringe Rohdichte. Er dämmt gut und ist leicht zu bearbeiten. Buch S. 92.',
+    [['der Vollklinker', 'Klinker ist hart und schwer; er dämmt schlecht.'], ['der Kalksand-Vollstein', 'Er ist schwer: gut für den Schallschutz, schlecht für die Wärmedämmung.'], ['der Vollziegel', 'Er ist schwerer und dämmt weniger.'], ['der Vormauerstein aus Normalbeton', 'Normalbeton ist schwer und dämmt schlecht.']]);
+  Q('S08', 'S', 1, 'Welches Format hat ein Stein mit den Maßen 24 cm × 11,5 cm × 7,1 cm?', 'NF', 'Das Normalformat ist 7,1 cm hoch. Buch S. 85.',
+    [['DF', 'DF ist nur 5,2 cm hoch.'], ['2 DF', '2 DF ist 11,3 cm hoch.'], ['3 DF', '3 DF ist 17,5 cm breit und 11,3 cm hoch.'], ['4 DF', '4 DF ist 24 cm breit und 11,3 cm hoch.']]);
+  Q('S09', 'S', 0, 'Welches Kurzzeichen hat ein Kalksand-Lochstein?', 'KS L', 'Das L steht für Lochstein. Buch S. 89.',
+    [['KS', 'KS ist der Vollstein ohne Lochung.'], ['KS P', 'KS P ist der Planstein für Dünnbettmörtel.'], ['KS Vb', 'KS Vb ist der Verblender.'], ['HLz', 'HLz ist ein Ziegel: der Hochlochziegel.']]);
+  Q('S10', 'S', 0, 'Ein Stein hat die Rohdichteklasse 0,8. Was bedeutet das?', '1 dm³ des Steins wiegt höchstens 0,8 kg.', 'Die Klasse nennt die obere Grenze der Rohdichte in kg/dm³. Buch S. 88.',
+    [['Er hält 0,8 N/mm² Druck aus.', 'Das wäre die Druckfestigkeit; sie steht als erste Zahl in der Bezeichnung.'], ['Er ist 0,8 dm hoch.', 'Die Höhe steckt im Format.'], ['0,8 % des Steins sind Löcher.', 'Die Lochung wird so nicht angegeben.'], ['Er nimmt 0,8 l Wasser auf.', 'Die Wasseraufnahme steht nicht in der Bezeichnung.']]);
+  Q('S11', 'S', 0, 'Was bedeutet die Druckfestigkeitsklasse 20?', 'Der Stein hält mindestens 20 N/mm² Druck aus.', 'Die Druckfestigkeitsklasse nennt die Druckfestigkeit in N/mm². Buch S. 88.',
+    [['Der Stein wiegt 20 kg.', 'Das Gewicht hängt von Rohdichte und Format ab.'], ['Der Stein ist 20 cm lang.', 'Die Länge steckt im Format.'], ['Der Stein hat 20 Löcher.', 'Die Zahl der Löcher steht nicht in der Bezeichnung.'], ['Der Stein hält 20 Jahre.', 'Über die Lebensdauer sagt die Zahl nichts.']]);
+  Q('S12', 'S', 0, 'In welcher Reihenfolge steht die Bezeichnung eines Mauersteins?', 'Kurzzeichen; Druckfestigkeitsklasse; Rohdichteklasse; Format', 'Beispiel aus dem Buch: HLz 12 – 1,2 – 2 DF. Buch S. 88.',
+    [['Format; Kurzzeichen; Rohdichteklasse; Druckfestigkeitsklasse', 'Das Format steht am Ende.'], ['Kurzzeichen; Rohdichteklasse; Druckfestigkeitsklasse; Format', 'Die Druckfestigkeitsklasse steht vor der Rohdichteklasse.'], ['Kurzzeichen; Format; Druckfestigkeitsklasse; Rohdichteklasse', 'Das Format steht am Ende.'], ['Druckfestigkeitsklasse; Kurzzeichen; Format; Rohdichteklasse', 'Die Bezeichnung beginnt mit dem Kurzzeichen.']]);
+  Q('S13', 'S', 1, 'Warum ist ein Klinker besonders fest und nimmt kaum Wasser auf?', 'Er wird bis zur Sinterung gebrannt.', 'Durch die hohe Brenntemperatur wird der Stein sehr dicht. Buch S. 87.',
+    [['Er trocknet nur an der Luft.', 'Luftgetrocknete Steine sind nicht wasserfest.'], ['Er härtet unter Dampfdruck.', 'So entstehen Kalksandsteine und Porenbeton.'], ['Er enthält viel Zement.', 'Klinker bestehen aus Ton, nicht aus Zement.'], ['Er wird mit einem Treibmittel aufgebläht.', 'So entsteht Porenbeton.']]);
+  Q('S14', 'S', 0, 'Welche Eigenschaft braucht ein Stein für eine Mauer im Freien, die nicht verputzt wird?', 'Er muss frostbeständig sein.', 'Ohne Putz treffen Regen und Frost direkt auf den Stein. Dafür gibt es Vormauerziegel, Klinker und Kalksandsteine mit Frostnachweis. Buch S. 87 und 89.',
+    [['Er muss die Wärme gut dämmen.', 'Eine freistehende Mauer umschließt keinen beheizten Raum.'], ['Er muss eine geringe Rohdichte haben.', 'Leichte Steine nehmen oft viel Wasser auf; das hilft hier nicht.'], ['Er muss große Lochkammern haben.', 'Löcher verbessern die Dämmung, nicht den Schutz vor Frost.'], ['Er muss ein großes Format haben.', 'Das Format hat mit dem Frost nichts zu tun.']]);
+  Q('S15', 'S', 0, 'Wodurch dämmt ein Hochlochziegel die Wärme besser als ein Vollziegel?', 'durch die Lochung: Sie senkt die Rohdichte.', 'Die Lochung erhöht die Wärmedämmung und verringert die Rohdichte. Buch S. 87.',
+    [['durch eine höhere Rohdichte', 'Umgekehrt: Je geringer die Rohdichte, desto besser die Dämmung.'], ['durch die rote Farbe', 'Die Farbe hat mit der Dämmung nichts zu tun.'], ['durch den härteren Brand', 'Hart gebrannte Steine sind dichter und dämmen schlechter.'], ['durch dickere Fugen', 'Mörtelfugen dämmen schlecht.']]);
+  Q('S16', 'S', 0, 'Aus welchen Rohstoffen werden Kalksandsteine hergestellt?', 'aus Kalk und Quarzsand', 'Branntkalk und Quarzsand werden mit Wasser gemischt, gepresst und unter Dampfdruck gehärtet. Buch S. 89.',
+    [['aus Ton und Lehm', 'Daraus werden Mauerziegel.'], ['aus Zement und Bims', 'Daraus werden Steine aus Leichtbeton.'], ['aus Gips und Sand', 'Gips ist kein Rohstoff für Mauersteine.'], ['aus Zement und Kies', 'Daraus werden Steine aus Normalbeton.']]);
+  Q('S17', 'S', 0, 'Aus welchen Rohstoffen werden Mauerziegel hergestellt?', 'aus Ton und Lehm', 'Ton und Lehm werden geformt, getrocknet und gebrannt. Buch S. 86.',
+    [['aus Kalk und Quarzsand', 'Daraus werden Kalksandsteine.'], ['aus Zement und Kies', 'Daraus werden Steine aus Normalbeton.'], ['aus Zement und Bims', 'Daraus werden Steine aus Leichtbeton.'], ['aus Gips', 'Gips ist kein Rohstoff für Mauersteine.']]);
+  Q('S18', 'S', 0, 'Was macht den Porenbeton so leicht?', 'Ein Treibmittel bläht den Beton auf: Es entstehen viele kleine Poren.', 'Aluminiumpulver bildet ein Treibgas. Buch S. 91.',
+    [['Er hat große Löcher wie ein Hochlochziegel.', 'Porenbetonsteine sind ungelochte Vollsteine.'], ['Er enthält Holzspäne.', 'Porenbeton besteht aus Quarzsand, Zement, Kalk und Wasser.'], ['Er ist innen hohl.', 'Er ist ein Vollstein mit feinen Poren.'], ['Er wird nur leicht gepresst.', 'Porenbeton wird gegossen und geschnitten, nicht gepresst.']]);
+  Q('S19', 'S', 0, 'Welcher Stein speichert Wärme besonders gut?', 'der Kalksand-Vollstein', 'Kalksandsteine sind schwer. Sie haben gute Werte für die Wärmespeicherung. Buch S. 90.',
+    [['der Porenbeton-Planstein', 'Er ist leicht: Er dämmt gut, speichert aber wenig Wärme.'], ['der Hohlblock aus Leichtbeton', 'Er ist leicht: Er dämmt gut, speichert aber wenig Wärme.'], ['der Wärmedämmziegel', 'Er ist auf Dämmung ausgelegt, nicht auf Speicherung.'], ['der Hochlochziegel mit Rohdichteklasse 0,8', 'Mit dieser geringen Rohdichte speichert er weniger Wärme als ein schwerer Stein.']]);
+  Q('S20', 'S', 0, 'Wofür stehen die Buchstaben DF bei einem Steinformat?', 'Dünnformat', 'Das Dünnformat ist das Grundformat. Andere Formate sind Vielfache davon: 2 DF, 3 DF. Buch S. 85.',
+    [['Doppelformat', 'Das doppelte Format heißt 2 DF.'], ['Dickformat', 'Diese Bezeichnung gibt es nicht.'], ['Dreifachformat', 'Das dreifache Format heißt 3 DF.'], ['Dämmformat', 'Diese Bezeichnung gibt es nicht.']]);
+  Q('S21', 'S', 0, 'Welche Formate sind Kleinformate?', 'DF, NF und 2 DF', 'Kleinformate sind Einhandsteine. Buch S. 85.',
+    [['3 DF bis 6 DF', 'Das sind Mittelformate.'], ['8 DF bis 20 DF', 'Das sind Großformate.'], ['nur DF', 'Auch NF und 2 DF sind Kleinformate.'], ['alle Plansteine', 'Plansteine sind meist großformatig.']]);
+  Q('S22', 'S', 0, 'Wie viele Schichten im Format DF sind so hoch wie eine Schicht im Format 2 DF?', '2', '2 · 6,25 cm = 12,5 cm. Buch S. 102.',
+    [['1', 'Eine Schicht DF ist nur 6,25 cm hoch.'], ['3', '3 Schichten DF sind schon 18,75 cm hoch.'], ['4', '4 Schichten DF ergeben 25 cm: Das sind 2 Schichten 2 DF.'], ['5', '5 Schichten DF sind viel zu hoch.']]);
+  Q('S23', 'S', 1, 'Welcher dieser Steine ist kein Naturstein?', 'der Klinker', 'Klinker werden aus Ton gebrannt: Sie sind künstliche Steine.',
+    [['der Granit', 'Granit ist ein Naturstein.'], ['der Sandstein', 'Sandstein ist ein Naturstein.'], ['der Basalt', 'Basalt ist ein Naturstein.'], ['der Kalkstein', 'Kalkstein ist ein Naturstein.']]);
+  Q('S24', 'S', 0, 'Welcher Stein wird mit Dünnbettmörtel vermauert?', 'der Porenbeton-Planstein', 'Plansteine sind sehr maßgenau. Die Fuge ist nur 1 mm bis 3 mm dick. Buch S. 92.',
+    [['der Vollziegel im Format NF', 'Er wird mit Fugen von rund 1 cm vermauert.'], ['der Vollklinker', 'Er wird mit Fugen von rund 1 cm vermauert.'], ['der Hochlochziegel im Format 2 DF', 'Er wird mit Fugen von rund 1 cm vermauert.'], ['der Kalksand-Vollstein im Format 2 DF', 'Dünnbettmörtel brauchen nur die Plansteine KS P.']]);
+  Q('S25', 'S', 0, 'Was bedeutet das V im Kurzzeichen VHLz?', 'Vormauerziegel: Der Frostwiderstand ist geprüft.', 'Vormauer-Hochlochziegel sind für Sichtmauerwerk und Verblendmauerwerk. Buch S. 87.',
+    [['Vollziegel', 'Der Vollziegel heißt Mz.'], ['Verblender aus Kalksandstein', 'Der heißt KS Vb.'], ['verputzt', 'Ob eine Wand verputzt wird, steht nicht im Kurzzeichen.'], ['verstärkt', 'Diese Bedeutung gibt es nicht.']]);
+  Q('S26', 'S', 0, 'Wovor müssen Porenbetonsteine auf der Baustelle geschützt werden?', 'vor Durchnässung', 'Porenbeton nimmt Feuchtigkeit auf. Später schützt ihn der Putz. Buch S. 92.',
+    [['vor Sonne', 'Sonne schadet dem Stein nicht.'], ['vor Wind', 'Wind schadet dem Stein nicht.'], ['vor Staub', 'Staub schadet dem Stein nicht.'], ['vor Lärm', 'Lärm schadet dem Stein nicht.']]);
+
+  /* ---------------- Maße ---------------- */
+  Q('M01', 'M', 0, 'Wie groß ist 1 Kopfmaß (1 Achtelmeter)?', '12,5 cm', '1 Kopf = 12,5 cm: Steinbreite 11,5 cm und Stoßfuge 1 cm. Buch S. 101.',
+    [['6,25 cm', 'Das ist die Schichthöhe beim Format DF.'], ['8,33 cm', 'Das ist die Schichthöhe beim Format NF.'], ['11,5 cm', 'Das ist nur die Steinbreite; die Stoßfuge von 1 cm fehlt.'], ['25 cm', 'Das sind 2 Köpfe.']]);
+  Q('M02', 'M', 0, 'Welches Maß verwenden Sie in der Planung, zum Beispiel in einer Entwurfszeichnung?', 'das Baurichtmaß', 'Baurichtmaße sind Planungsmaße: 12,5 cm; 25 cm; 37,5 cm. Buch S. 101.',
+    [['das Istmaß', 'Das Istmaß misst man am fertigen Bauteil.'], ['das Baunennmaß', 'Das Baunennmaß gehört zur Ausführung: Die Fugen sind verrechnet.'], ['das Steinmaß', 'Das Steinmaß ist nur die Größe eines Steins.'], ['das Fugenmaß', 'Das ist nur die Dicke einer Fuge.']]);
+  Q('M03', 'M', 0, 'Wie viele Schichten im Format 2 DF ergeben 25 cm Mauerhöhe?', '2', '2 Schichten zu je 12,5 cm. Buch S. 102.',
+    [['1', 'Eine Schicht 2 DF ist 12,5 cm hoch.'], ['3', '3 Schichten braucht das Format NF.'], ['4', '4 Schichten braucht das Format DF.'], ['5', '5 Schichten 2 DF wären 62,5 cm.']]);
+  Q('M04', 'M', 0, 'Was ist ein Baunennmaß?', 'das Maß, mit dem ein Bauteil gebaut wird', 'Es wird aus dem Baurichtmaß berechnet: Die Fuge kommt dazu oder wird abgezogen. Buch S. 101.',
+    [['ein Planungsmaß aus Vielfachen von 12,5 cm', 'Das ist das Baurichtmaß.'], ['das Maß, das man am fertigen Bauteil nachmisst', 'Das ist das Istmaß.'], ['die Länge eines Steins', 'Das ist ein Steinmaß.'], ['die Dicke einer Fuge', 'Das ist das Fugenmaß.']]);
+  Q('M05', 'M', 0, 'Woraus setzt sich 1 Kopfmaß zusammen?', 'aus der Steinbreite 11,5 cm und der Stoßfuge 1 cm', '11,5 cm + 1 cm = 12,5 cm. Buch S. 101.',
+    [['aus der Steinlänge 24 cm und der Stoßfuge 1 cm', 'Das ergibt 25 cm: Das sind 2 Köpfe.'], ['aus der Steinhöhe 7,1 cm und der Lagerfuge', 'Das ist die Schichthöhe beim Format NF.'], ['aus der Steinbreite 11,5 cm und der Lagerfuge 1,2 cm', 'Zum Kopfmaß gehört die Stoßfuge; sie ist 1 cm dick.'], ['aus zwei Schichten DF', 'Das ergibt zwar 12,5 cm, ist aber eine Höhe.']]);
+  Q('M06', 'M', 0, 'Eine Mauer endet an beiden Seiten frei. Welche Maßart hat ihre Länge?', 'Außenmaß', 'Zwei freie Enden: Köpfe · 12,5 cm − 1 cm. Buch S. 102.',
+    [['Innenmaß', 'Innenmaße haben Öffnungen und Räume.'], ['Anbaumaß', 'Beim Anbaumaß ist ein Ende angebaut.'], ['Baurichtmaß', 'Das ist das Planungsmaß, keine Maßart der Ausführung.'], ['Achsmaß', 'Ein Achsmaß reicht von Mitte zu Mitte.']]);
+  Q('M07', 'M', 0, 'Welche Maßart hat die Breite einer Türöffnung?', 'Innenmaß', 'Eine Öffnung ist an beiden Seiten von Mauerwerk begrenzt: Köpfe · 12,5 cm + 1 cm. Buch S. 102.',
+    [['Außenmaß', 'Außenmaße haben Mauern mit zwei freien Enden.'], ['Anbaumaß', 'Beim Anbaumaß ist nur ein Ende angebaut.'], ['Baurichtmaß', 'Das ist das Planungsmaß, keine Maßart der Ausführung.'], ['Höhenmaß', 'Gefragt ist die Breite.']]);
+  Q('M08', 'M', 0, 'Eine Mauervorlage ist an einer Seite an eine Wand angebaut. Welche Maßart hat ihre Länge?', 'Anbaumaß', 'Ein Ende angebaut, ein Ende frei: Köpfe · 12,5 cm. Buch S. 102.',
+    [['Außenmaß', 'Dafür müssten beide Enden frei sein.'], ['Innenmaß', 'Dafür müsste Mauerwerk an beiden Seiten anschließen.'], ['Istmaß', 'Das Istmaß misst man am fertigen Bauteil.'], ['Achsmaß', 'Ein Achsmaß reicht von Mitte zu Mitte.']]);
+  Q('M09', 'M', 1, 'Eine Mauer endet an beiden Seiten frei. Sie ist 7 Köpfe lang. Wie groß ist das Baunennmaß?', '86,5 cm', '7 · 12,5 cm − 1 cm = 86,5 cm. Buch S. 102.',
+    [['87,5 cm', 'Das ist das Baurichtmaß. Bei zwei freien Enden fehlt eine Fuge: 1 cm abziehen.'], ['88,5 cm', '+ 1 cm gilt für Öffnungen (Innenmaß).'], ['84 cm', 'Sie haben mit 12 cm je Kopf gerechnet. 1 Kopf ist 12,5 cm.'], ['80,5 cm', 'Sie haben mit 11,5 cm je Kopf gerechnet: Die Fugen fehlen.']]);
+  Q('M10', 'M', 1, 'Eine Fensteröffnung ist 10 Köpfe breit. Wie groß ist das Baunennmaß?', '126 cm', '10 · 12,5 cm + 1 cm = 126 cm. Buch S. 102.',
+    [['124 cm', '− 1 cm gilt für Mauern mit freien Enden (Außenmaß).'], ['125 cm', 'Das ist das Baurichtmaß. Bei einer Öffnung kommt eine Fuge dazu.'], ['116 cm', 'Sie haben mit 11,5 cm je Kopf gerechnet.'], ['115 cm', 'Das sind 10 Steinbreiten ohne Fugen.']]);
+  Q('M11', 'M', 0, 'Eine Mauer aus Steinen im Format 2 DF hat 18 Schichten. Wie hoch ist sie?', '2,25 m', '18 · 12,5 cm = 225 cm = 2,25 m. Buch S. 102.',
+    [['1,50 m', 'Das wären 18 Schichten im Format NF.'], ['2,07 m', 'Sie haben mit 11,5 cm je Schicht gerechnet; das ist die Steinbreite.'], ['2,50 m', 'Das wären 20 Schichten.'], ['4,50 m', 'Das wären 18 Schichten zu je 25 cm.']]);
+  Q('M12', 'M', 0, 'Wie viele Schichten im Format NF braucht eine Mauer von 1,00 m Höhe?', '12', '100 cm : 8,33 cm ≈ 12. Buch S. 102.',
+    [['8', 'Das wären Schichten im Format 2 DF.'], ['10', 'Sie haben mit 10 cm je Schicht gerechnet.'], ['14', 'Sie haben nur mit der Steinhöhe 7,1 cm gerechnet: Die Lagerfuge fehlt.'], ['16', 'Das wären Schichten im Format DF.']]);
+  Q('M13', 'M', 0, 'Wie dick ist eine Mauer, die 2 Köpfe dick ist?', '24 cm', 'Mauerdicken sind Außenmaße: 2 · 12,5 cm − 1 cm = 24 cm. Buch S. 102.',
+    [['11,5 cm', 'Das ist 1 Kopf.'], ['25 cm', 'Das ist das Baurichtmaß. Bei der Mauerdicke wird 1 cm abgezogen.'], ['26 cm', '+ 1 cm gilt für Öffnungen.'], ['36,5 cm', 'Das sind 3 Köpfe.']]);
+  Q('M14', 'M', 0, 'Wie dick ist eine Lagerfuge im Durchschnitt?', 'rund 1,2 cm', 'Steinhöhe und Lagerfuge ergeben zusammen die Schichthöhe. Buch S. 102.',
+    [['0,5 cm', 'So dünn ist die Lagerfuge bei Mauersteinen nicht.'], ['1,0 cm', '1 cm ist die Stoßfuge.'], ['2,0 cm', 'Das ist zu dick.'], ['2,5 cm', 'Das ist zu dick.']]);
+  Q('M15', 'M', 1, 'In welchem Maßstab werden Ausführungszeichnungen meist gezeichnet?', '1 : 50', 'Auch Ihr Grundriss im Unterricht war im Maßstab 1 : 50.',
+    [['1 : 1', 'Dann wäre die Zeichnung so groß wie das Bauwerk.'], ['1 : 10', 'Das ist ein Maßstab für Einzelheiten.'], ['1 : 500', 'Das ist ein Maßstab für Lagepläne.'], ['1 : 1000', 'Das ist ein Maßstab für Lagepläne.']]);
+  Q('M16', 'M', 1, 'In einer Maßkette stehen hintereinander die Maße 24; 1,26; 24 (Maße in cm und m). Wie lang ist das Bauteil zusammen?', '1,74 m', '0,24 m + 1,26 m + 0,24 m = 1,74 m.',
+    [['1,26 m', 'Das ist nur das mittlere Maß.'], ['1,50 m', 'Sie haben nur eine der beiden Wanddicken dazugezählt.'], ['1,98 m', 'Sie haben eine Wanddicke zu viel gezählt.'], ['49,26 m', 'Maße unter 1 m stehen in cm: 24 heißt 0,24 m.']]);
+  Q('M17', 'M', 0, 'In welcher Einheit stehen Maße unter 1 m in einer Bauzeichnung?', 'in cm', 'Unter 1 m in cm, ab 1 m in m: zum Beispiel 51 und 1,26.',
+    [['in mm', 'In mm bemaßt man zum Beispiel im Metallbau.'], ['in m mit drei Stellen nach dem Komma', 'In m stehen nur Maße ab 1 m.'], ['in dm', 'Dezimeter verwendet man in Bauzeichnungen nicht.'], ['in Zoll', 'Zoll verwendet man in Bauzeichnungen nicht.']]);
+  Q('M18', 'M', 1, 'In einer Bauzeichnung steht das Maß 36 mit einer kleinen hochgestellten 5. Was bedeutet das?', '36,5 cm', 'Die kleine 5 steht für 5 mm.',
+    [['36 cm und 5 Steine', 'Die Zahl der Steine steht nicht an der Maßzahl.'], ['36 hoch 5', 'Das ist keine Rechnung, sondern eine Schreibweise für halbe Zentimeter.'], ['36,05 m', 'Maße unter 1 m stehen in cm.'], ['365 cm', 'Die kleine 5 sind nur 5 mm.']]);
+
+  /* ---------------- Mauern ---------------- */
+  Q('A01', 'A', 0, 'Wie dick ist eine Stoßfuge?', '1 cm', 'Stoßfuge 1 cm. Die Lagerfuge ist rund 1,2 cm dick. Buch S. 102 und 103.',
+    [['0,5 cm', 'Das ist zu dünn.'], ['1,2 cm', 'Rund 1,2 cm ist die Lagerfuge.'], ['2 cm', 'Das ist zu dick.'], ['2,5 cm', 'Das ist zu dick.']]);
+  Q('A02', 'A', 0, 'Wofür brauchen Sie den Maurerhammer?', 'zum Schlagen von Teilsteinen', 'Mit dem Maurerhammer teilen Sie Steine. Buch S. 103.',
+    [['zum Auftragen des Mörtels', 'Dafür nehmen Sie die Kelle.'], ['zum Prüfen der Lotrechten', 'Dafür nehmen Sie Wasserwaage oder Senklot.'], ['zum Spannen der Schnur', 'Die Schnur wird an Nägeln im Schnurmauerwerk befestigt.'], ['zum Messen der Schichthöhe', 'Dafür nehmen Sie die Schichtmesslatte.']]);
+  Q('A03', 'A', 0, 'Wofür spannen Sie die Fluchtschnur?', 'damit die Schichten waagerecht und in einer Flucht liegen', 'Die Schnur zeigt Flucht und Höhe der Schicht. Buch S. 105.',
+    [['damit der Mörtel nicht austrocknet', 'Die Schnur hat mit dem Mörtel nichts zu tun.'], ['damit die Steine nicht verrutschen', 'Die Steine hält der Mörtel.'], ['damit das Gerüst sicher steht', 'Das Gerüst wird verankert, nicht mit der Fluchtschnur gesichert.'], ['damit die Fugen gleich tief sind', 'Die Schnur zeigt die Flucht, nicht die Tiefe der Fugen.']]);
+  Q('A04', 'A', 0, 'Womit prüfen Sie bei einer langen Mauer, ob eine Schicht waagerecht liegt?', 'mit der Wasserwaage auf der Setzlatte', 'Bei größeren Maßen liegt die Wasserwaage auf einer Setzlatte. Buch S. 105.',
+    [['mit dem Senklot', 'Mit dem Lot prüfen Sie die Lotrechte, nicht die Waagerechte.'], ['mit dem Maurerhammer', 'Mit dem Hammer schlagen Sie Teilsteine.'], ['mit der Kelle', 'Mit der Kelle tragen Sie Mörtel auf.'], ['mit dem Fugeisen', 'Mit dem Fugeisen glätten Sie Fugen.']]);
+  Q('A05', 'A', 0, 'Wie heißt die waagerechte Fuge zwischen zwei Schichten?', 'Lagerfuge', 'Sie liegt zwischen den Lagerflächen von zwei Schichten. Buch S. 103.',
+    [['Stoßfuge', 'Die Stoßfuge ist die senkrechte Fuge zwischen zwei Steinen.'], ['Längsfuge', 'Sie läuft in dicken Mauern längs zur Mauerflucht.'], ['Dehnfuge', 'Eine Dehnfuge trennt ganze Bauteile.'], ['Schnittfuge', 'Das ist eine Stoßfuge, die durch die ganze Mauerdicke geht.']]);
+  Q('A06', 'A', 0, 'Wie heißt die Fläche, mit der ein Stein auf dem Mörtelbett liegt?', 'Lagerfläche', 'Zwischen den Lagerflächen von zwei Schichten liegt die Lagerfuge. Buch S. 103.',
+    [['Kopffläche', 'Das ist die kleine Fläche am Ende des Steins.'], ['Stoßfläche', 'So heißt die Kopffläche auch.'], ['Sichtfläche', 'Das ist die Fläche, die man an der fertigen Mauer sieht.'], ['Schnittfläche', 'Sie entsteht, wenn ein Stein geteilt wird.']]);
+  Q('A07', 'A', 0, 'Was prüfen Sie mit dem Senklot?', 'ob eine Kante lotrecht ist', 'Lotrecht heißt genau senkrecht. Buch S. 105.',
+    [['ob eine Schicht waagerecht liegt', 'Dafür nehmen Sie die Wasserwaage.'], ['wie hoch eine Schicht ist', 'Dafür nehmen Sie die Schichtmesslatte.'], ['wie dick eine Fuge ist', 'Das zeigt die Schichtmesslatte oder der Meterstab.'], ['ob eine Ecke rechtwinklig ist', 'Dafür nehmen Sie einen Winkel.']]);
+  Q('A08', 'A', 0, 'Wie breit soll der Arbeitsraum zwischen der Mauer und dem Material sein?', '60 cm bis 70 cm', 'So können Sie sich drehen und haben kurze Wege. Buch S. 104.',
+    [['20 cm bis 30 cm', 'Das ist zu eng: Sie können sich nicht drehen.'], ['40 cm bis 50 cm', 'Das ist noch zu eng.'], ['100 cm bis 120 cm', 'Das ist zu weit: Die Wege werden unnötig lang.'], ['150 cm bis 200 cm', 'Das ist viel zu weit.']]);
+  Q('A09', 'A', 0, 'Wo liegen die Steine für einen Rechtshänder?', 'links vom Mörtelkasten', 'Die linke Hand greift den Stein, die rechte Hand führt die Kelle. Buch S. 104.',
+    [['rechts vom Mörtelkasten', 'Dann müsste die rechte Hand greifen; sie führt aber die Kelle.'], ['hinter dem Rücken', 'Dann müssen Sie sich bei jedem Stein umdrehen.'], ['auf der Mauer', 'Dort stören sie beim Mauern.'], ['im Arbeitsraum direkt an der Mauer', 'Der Arbeitsraum bleibt frei.']]);
+  Q('A10', 'A', 0, 'Was mauern Sie beim Hochführen einer Wand zuerst?', 'die Mauerecken und die Mauerenden', 'Die Ecke ist Richtpunkt für die ganze Mauer. Dazwischen wird nach der Schnur gemauert. Buch S. 105.',
+    [['die Mitte der Wand', 'Die Mitte wird erst nach der Schnur zwischen den Ecken gemauert.'], ['eine Wand in voller Höhe', 'Erst die Ecken: An ihnen wird die Schnur befestigt.'], ['die oberste Schicht', 'Gemauert wird Schicht für Schicht von unten.'], ['die Schicht unter den Fenstern', 'Auch sie richtet sich nach den Ecken.']]);
+  Q('A11', 'A', 0, 'Welcher Arbeitsgang kommt beim Mauern eines Steins zuletzt?', 'den hervorquellenden Mörtel abstreichen', 'Reihenfolge: greifen; Stoßfugenmörtel; Lagerfugenmörtel; versetzen; abstreichen. Buch S. 104.',
+    [['den Stein greifen', 'Das ist der erste Arbeitsgang.'], ['Mörtel für die Stoßfuge anbringen', 'Das ist der zweite Arbeitsgang.'], ['Mörtel für die Lagerfuge auftragen', 'Das ist der dritte Arbeitsgang.'], ['den Stein versetzen und ausrichten', 'Das ist der vierte Arbeitsgang.']]);
+  Q('A12', 'A', 0, 'Wie müssen Lagerfugen ausgeführt werden?', 'vollflächig und satt gefüllt', 'Nur so wird die Last gleichmäßig übertragen. Buch S. 103.',
+    [['nur an den Rändern gefüllt', 'Dann liegt der Stein hohl.'], ['ohne Mörtel', 'Ohne Mörtel sind die Steine nicht verbunden.'], ['3 cm dick', 'Die Lagerfuge ist rund 1,2 cm dick.'], ['mit Bauschaum gefüllt', 'Bauschaum überträgt keine Lasten.']]);
+  Q('A13', 'A', 0, 'Warum müssen Fugen besonders sorgfältig ausgeführt werden?', 'Die Mörtelfugen sind der schwächste Teil des Mauerwerks.', 'Schlechte Fugen schwächen die ganze Mauer. Buch S. 103.',
+    [['Die Fugen tragen die ganze Last allein.', 'Die Last tragen Steine und Fugen zusammen.'], ['Die Fugen dämmen die Wärme am besten.', 'Mörtel dämmt schlechter als die meisten Steine.'], ['Die Fugen sind teurer als die Steine.', 'Der Preis ist nicht der Grund.'], ['Die Fugen machen die Mauer leichter.', 'Das Gewicht ist nicht der Grund.']]);
+  Q('A14', 'A', 1, 'Wie heißt das Röhrchen mit der Luftblase in der Wasserwaage?', 'Libelle', 'Steht die Blase zwischen den Strichen, liegt die Wasserwaage waagerecht.',
+    [['Nonius', 'Ein Nonius ist eine Hilfsskala, zum Beispiel am Messschieber.'], ['Lot', 'Das Lot ist ein Gewicht an einer Schnur.'], ['Okular', 'Das Okular gehört zum Fernrohr eines Nivelliergeräts.'], ['Kimme', 'Kimme und Korn gehören zu einer Zieleinrichtung.']]);
+  Q('A15', 'A', 1, 'Wie prüfen Sie, ob eine Wasserwaage richtig anzeigt?', 'Sie drehen sie auf derselben Stelle um 180° und vergleichen.', 'Die Blase muss in beiden Lagen gleich stehen.',
+    [['Sie drehen sie um 90°.', 'Dann liegt sie quer; so lässt sich nichts vergleichen.'], ['Sie schütteln sie kräftig.', 'Schütteln zeigt keinen Fehler.'], ['Sie legen sie ins Wasser.', 'Der Name täuscht: Mit Wasser prüft man sie nicht.'], ['Eine Prüfung ist nicht nötig.', 'Eine verstellte Libelle macht jede Mauer schief.']]);
+  Q('A16', 'A', 0, 'Wie groß soll der Abstand zwischen der Fluchtschnur und der Mauerschicht sein?', 'eine Kellenblattstärke', 'So berührt kein Stein die Schnur. Buch S. 105.',
+    [['kein Abstand', 'Berührt ein Stein die Schnur, drückt er sie aus der Flucht.'], ['1 cm', 'Das ist zu viel: Die Flucht lässt sich nicht mehr genau prüfen.'], ['5 cm', 'Das ist viel zu viel.'], ['eine Steinbreite', 'Das ist viel zu viel.']]);
+  Q('A17', 'A', 0, 'Was gilt für Steine und Mörtel auf einem Arbeitsgerüst?', 'Nur so viel absetzen, wie das Gerüst tragen darf.', 'Entscheidend ist die Tragfähigkeit des Gerüsts. Buch S. 104.',
+    [['So viel wie möglich absetzen; das spart Wege.', 'Zu viel Last kann das Gerüst zum Einsturz bringen.'], ['Gar nichts absetzen.', 'Material darf auf das Gerüst, aber nur bis zur Tragfähigkeit.'], ['Nur Mörtel absetzen, keine Steine.', 'Beides ist erlaubt, wenn die Tragfähigkeit reicht.'], ['Steine auf dem Seitenschutz ablegen.', 'Vom Seitenschutz kann Material herabfallen.']]);
+
+  /* ---------------- Mörtel ---------------- */
+  Q('O01', 'O', 0, 'Welche Aufgabe hat das Bindemittel im Mörtel?', 'Es verbindet die Gesteinskörner fest und dauerhaft.', 'Bindemittel für Mauermörtel sind Kalk und Zement. Buch S. 95.',
+    [['Es füllt nur die Hohlräume.', 'Es umhüllt die Körner und verbindet sie.'], ['Es macht den Mörtel billiger.', 'Bindemittel ist der teuerste Bestandteil.'], ['Es färbt den Mörtel.', 'Die Farbe ist nicht die Aufgabe.'], ['Es macht den Mörtel plastisch.', 'Das macht das Anmachwasser.']]);
+  Q('O02', 'O', 0, 'Wie nennt man einen Mörtel mit viel Bindemittel?', 'fett', 'Viel Bindemittel: fett. Wenig Bindemittel: mager. Buch S. 95.',
+    [['mager', 'Mager heißt: wenig Bindemittel.'], ['steif', 'Steif beschreibt, wie fest der frische Mörtel ist.'], ['trocken', 'Trocken beschreibt den Wassergehalt.'], ['leicht', 'Leichtmauermörtel hat leichte Körner.']]);
+  Q('O03', 'O', 0, 'Welcher Mörtel wird im Werk fertig angemacht und so auf die Baustelle geliefert?', 'der Werkfrischmörtel', 'Er kommt gebrauchsfertig auf die Baustelle. Buch S. 97.',
+    [['der Baustellenmörtel', 'Er wird auf der Baustelle gemischt.'], ['der Leichtmauermörtel', 'Das ist eine Mörtelart, keine Lieferform.'], ['der Werktrockenmörtel', 'Er kommt trocken; das Wasser fehlt noch.'], ['der Werkvormörtel', 'Er muss auf der Baustelle noch fertig gemischt werden.']]);
+  Q('O04', 'O', 0, 'Was passiert, wenn ein Mörtel zu viel Kalk oder Zement enthält?', 'Er bekommt Schwindrisse.', 'Zu viel Bindemittel: Der Mörtel schwindet stark und reißt. Buch S. 95.',
+    [['Er sandet ab.', 'Absanden kommt von zu wenig Bindemittel.'], ['Er wird nicht hart.', 'Mit viel Bindemittel wird er hart, aber er reißt.'], ['Er wird leichter.', 'Bindemittel macht den Mörtel nicht leichter.'], ['Er bleibt tagelang weich.', 'Viel Bindemittel verzögert das Erhärten nicht.']]);
+  Q('O05', 'O', 0, 'Welche Mörtelgruppe gehört zur Mörtelklasse M 5?', 'II a', 'M 5 gehört zur Mörtelgruppe II a (Kalkzementmörtel). Buch S. 95.',
+    [['I', 'Zur Gruppe I gehört M 1.'], ['II', 'Zur Gruppe II gehört M 2,5.'], ['III', 'Zur Gruppe III gehört M 10.'], ['III a', 'Zur Gruppe III a gehört M 20.']]);
+  Q('O06', 'O', 0, 'Welche Aufgabe hat der Sand im Mörtel?', 'Er bildet das feste Gerüst und verringert das Schwinden.', 'Sand ist die Gesteinskörnung des Mörtels. Buch S. 94.',
+    [['Er lässt den Mörtel erhärten.', 'Das macht das Bindemittel.'], ['Er macht den Mörtel plastisch.', 'Das macht das Anmachwasser.'], ['Er färbt den Mörtel.', 'Die Farbe ist nicht die Aufgabe.'], ['Er schützt den Mörtel vor Frost.', 'Sand schützt nicht vor Frost.']]);
+  Q('O07', 'O', 0, 'Wozu dient das Anmachwasser?', 'Es macht den Mörtel plastisch und verarbeitbar.', 'Zum Anmachwasser zählt auch die Feuchte im Sand. Buch S. 95.',
+    [['Es bildet das Gerüst des Mörtels.', 'Das macht der Sand.'], ['Es verbindet die Körner dauerhaft.', 'Das macht das Bindemittel.'], ['Es macht den Mörtel frostfest.', 'Zu viel Wasser senkt sogar die Frostbeständigkeit.'], ['Es spart Bindemittel.', 'Zu viel Wasser schwemmt Bindemittel aus.']]);
+  Q('O08', 'O', 0, 'Was geben Sie bei Werktrockenmörtel auf der Baustelle noch dazu?', 'nur Wasser', 'Sand und Bindemittel sind im Werk schon gemischt. Buch S. 97.',
+    [['Sand', 'Der Sand ist schon im Werk zugemischt.'], ['Zement', 'Das Bindemittel ist schon im Werk zugemischt.'], ['Kalk und Sand', 'Beides ist schon im Werk zugemischt.'], ['nichts', 'Trocken lässt sich der Mörtel nicht verarbeiten.']]);
+  Q('O09', 'O', 0, 'Bei welchem Mörtel werden alle Bestandteile erst auf der Baustelle gemischt?', 'beim Baustellenmörtel', 'Die Qualität hängt davon ab, wie genau gemischt wird. Buch S. 98.',
+    [['beim Werktrockenmörtel', 'Er wird im Werk trocken vorgemischt.'], ['beim Werkvormörtel', 'Er wird im Werk vorgemischt.'], ['beim Werkfrischmörtel', 'Er kommt fertig angemacht.'], ['beim Transportbeton', 'Das ist Beton, kein Mauermörtel.']]);
+  Q('O10', 'O', 1, 'Welches Bindemittel hat ein Mörtel der Mörtelgruppe III?', 'Zement', 'Mörtelgruppe III ist Zementmörtel. Buch S. 95.',
+    [['Kalk', 'Kalkmörtel ist die Mörtelgruppe I.'], ['Kalk und Zement', 'Kalkzementmörtel sind die Gruppen II und II a.'], ['Gips', 'Gips ist kein Bindemittel für Mauermörtel.'], ['Lehm', 'Lehm ist kein Bindemittel für diese Mörtelgruppen.']]);
+  Q('O11', 'O', 0, 'Welche Mörtelgruppe darf nur für Gebäude mit höchstens zwei Geschossen verwendet werden?', 'I', 'Kalkmörtel der Gruppe I hat die geringste Festigkeit. Die Wand muss außerdem mindestens 24 cm dick sein. Buch S. 95.',
+    [['II', 'Gruppe II gilt für alle Wanddicken.'], ['II a', 'Gruppe II a ist fester als Gruppe II.'], ['III', 'Gruppe III ist besonders fest: für Pfeiler und Gewölbe.'], ['III a', 'Gruppe III a ist die festeste Gruppe.']]);
+  Q('O12', 'O', 0, 'Wofür wird Zementmörtel der Mörtelgruppe III vor allem verwendet?', 'für Pfeiler, Gewölbe und bewehrtes Mauerwerk', 'Er wird verwendet, wo hohe Festigkeit gebraucht wird. Buch S. 95.',
+    [['für nichttragende Innenwände', 'Dafür reicht ein Mörtel mit geringerer Festigkeit.'], ['für Wände aus Porenbeton-Plansteinen', 'Sie werden mit Dünnbettmörtel vermauert.'], ['für alle Wände, weil er sich am besten verarbeiten lässt', 'Zementmörtel ist wenig elastisch und lässt sich schlecht verarbeiten.'], ['für Lehmwände', 'Dafür wird er nicht verwendet.']]);
+  Q('O13', 'O', 0, 'Wonach werden Mauermörtel in Mörtelklassen eingeteilt?', 'nach der Mindestdruckfestigkeit', 'M 5 heißt zum Beispiel: mindestens 5 N/mm² Druckfestigkeit. Buch S. 95.',
+    [['nach der Farbe', 'Die Farbe spielt keine Rolle.'], ['nach dem Preis', 'Der Preis spielt keine Rolle.'], ['nach der Korngröße des Sandes', 'Die Körnung bestimmt nicht die Klasse.'], ['nach der Verarbeitungszeit', 'Die Verarbeitungszeit bestimmt nicht die Klasse.']]);
+  Q('O14', 'O', 1, 'Was bedeutet das Mischungsverhältnis 1 : 4 bei einem Zementmörtel?', '1 Raumteil Zement und 4 Raumteile Sand', 'Das Bindemittel steht zuerst, der Sand zuletzt. Buch S. 95 und 99.',
+    [['1 Teil Wasser und 4 Teile Zement', 'Das Wasser steht nicht im Mischungsverhältnis.'], ['1 Teil Sand und 4 Teile Zement', 'Umgekehrt: Das Bindemittel steht zuerst.'], ['1 Sack Zement für 4 m² Wand', 'Das Verhältnis nennt Raumteile, keine Flächen.'], ['1 Stunde mischen, 4 Stunden ruhen', 'Das Verhältnis nennt Raumteile, keine Zeiten.']]);
+  Q('O15', 'O', 0, 'Wie groß ist der Mörtelfaktor bei baufeuchtem Sand?', '1,6', 'Baufeuchter Sand: 1,6. Trockener Sand: 1,4. Buch S. 96.',
+    [['1,0', 'Dann würde beim Anmachen kein Volumen verloren gehen.'], ['1,2', 'Diesen Faktor gibt es hier nicht.'], ['1,4', 'Das gilt für trockenen Sand.'], ['2,0', 'So groß ist der Verlust nicht.']]);
+  Q('O16', 'O', 0, 'Warum brauchen Sie mehr Ausgangsstoffe, als Mörtel entsteht?', 'Beim Anmachen wird das Volumen kleiner: Feine Teile füllen die Hohlräume im Sand.', 'Deshalb rechnen Sie mit dem Mörtelfaktor. Buch S. 96.',
+    [['Ein Teil verdunstet sofort.', 'Der Grund sind die Hohlräume im Sand, nicht das Verdunsten.'], ['Beim Mischen geht die Hälfte verloren.', 'Es geht nichts verloren; das Volumen wird kleiner.'], ['Die Steine saugen den Mörtel auf.', 'Der Grund liegt schon im Mischen, nicht im Stein.'], ['Der Mörtel quillt beim Mischen auf.', 'Umgekehrt: Das Volumen wird kleiner.']]);
+  Q('O17', 'O', 1, 'Sie brauchen 150 l Mörtel. Der Sand ist trocken. Wie viele Liter Ausgangsstoffe messen Sie ab?', '210 l', '150 l · 1,4 = 210 l.',
+    [['107 l', 'Sie haben geteilt statt malgenommen.'], ['150 l', 'Ohne Mörtelfaktor entsteht zu wenig Mörtel.'], ['180 l', 'Der Faktor für trockenen Sand ist 1,4.'], ['240 l', 'Der Faktor 1,6 gilt für baufeuchten Sand.']]);
+  Q('O18', 'O', 1, 'Ein Mörtel hat das Mischungsverhältnis 1 : 3. Sie brauchen 240 l Ausgangsstoffe. Wie viel Bindemittel ist das?', '60 l', '1 + 3 = 4 Raumteile; 240 l : 4 = 60 l.',
+    [['40 l', 'Sie haben durch 6 geteilt. Es sind 4 Raumteile.'], ['80 l', 'Sie haben durch 3 geteilt. 1 + 3 sind 4 Raumteile.'], ['120 l', 'Sie haben durch 2 geteilt. Es sind 4 Raumteile.'], ['180 l', 'Das ist der Sand: 3 Raumteile.']]);
+  Q('O19', 'O', 1, 'Sie brauchen 90 l Zement. 1 Sack hat 20 l. Wie viele Säcke bestellen Sie?', '5', '90 l : 20 l = 4,5; aufgerundet 5 Säcke.',
+    [['4', '4 Säcke sind nur 80 l: Es fehlt Zement.'], ['4,5', 'Halbe Säcke gibt es nicht.'], ['6', 'Das ist ein Sack zu viel.'], ['9', 'Sie haben durch 10 geteilt.']]);
+  Q('O20', 'O', 0, 'Wie viele Liter hat ein Sack Zement mit 25 kg ungefähr?', '20 l', '25 kg Zement sind rund 20 l. Buch S. 99.',
+    [['10 l', 'Das ist zu wenig.'], ['12 l', 'Das ist zu wenig.'], ['25 l', '25 ist die Masse in kg, nicht das Volumen in Litern.'], ['40 l', 'Rund 40 l hat ein Sack Kalkhydrat mit 20 kg.']]);
+  Q('O21', 'O', 0, 'Warum tragen Sie beim Mischen von Mörtel eine Schutzbrille?', 'Frischer Mörtel ätzt: Spritzer können die Augen verletzen.', 'Auch die Haut braucht Schutz: Handschuhe tragen. Buch S. 97.',
+    [['Der Mörtel blendet.', 'Mörtel blendet nicht.'], ['Der Staub riecht stark.', 'Gegen Geruch hilft keine Brille.'], ['Die Brille schützt vor Lärm.', 'Vor Lärm schützt ein Gehörschutz.'], ['Sie ist nur bei Sonne nötig.', 'Die Gefahr sind Spritzer, nicht die Sonne.']]);
+  Q('O22', 'O', 0, 'Woran erkennen Sie, dass ein Mörtel gut gemischt ist?', 'an der gleichmäßigen Färbung', 'Dann sind alle Sandkörner mit Bindemittel umhüllt. Buch S. 96.',
+    [['an vielen Luftblasen', 'Luftblasen sagen nichts über die Mischung.'], ['am Geruch', 'Der Geruch sagt nichts über die Mischung.'], ['an der Wärme', 'Die Wärme sagt nichts über die Mischung.'], ['an Klumpen', 'Klumpen zeigen: Der Mörtel ist schlecht gemischt.']]);
+  Q('O23', 'O', 0, 'Was passiert mit Zementmörtel, der zu lange im Kübel steht?', 'Er erstarrt und ist nicht mehr brauchbar.', 'Mörtel mit Zement erstarrt rasch. Mischen Sie nur so viel, wie Sie verarbeiten. Buch S. 97.',
+    [['Er wird mit der Zeit besser.', 'Erstarrter Mörtel verbindet die Steine nicht mehr.'], ['Mit Wasser wird er wieder wie neu.', 'Erstarrter Mörtel bindet nicht mehr richtig ab.'], ['Er wird immer flüssiger.', 'Umgekehrt: Er wird fest.'], ['Nichts: Er hält tagelang.', 'Das gilt nur für Werkfrischmörtel mit Verzögerer.']]);
+  Q('O24', 'O', 0, 'Welche Kornform ist für den Mörtelsand günstig?', 'gedrungen und rundlich', 'Der Sand soll außerdem gemischtkörnig sein: Kleine Körner füllen die Lücken. Buch S. 94.',
+    [['plattig', 'Plattige Körner sind ungünstig.'], ['länglich', 'Längliche Körner sind ungünstig.'], ['nur staubfein', 'Der Sand soll gemischtkörnig sein.'], ['alle Körner gleich groß', 'Dann bleiben Hohlräume; das kostet Bindemittel.']]);
+  Q('O25', 'O', 1, 'Welcher Mörtel ist für das Mauerwerk eines Kanalschachts richtig?', 'Zementmörtel der Mörtelgruppe III', 'Schachtmauerwerk wird vollfugig mit Zementmörtel gemauert. Das ist Wissen für die Abschlussprüfung.',
+    [['Kalkmörtel der Mörtelgruppe I', 'Er hat die geringste Festigkeit; im Kanalbau wird Zementmörtel verwendet.'], ['Kalkzementmörtel der Mörtelgruppe II', 'Im Kanalbau wird Zementmörtel verwendet.'], ['Gipsmörtel', 'Gips verträgt keine Feuchtigkeit.'], ['Lehmmörtel', 'Lehm wird im Wasser weich.']]);
+  Q('O26', 'O', 0, 'Was passiert bei zu wenig Anmachwasser?', 'Die Körner werden nicht ganz mit Bindemittelleim umhüllt.', 'Der Mörtel lässt sich schlecht verarbeiten und wird nicht fest genug. Buch S. 95.',
+    [['Bindemittel wird ausgeschwemmt.', 'Das passiert bei zu viel Wasser.'], ['Der Mörtel wird fester.', 'Umgekehrt: Die Festigkeit leidet.'], ['Der Mörtel wird flüssig.', 'Flüssig wird er bei zu viel Wasser.'], ['Es entstehen Schwindrisse.', 'Schwindrisse kommen von zu viel Bindemittel.']]);
+
+  /* ---------------- Baustoffbedarf ---------------- */
+  Q('B01', 'B', 1, 'Eine Wand hat 10,00 m² Fläche. Für 1 m² brauchen Sie 50 Steine. Wie viele Steine sind das?', '500 Steine', '10,00 m² · 50 Steine/m² = 500 Steine.',
+    [['60 Steine', 'Sie haben addiert statt malgenommen.'], ['250 Steine', 'Das reicht nur für 5 m².'], ['1000 Steine', 'Sie haben mit 100 Steinen je m² gerechnet.'], ['5000 Steine', 'Das ist eine Null zu viel.']]);
+  Q('B02', 'B', 1, 'Eine Wand ist 8,00 m² groß. Darin ist eine Tür mit 2,00 m². Für 1 m² brauchen Sie 66 Steine. Wie viele Steine sind das?', '396 Steine', '8,00 m² − 2,00 m² = 6,00 m²; 6,00 m² · 66 Steine/m² = 396 Steine.',
+    [['528 Steine', 'Sie haben die Tür nicht abgezogen.'], ['660 Steine', 'Sie haben die Tür dazugezählt statt abgezogen.'], ['132 Steine', 'Das sind nur die Steine für die Fläche der Tür.'], ['198 Steine', 'Sie haben mit 33 Steinen je m² gerechnet.']]);
+  Q('B03', 'B', 0, 'Was ziehen Sie von der Wandfläche ab, bevor Sie die Steine berechnen?', 'die Flächen von Türen und Fenstern', 'In Öffnungen werden keine Steine gebraucht. Buch S. 116.',
+    [['die Fugen', 'Die Fugen sind in den Tabellenwerten schon enthalten.'], ['die oberste Schicht', 'Alle Schichten werden gemauert.'], ['den Putz', 'Der Putz hat mit dem Steinbedarf nichts zu tun.'], ['nichts', 'Dann bestellen Sie zu viele Steine.']]);
+  Q('B04', 'B', 0, 'Ihre Rechnung ergibt 412,3 Steine. Wie viele Steine bestellen Sie mindestens?', '413', 'Steine werden immer aufgerundet.',
+    [['412', 'Dann fehlt Ihnen ein Stück Stein: immer aufrunden.'], ['400', 'Dann fehlen Steine.'], ['410', 'Dann fehlen Steine.'], ['420', 'Mindestens heißt: der nächste ganze Stein.']]);
+  Q('B05', 'B', 1, 'Ein Stein wiegt 3,5 kg. Wie schwer sind 200 Steine?', '700 kg', '200 · 3,5 kg = 700 kg.',
+    [['70 kg', 'Das ist eine Null zu wenig.'], ['350 kg', 'Das wären 100 Steine.'], ['7000 kg', 'Das ist eine Null zu viel.'], ['203,5 kg', 'Sie haben addiert statt malgenommen.']]);
+  Q('B06', 'B', 1, 'Für 1 m² Wand brauchen Sie 27 l Mörtel. Wie viel Mörtel brauchen Sie für 20 m²?', '540 l', '20 m² · 27 l/m² = 540 l.',
+    [['47 l', 'Sie haben addiert statt malgenommen.'], ['270 l', 'Das reicht nur für 10 m².'], ['1400 l', 'Sie haben mit 70 l je m² gerechnet.'], ['5400 l', 'Das ist eine Null zu viel.']]);
+  Q('B07', 'B', 0, 'In welcher Reihenfolge berechnen Sie den Bedarf an Steinen für eine Wand?', 'Wandfläche; Öffnungen abziehen; mit den Steinen je m² malnehmen; aufrunden', 'So steht es auch bei den Formeln. Buch S. 116.',
+    [['Steine je m² malnehmen; dann die Wand messen', 'Ohne die Fläche können Sie nicht malnehmen.'], ['Öffnungen dazuzählen; dann malnehmen', 'Öffnungen werden abgezogen.'], ['Wandfläche; abrunden; Öffnungen abziehen', 'Gerundet wird am Ende, und zwar nach oben.'], ['nur die Länge der Wand mit den Steinen je m² malnehmen', 'Zur Fläche gehört auch die Höhe.']]);
+
+  /* ---------------- Fragen zu den Aufgaben der Teile 2 bis 8 ---------------- */
+  Q('W11', 'W', 0, 'Woran erkennen Sie im Grundriss eine nichttragende Wand?', 'Sie ist dünn, zum Beispiel 11,5 cm, und auf ihr liegt keine Decke.', 'Für die Wandart zählen: die Dicke; die Lage; was auf der Wand liegt. Buch S. 84.',
+    [['Sie ist immer eine Außenwand.', 'Außenwände tragen in der Regel Decke oder Dach.'], ['Sie ist mindestens 24 cm dick.', 'Das gilt in der Regel für tragende Wände.'], ['Sie hat keine Tür.', 'Türen gibt es in allen Wandarten.'], ['Sie steht immer schräg im Raum.', 'Die Richtung sagt nichts über die Wandart.']]);
+  Q('W12', 'W', 0, 'Eine Innenwand ist 24 cm dick. Sie steht rechtwinklig zur Außenwand und ist mit ihr im Verband gemauert. Auf ihr liegt keine Decke. Welche Wandart ist das?', 'aussteifende Wand', 'Sie hält die Außenwand: So knickt diese nicht aus. Buch S. 84.',
+    [['tragende Wand', 'Auf ihr liegt keine Decke.'], ['nichttragende Wand', 'Sie ist dick und im Verband gemauert: Sie hat eine Aufgabe für die Standsicherheit.'], ['Brandwand', 'Eine Brandwand steht zwischen zwei Gebäuden.'], ['Stützwand', 'Eine Stützwand stützt Erdreich.']]);
+  Q('S27', 'S', 0, 'Welcher Stein passt für die Außenwand eines beheizten Raums, wenn die Wand außen verputzt wird?', 'ein Stein mit geringer Rohdichte, zum Beispiel ein Hochlochziegel', 'Leichte Steine dämmen gut. Der Putz schützt den Stein vor Regen. Buch S. 87.',
+    [['ein Vollklinker', 'Klinker ist schwer und dämmt schlecht; seine Frostbeständigkeit wird unter dem Putz nicht gebraucht.'], ['ein Kalksand-Vollstein ohne weitere Dämmung', 'Er ist schwer und dämmt allein zu wenig.'], ['ein Vormauerstein aus Normalbeton', 'Normalbeton ist schwer und dämmt schlecht.'], ['ein Stein mit möglichst hoher Rohdichte', 'Umgekehrt: Je geringer die Rohdichte, desto besser die Dämmung.']]);
+  Q('S28', 'S', 0, 'Sie begründen die Wahl eines Steins. Was gehört in eine gute Begründung?', 'eine Eigenschaft des Steins und was sie für das Bauteil bringt', 'Beispiel: Der Stein ist frostbeständig; die Mauer steht ohne Putz im Freien.',
+    [['nur der Name des Steins', 'Der Name allein begründet nichts.'], ['nur der Preis', 'Der Preis ist keine fachliche Eigenschaft des Steins.'], ['nur das Format', 'Das Format sagt nichts über Wärme, Schall oder Frost.'], ['möglichst viele Eigenschaften ohne Bezug zum Bauteil', 'Ohne Bezug zum Bauteil bleibt offen, warum der Stein passt.']]);
+  Q('S29', 'S', 0, 'Zwei Steine haben dieselbe Druckfestigkeitsklasse. Stein 1 hat die Rohdichteklasse 0,8; Stein 2 hat 2,0. Welche Aussage stimmt?', 'Stein 1 dämmt die Wärme besser.', 'Die geringere Rohdichte bringt die bessere Wärmedämmung. Über die Druckfestigkeit sagt die Rohdichte nichts. Buch S. 88.',
+    [['Stein 2 dämmt die Wärme besser.', 'Schwere Steine dämmen schlechter.'], ['Stein 2 hält mehr Druck aus.', 'Beide haben dieselbe Druckfestigkeitsklasse: Schwer heißt nicht fester.'], ['Stein 1 ist frostbeständig.', 'Über den Frost sagt die Rohdichteklasse nichts.'], ['Beide Steine sind gleich schwer.', 'Stein 2 ist bei gleichem Format mehr als doppelt so schwer.']]);
+  Q('M19', 'M', 0, 'Ein Kollege rechnet für eine Türöffnung mit 9 Köpfen: 9 · 12,5 cm − 1 cm. Was ist falsch?', 'Eine Öffnung ist ein Innenmaß: Er muss 1 cm dazuzählen.', 'Richtig: 9 · 12,5 cm + 1 cm = 113,5 cm. Buch S. 102.',
+    [['Nichts: Die Rechnung stimmt.', '− 1 cm gilt nur für Mauern mit zwei freien Enden.'], ['Er muss mit 11,5 cm je Kopf rechnen.', '1 Kopf ist 12,5 cm: Stein und Fuge.'], ['Er muss 2 cm abziehen.', 'Bei einer Öffnung kommt eine Fuge dazu.'], ['Er muss gar nichts dazuzählen oder abziehen.', 'Das gilt nur beim Anbaumaß.']]);
+  Q('M20', 'M', 0, 'Was gehört zu einer vollständigen Maßkette?', 'Maßlinie, Maßhilfslinien, Schrägstriche als Begrenzung und Maßzahlen', 'Die Maßzahl steht über der Maßlinie.',
+    [['nur die Maßzahlen', 'Ohne Linien weiß niemand, von wo bis wo das Maß gilt.'], ['nur eine Linie mit Pfeilen', 'In Bauzeichnungen begrenzt ein Schrägstrich das Maß; die Maßzahl fehlt hier ganz.'], ['Maßlinie und Schraffur', 'Die Schraffur zeigt den Baustoff, nicht das Maß.'], ['Maßzahlen und ein Maßstab', 'Der Maßstab gehört zur Zeichnung, nicht zur Maßkette.']]);
+  Q('M21', 'M', 0, 'Warum wird bei einer Mauer mit zwei freien Enden 1 cm vom Baurichtmaß abgezogen?', 'Nach dem letzten Stein kommt keine Stoßfuge mehr: Es gibt eine Fuge weniger als Köpfe.', 'Außenmaß = Köpfe · 12,5 cm − 1 cm. Buch S. 102.',
+    [['Die Steine schrumpfen beim Trocknen.', 'Die Steinmaße bleiben gleich.'], ['Der Putz braucht 1 cm Platz.', 'Der Putz hat mit der Maßordnung nichts zu tun.'], ['Die Lagerfuge ist dicker als die Stoßfuge.', 'Bei der Länge zählen nur die Stoßfugen.'], ['Der erste Stein wird gekürzt.', 'Kein Stein wird gekürzt; es fehlt nur eine Fuge.']]);
+  Q('A18', 'A', 0, 'Ein Kollege stellt den Mörtelkasten 40 cm vor die Mauer. Wie beurteilen Sie das?', 'Das ist zu eng: Der Arbeitsraum soll 60 cm bis 70 cm breit sein.', 'So bleibt Platz zum Stehen und Drehen. Buch S. 104.',
+    [['Das passt genau.', 'Der Arbeitsraum soll 60 cm bis 70 cm breit sein.'], ['Das ist zu weit.', '40 cm sind weniger als der richtige Arbeitsraum.'], ['Der Abstand ist egal.', 'Ein falscher Abstand kostet Kraft und Zeit.'], ['Der Kasten gehört direkt an die Mauer.', 'Dann bleibt kein Platz zum Arbeiten.']]);
+  Q('O27', 'O', 0, 'Für 100 l Mörtel misst ein Kollege zusammen 100 l Sand und Bindemittel ab. Was passiert?', 'Es entsteht zu wenig Mörtel: Er hat den Mörtelfaktor vergessen.', 'Beim Anmachen wird das Volumen kleiner. Bei baufeuchtem Sand braucht er 100 l · 1,6 = 160 l Ausgangsstoffe. Buch S. 96.',
+    [['Es entsteht genau die richtige Menge.', 'Beim Anmachen wird das Volumen kleiner.'], ['Es entsteht zu viel Mörtel.', 'Umgekehrt: Es entsteht zu wenig.'], ['Der Mörtel wird zu fett.', 'Fett oder mager hängt vom Mischungsverhältnis ab, nicht von der Menge.'], ['Der Mörtel erhärtet nicht.', 'Er erhärtet; es ist nur zu wenig.']]);
+  Q('O28', 'O', 0, 'Ein Mörtel sandet nach dem Erhärten ab. Was war beim Mischen falsch?', 'Es war zu wenig Bindemittel in der Mischung.', 'Ein zu magerer Mörtel verbindet die Körner nicht fest genug. Buch S. 95.',
+    [['Es war zu viel Bindemittel in der Mischung.', 'Zu viel Bindemittel führt zu Schwindrissen.'], ['Der Sand war zu grob.', 'Die Korngröße ist nicht die Ursache.'], ['Es wurde zu lange gemischt.', 'Langes Mischen führt nicht zum Absanden.'], ['Der Mörtel war zu steif.', 'Die Ursache liegt im Bindemittel.']]);
+  Q('B08', 'B', 0, 'Eine Kollegin berechnet die Steine für eine Wand mit einem Fenster. Sie rechnet nur Länge · Höhe · Steine je m². Was ist falsch?', 'Sie hat die Fläche des Fensters nicht abgezogen.', 'Wandfläche = Länge · Höhe − Öffnungen. Buch S. 116.',
+    [['Nichts: Die Rechnung stimmt.', 'Im Fenster werden keine Steine gebraucht.'], ['Sie muss die Fläche des Fensters dazuzählen.', 'Öffnungen werden abgezogen.'], ['Sie muss durch die Steine je m² teilen.', 'Die Fläche wird mit den Steinen je m² malgenommen.'], ['Sie muss die Länge durch die Höhe teilen.', 'Eine Fläche entsteht durch Malnehmen.']]);
+  Q('B09', 'B', 0, 'Wovon hängt ab, wie viele Steine 1 m² Wand braucht?', 'vom Steinformat und von der Wanddicke', 'Beides lesen Sie in der Tabelle ab. Buch S. 117.',
+    [['nur von der Länge der Wand', 'Die Länge bestimmt die Fläche, nicht den Bedarf je m².'], ['von der Farbe der Steine', 'Die Farbe spielt keine Rolle.'], ['vom Wetter', 'Das Wetter spielt keine Rolle.'], ['von der Zahl der Fenster', 'Fenster verkleinern die Fläche, ändern aber nicht den Bedarf je m².']]);
+
+  /* ---------------- Runde ziehen ---------------- */
+  function misch(rnd, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* stand: {id: 2} = im ersten Versuch richtig; {id: 1} = erster Versuch falsch; thema: '' = alle. */
+  function runde(stand, thema, rnd, n) {
+    n = n || 10; stand = stand || {};
+    var pool = misch(rnd, F.filter(function (q) { return !thema || q.t === thema; }));
+    function rang(q) { return stand[q.id] === 1 ? 0 : (stand[q.id] === 2 ? 2 : 1); }     /* zuerst: zuletzt falsch; dann: noch nie gesehen; zuletzt: sitzt schon */
+    pool.sort(function (a, b) { return rang(a) - rang(b); });
+    var je = {}, aus = [], rest = [], grenze = thema ? n : 3;
+    pool.forEach(function (q) { if (aus.length < n && (je[q.t] || 0) < grenze) { aus.push(q); je[q.t] = (je[q.t] || 0) + 1; } else rest.push(q); });
+    while (aus.length < n && rest.length) aus.push(rest.shift());
+    return misch(rnd, aus).map(function (q) { return { id: q.id, o: misch(rnd, [0, 1, 2, 3, 4]) }; });
+  }
+  function frage(id) { for (var i = 0; i < F.length; i++) if (F[i].id === id) return F[i]; }
+  return { FRAGEN: F, THEMEN: THEMEN, runde: runde, frage: frage };
+})();
+if (typeof module !== 'undefined') module.exports = AK;
+
+(function(){
+'use strict';
+var KEY='grs-lf3-ka-training-v1';
+var S={seed:0,pk:{},auf:{},tp:{},kann:{},reiter:'start',thema:'',ak:null,st:{}};
+try{var roh=localStorage.getItem(KEY);if(roh){var alt=JSON.parse(roh);for(var x in alt)S[x]=alt[x];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function neuerSeed(){return Math.floor(Math.random()*2147483646)+1;}
+if(!S.seed){S.seed=neuerSeed();save();}
+var NB=KT.NB,W,A;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function zahl(p){return KT.knapp(p,1);}
+function id(nr){return nr.replace(/[^0-9a-z]/g,'');}
+
+var UEBEN=[
+ ['Wissen aus allen Themen; im Reiter „Ankreuzen“','alle Arbeitspakete; Buch S. 84 bis 117'],
+ ['Wandarten und ihre Aufgaben','LS 3.1: AP 1.1; Buch S. 84'],
+ ['Bezeichnung eines Steins lesen; Stein auswählen und begründen','LS 3.1: AP 2.1, AP 3.1 bis 3.4, AP 5.1 und AP 6.1; Buch S. 85 bis 92'],
+ ['Außenmaß, Innenmaß, Anbaumaß; zeichnen und bemaßen; Schichten','LS 3.2: AP 1.1, AP 1.2 und AP 2; Buch S. 101 und 102'],
+ ['Flächen und Fugen; Arbeitsgänge; Arbeitsplatz','LS 3.2: AP 3; Buch S. 103 bis 105'],
+ ['Bestandteile; Mörtelgruppen; Mörtelfaktor; Raumteile; Säcke','Lerntheke Mörtel: Station 1 bis 4; AP 2 (Mörtelmischungen); Buch S. 94 bis 99'],
+ ['Steine und Mörtel für eine Wand','LS 3.1: AP 7; Buch S. 116 und 117'],
+ ['Fehler in einer Rechnung finden','Lerntheke Mörtel: Station 4; alle Rechenaufgaben']
+];
+var NAME=['Ankreuzen','Wände','Steine','Maße','Mauern','Mörtel','Baustoffbedarf','Kontrollieren'];
+function teileBauen(){
+ var h='';
+ KT.TEILE.forEach(function(t,i){
+  h+='<div class="teil"><div class="n">'+t.n+'</div><b>'+NAME[i]+': '+esc(UEBEN[i][0])+'</b><span>'+t.p+NB+'Punkte; üben mit: '+esc(UEBEN[i][1])+'</span>'+
+     '<label><input type="checkbox" data-kann="'+t.n+'"'+(S.kann[t.n]?' checked':'')+'> Das kann ich.</label></div>';
+ });
+ document.getElementById('teile').innerHTML=h;
+}
+
+/* ---------- Bilder (Strichzeichnungen, schwarz-weiss) ---------- */
+var MUSTER='<defs><pattern id="sch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1f2326" stroke-width="1.2"/></pattern>'+
+ '<pattern id="schr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b3261e" stroke-width="1.2"/></pattern></defs>';
+function svg(w,h,inhalt,titel,fs){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(titel)+'" font-family="Arial,sans-serif" font-size="'+(fs||16)+'" fill="#1f2326">'+MUSTER+inhalt+'</svg>';}
+function tx(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.b?' font-weight="700"':'')+(o.f?' fill="'+o.f+'"':'')+(o.r?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+esc(t)+'</text>';}
+function kreis(x,y,t){return '<circle cx="'+x+'" cy="'+y+'" r="12" fill="#fff" stroke="#1f2326" stroke-width="1.5"/>'+tx(x,y+5.5,t,{b:1});}
+function li(x1,y1,x2,y2,f,b){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(f||'#1f2326')+'" stroke-width="'+(b||1.2)+'"/>';}
+function re(x,y,w,h,fill,f,b){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(fill||'none')+'" stroke="'+(f||'#1f2326')+'" stroke-width="'+(b||1.5)+'"/>';}
+function mass(x1,x2,y,t,f){f=f||'#1f2326';var s=li(x1,y,x2,y,f)+li(x1,y-7,x1,y+7,f)+li(x2,y-7,x2,y+7,f)+li(x1-4,y+4,x1+4,y-4,f,1.6)+li(x2-4,y+4,x2+4,y-4,f,1.6);return s+tx((x1+x2)/2,y-5,t,{f:f});}
+
+function bildGrundriss(){
+ var s='';
+ s+=re(15,30,320,170,'url(#sch)')+re(27,42,296,146,'#fff');              /* Aussenwaende 24 cm */
+ s+=re(195,42,12,146,'url(#sch)');                                        /* Wand 2 */
+ s+=re(207,112,116,6,'url(#sch)');                                        /* Wand 3 */
+ s+='<rect x="194" y="130" width="14" height="30" fill="#fff"/>'+li(195,130,207,130)+li(195,160,207,160);   /* Tuer in Wand 2 */
+ s+='<rect x="270" y="111" width="28" height="8" fill="#fff"/>'+li(270,112,270,118)+li(298,112,298,118);     /* Tuer in Wand 3 */
+ s+='<rect x="80" y="187" width="50" height="14" fill="#fff"/>'+li(80,188,80,200)+li(130,188,130,200);       /* Tor in Wand 1 */
+ s+=tx(110,105,'Werkstatt')+tx(266,82,'Lager')+tx(266,160,'Büro');
+ s+=li(160,194,160,225)+kreis(160,228,'1')+li(201,60,180,22)+kreis(176,16,'2')+li(240,115,232,140)+kreis(230,150,'3');
+ s+=tx(40,22,'24',{a:'start'})+tx(338,238,'Maße in cm',{a:'end'});
+ s+=tx(212,238,'24')+tx(246,104,'11,5');
+ return svg(350,245,s,'Grundriss der Werkstatt mit den Wänden 1, 2 und 3');
+}
+function bildEntwurf(){
+ var s='';
+ s+=re(12,50,114,26,'url(#sch)')+re(204,50,78,26,'url(#sch)')+re(282,46,60,58,'url(#sch)');
+ s+='<rect x="284" y="64" width="56" height="22" fill="#fff" stroke="none"/>'+tx(312,81,'Garage');
+ s+=tx(69,40,'Mauerteil 1')+tx(165,40,'Hoftor')+tx(240,40,'Mauerteil 2');
+ s+=mass(12,126,118,'a')+mass(126,204,118,'b')+mass(204,282,118,'c');
+ s+=li(12,80,12,125)+li(126,80,126,125)+li(204,80,204,125)+li(282,108,282,125);
+ s+=tx(338,150,'Entwurf; ohne Maßstab',{a:'end'});
+ return svg(350,158,s,'Entwurf der Hofmauer von oben mit den Maßen a, b und c');
+}
+function bildKette(){
+ var t=W.t4,R=KT.rechne(W),n=t.a+t.b+t.c,g=3,k=Math.min(9.5,330/(n+g+1)),x0=(350-(n+g)*k)/2,y0=14,H=t.d+7,s='',i,r='#b3261e';
+ for(i=0;i<=n+g;i++)s+=li(x0+i*k,y0,x0+i*k,y0+H*k,'#d3d8dc',.6);
+ for(i=0;i<=H;i++)s+=li(x0,y0+i*k,x0+(n+g)*k,y0+i*k,'#d3d8dc',.6);
+ var ym=y0+k,xa=x0,xb=x0+t.a*k,xc=xb+t.b*k,xd=xc+t.c*k;
+ s+=re(xa,ym,t.a*k,t.d*k,'url(#schr)',r,2)+re(xc,ym,t.c*k,t.d*k,'url(#schr)',r,2)+re(xd,y0,g*k,(t.d+2)*k,'url(#sch)');
+ var yk=ym+(t.d+3.6)*k;
+ s+=li(xa,ym+t.d*k+3,xa,yk+7,r)+li(xb,ym+t.d*k+3,xb,yk+7,r)+li(xc,ym+t.d*k+3,xc,yk+7,r)+li(xd,ym+t.d*k+3,xd,yk+7,r);
+ s+=mass(xa,xb,yk,KT.kette(R.a),r)+mass(xb,xc,yk,KT.kette(R.b),r)+mass(xc,xd,yk,KT.kette(R.c),r);
+ return svg(350,Math.round(y0+H*k+8),s,'Lösungsbild: Hofmauer von oben mit Maßkette',17.5);
+}
+function bildMauer(){
+ var b=W.t5.buchst,L='ABCD',z=[],s='',i;
+ for(i=0;i<4;i++)z[b[i]]=L[i];                 /* z[Ziel] = Buchstabe; Ziele: 0 Stossfuge, 1 Lagerfuge, 2 Kopfflaeche, 3 Lagerflaeche */
+ /* links: Ansicht einer Mauer, drei Schichten */
+ var x0=14,y0=58,sw=46,sh=22,f=5,r,c,off;
+ for(r=0;r<3;r++){off=r%2?-(sw+f)/2:0;for(c=0;c<4;c++){var x=x0+off+c*(sw+f),w=sw;if(x<x0){w=sw-(x0-x);x=x0;}if(x+w>x0+3*(sw+f)-f)w=x0+3*(sw+f)-f-x;if(w>4)s+=re(x,y0+r*(sh+f),w,sh,'#fff');}}
+ s+=li(x0+sw+f/2,y0+sh/2,x0+sw+f/2,24)+tx(x0+sw+f/2,20,z[0],{b:1});
+ s+=li(x0+3*(sw+f)-f-12,y0+sh+f/2,x0+3*(sw+f)+8,y0+sh+f/2)+tx(x0+3*(sw+f)+16,y0+sh+f/2+6,z[1],{b:1});
+ s+=tx(x0+(3*(sw+f)-f)/2,y0+3*(sh+f)+18,'Mauer von vorn');
+ /* rechts: ein Stein, schraeg von oben */
+ var sx=205,sy=92,lw=84,hh=28,dx=30,dy=-22;
+ s+='<polygon points="'+sx+','+sy+' '+(sx+lw)+','+sy+' '+(sx+lw)+','+(sy+hh)+' '+sx+','+(sy+hh)+'" fill="#fff" stroke="#1f2326" stroke-width="1.5"/>';
+ s+='<polygon points="'+sx+','+sy+' '+(sx+dx)+','+(sy+dy)+' '+(sx+lw+dx)+','+(sy+dy)+' '+(sx+lw)+','+sy+'" fill="#fff" stroke="#1f2326" stroke-width="1.5"/>';
+ s+='<polygon points="'+(sx+lw)+','+sy+' '+(sx+lw+dx)+','+(sy+dy)+' '+(sx+lw+dx)+','+(sy+dy+hh)+' '+(sx+lw)+','+(sy+hh)+'" fill="#fff" stroke="#1f2326" stroke-width="1.5"/>';
+ s+=li(sx+lw+dx/2,sy+dy/2+hh/2,sx+lw+dx+14,sy+hh+16)+tx(sx+lw+dx+16,sy+hh+34,z[2],{b:1});
+ s+=li(sx+lw/2+dx/2,sy+dy/2,sx+lw/2,36)+tx(sx+lw/2,30,z[3],{b:1});
+ s+=tx(sx+lw/2+10,y0+3*(sh+f)+18,'ein Stein');
+ return svg(350,165,s,'Bild 3: Mauer von vorn und ein einzelner Stein mit den Buchstaben A bis D');
+}
+function bildWand(){
+ var t=W.t7,tu=KT.BER.tuer[t.tu],fe=KT.BER.fenster[t.fe],s='',x0=46,y0=22,w=270,h=118;
+ var tw=Math.round(tu.b/22),th=96,tx0=x0+34,fw=Math.round(fe.b/22),fh=54,fx0=x0+150;
+ s+=re(x0,y0,w,h,'#fff')+re(tx0,y0+h-th,tw,th,'url(#sch)')+re(fx0,y0+26,fw,fh,'url(#sch)')+li(x0-14,y0+h,x0+w+14,y0+h,'#1f2326',2.2);
+ s+=tx(tx0+tw/2,y0+h-th-6,'Tür')+tx(fx0+fw/2,y0+20,'Fenster');
+ s+=mass(x0,x0+w,y0+h+36,KT.m2(t.L).replace(NB+'m',''));
+ s+=li(x0-22,y0,x0-22,y0+h)+li(x0-29,y0,x0-15,y0)+li(x0-29,y0+h,x0-15,y0+h)+li(x0-26,y0+4,x0-18,y0-4,'#1f2326',1.6)+li(x0-26,y0+h+4,x0-18,y0+h-4,'#1f2326',1.6)+tx(x0-27,y0+h/2,KT.m2(t.H).replace(NB+'m',''),{r:1});
+ s+=tx(338,y0+h+62,'Maße in m; ohne Maßstab',{a:'end'});
+ return svg(350,y0+h+70,s,'Ansicht der Wand mit Tür und Fenster');
+}
+var BILD={grundriss:[bildGrundriss,'Bild 1: Grundriss der Werkstatt; ohne Maßstab'],entwurf:[bildEntwurf,'Bild 2: die Hofmauer von oben'],mauer:[bildMauer,'Bild 3'],wand:[bildWand,'Bild 4: die Wand von vorn'],kette:[bildKette,'Lösungsbild: 1 Kästchen ist 1 Kopf; Maße unter 1'+NB+'m in cm, ab 1'+NB+'m in m']};
+function figur(k){return '<figure>'+BILD[k][0]()+'<figcaption>'+esc(BILD[k][1])+'</figcaption></figure>';}
+
+/* ---------- Uebungsarbeit aufbauen ---------- */
+function optionen(max){var h='',p;for(p=0;p<=max+1e-9;p+=.5)h+='<option value="'+p+'">'+zahl(p)+'</option>';return h;}
+function akNeu(){S.ak={r:AK.runde(S.st,S.thema,Math.random),z:{}};save();}
+function akZustand(id){if(!S.ak.z[id])S.ak.z[id]={f:[],ok:false,w:null,l:null};return S.ak.z[id];}
+function akPunkte(){var p=0;if(S.ak)S.ak.r.forEach(function(e){var z=S.ak.z[e.id];if(z&&z.ok&&!z.f.length)p+=1;});return p;}
+function akKarte(e,n){
+ var q=AK.frage(e.id),z=akZustand(e.id),h='<section class="karte" id="k'+e.id+'"><header>Frage '+(n+1)+(q.p?' <span class="stern">★ wie in der Prüfung</span>':'')+'<span>'+(z.ok?(z.f.length?'0 Punkte':'✓ 1 Punkt'):'1 Punkt')+'</span></header><div class="in"><p>'+esc(q.f)+'</p><div class="opt" data-ak="'+e.id+'">';
+ e.o.forEach(function(orig,k){var c='',aus=z.ok||z.f.indexOf(k)>=0;if(z.ok&&orig===0)c='r';else if(z.f.indexOf(k)>=0)c='f';else if(z.w===k)c='gew';
+  h+='<button data-k="'+k+'"'+(c?' class="'+c+'"':'')+(aus?' disabled':'')+' aria-pressed="'+(z.w===k?'true':'false')+'">'+esc(q.o[orig][0])+'</button>';});
+ h+='</div>';
+ if(!z.ok)h+='<div class="reihe"><button class="kn voll" data-akpruef="'+e.id+'"'+(z.w===null?' disabled':'')+'>Prüfen</button></div>';
+ if(z.ok)h+='<div class="rueck gut" aria-live="polite"><b>Richtig.</b> '+esc(q.o[0][1])+(z.f.length?' <span class="klein">Der erste Versuch war falsch: kein Punkt in dieser Runde. Die Frage kommt in einer der nächsten Runden wieder.</span>':'')+'</div>';
+ else if(z.l!==null)h+='<div class="rueck schlecht" aria-live="polite"><b>Leider falsch.</b> '+esc(q.o[e.o[z.l]][1])+' <b>Wählen Sie</b> eine andere Antwort.</div>';
+ return h+'</div></section>';
+}
+function akBauen(){
+ if(!S.ak||!S.ak.r||!S.ak.r.length||S.ak.r.some(function(e){return !AK.frage(e.id);}))akNeu();
+ var h='',fertig=true;
+ S.ak.r.forEach(function(e,n){h+=akKarte(e,n);if(!akZustand(e.id).ok)fertig=false;});
+ if(fertig)h+='<div class="fertigbox"><b>Runde fertig: '+akPunkte()+' von '+S.ak.r.length+' Punkten.</b><p>Fragen mit einem falschen ersten Versuch kommen in einer der nächsten Runden wieder.</p><button class="kn voll" data-akneu="1">Neue Fragen</button></div>';
+ else h+='<div class="reihe"><button class="kn" data-akneu="1">Neue Fragen</button></div>';
+ document.getElementById('runde').innerHTML=h;
+ var sicher=0,alle=AK.FRAGEN.filter(function(q){return !S.thema||q.t===S.thema;});
+ alle.forEach(function(q){if(S.st[q.id]===2)sicher+=1;});
+ document.getElementById('vorrat').textContent='Fragen zu dieser Auswahl: '+alle.length+'; davon schon im ersten Versuch richtig: '+sicher+'.';
+ bilanz();
+}
+function themaBauen(){
+ var h='<option value="">alle Themen</option>';
+ AK.THEMEN.forEach(function(t){h+='<option value="'+t[0]+'"'+(S.thema===t[0]?' selected':'')+'>'+t[1]+'</option>';});
+ document.getElementById('thema').innerHTML=h;
+}
+function reiter(name){
+ if(['start','ankreuzen','uebung','formeln'].indexOf(name)<0)name='start';
+ S.reiter=name;save();
+ ['start','ankreuzen','uebung','formeln'].forEach(function(r){document.getElementById('r-'+r).hidden=r!==name;});
+ [].forEach.call(document.querySelectorAll('[data-reiter]'),function(b){b.setAttribute('aria-selected',b.dataset.reiter===name?'true':'false');});
+ document.getElementById('neu').hidden=name!=='uebung';document.getElementById('frage').hidden=true;
+ window.scrollTo(0,0);
+}
+function karte(a){
+ var k=id(a.nr),h='<section class="karte" id="a'+k+'"><header>'+a.nr+'<span>'+zahl(a.p)+NB+(a.p===1?'Punkt':'Punkte')+'</span></header><div class="in">';
+ if(a.bild)h+=figur(a.bild);
+ if(a.angaben){h+='<div class="angaben"><b>'+esc(a.angabenTitel||'Angaben')+'</b><ul>';a.angaben.forEach(function(z){h+='<li>'+esc(z)+'</li>';});h+='</ul></div>';}
+ a.text.forEach(function(z){h+='<p>'+md(z)+'</p>';});
+ if(a.pruef){h+='<div class="pruef" data-pruef="'+a.nr+'">';a.pruef.forEach(function(p,i){h+='<label for="e'+k+i+'">'+esc(p.l)+'</label><input id="e'+k+i+'" inputmode="decimal" autocomplete="off"><span class="m" aria-live="polite"></span>';});h+='</div>';}
+ h+='<div class="reihe">';
+ if(a.pruef)h+='<button class="kn" data-pruefen="'+a.nr+'">Ergebnis prüfen</button>';
+ h+='<button class="kn" data-tipp="'+a.nr+'" aria-expanded="'+(S.tp[a.nr]?'true':'false')+'">Tipp</button><button class="kn voll" data-lsg="'+a.nr+'" aria-expanded="'+(S.auf[a.nr]?'true':'false')+'">Lösung zeigen</button></div>';
+ h+='<div class="tipp"'+(S.tp[a.nr]?'':' hidden')+'>'+esc(a.tipp)+'</div>';
+ h+='<div class="lsg"'+(S.auf[a.nr]?'':' hidden')+'>';a.lsg.forEach(function(z){h+='<p>'+esc(z)+'</p>';});if(a.bildLsg)h+=figur(a.bildLsg);
+ h+='<div class="punkte"><label for="p'+k+'">Meine Punkte:</label><select id="p'+k+'" data-pk="'+a.nr+'">'+optionen(a.p)+'</select><span>von '+zahl(a.p)+'</span></div></div>';
+ return h+'</div></section>';
+}
+function bauen(){
+ W=KT.ziehe(S.seed);A=KT.aufgaben(W);
+ var h='';
+ KT.TEILE.forEach(function(t){
+  h+='<h3 id="t'+t.n+'">Teil '+t.n+': '+esc(t.t)+' <small>'+t.p+NB+'Punkte</small></h3>';
+  if(t.n===1)h+='<p>Teil 1 bearbeiten Sie im Reiter „Ankreuzen“: zehn Fragen je Runde.</p><p><button class="kn" data-reiter="ankreuzen">Zum Reiter „Ankreuzen“</button></p>';
+  else A.forEach(function(a){if(a.teil===t.n)h+=karte(a);});
+ });
+ document.getElementById('arbeit').innerHTML=h;
+ A.forEach(function(a){var s=document.getElementById('p'+id(a.nr));if(s&&S.pk[a.nr]!==undefined)s.value=String(S.pk[a.nr]);});
+ bilanz();
+}
+function punkteTeil(n){
+ var p=0;
+ if(n===1)p=akPunkte();
+ else A.forEach(function(a){if(a.teil===n&&S.pk[a.nr])p+=Number(S.pk[a.nr]);});
+ return p;
+}
+function bilanz(){
+ var sum=0,h='<tr><th>Teil</th><th>Thema</th><th>Meine Punkte</th><th>von</th></tr>';
+ KT.TEILE.forEach(function(t,i){var p=punkteTeil(t.n);sum+=p;h+='<tr><td>'+t.n+'</td><td>'+NAME[i]+'</td><td'+(p<t.p/2?'':' class="gut"')+'><b>'+zahl(p)+'</b></td><td>'+t.p+'</td></tr>';});
+ h+='<tr><th colspan="2">Summe</th><th>'+zahl(sum)+'</th><th>50</th></tr>';
+ document.getElementById('tabelle').innerHTML=h;
+ document.getElementById('summe').textContent='Ankreuzen: '+zahl(punkteTeil(1))+' von 10; Übung: '+zahl(sum-punkteTeil(1))+' von 40';
+}
+function lesen(t){t=String(t).replace(/\s| /g,'').replace(/[a-zA-Zäöü²³]+$/,'').replace(',','.');if(t===''||isNaN(Number(t)))return null;return Number(t);}
+function aufgabe(nr){for(var i=0;i<A.length;i++)if(A[i].nr===nr)return A[i];}
+
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var nr;
+ if(b.dataset.reiter){reiter(b.dataset.reiter);return;}
+ if(b.parentNode.dataset&&b.parentNode.dataset.ak){var z0=akZustand(b.parentNode.dataset.ak);if(!z0.ok){z0.w=Number(b.dataset.k);save();akBauen();}return;}
+ if(b.dataset.akpruef){var aid=b.dataset.akpruef,z1=akZustand(aid),e1=S.ak.r.filter(function(x){return x.id===aid;})[0];if(z1.w===null)return;
+  if(e1.o[z1.w]===0){z1.ok=true;S.st[aid]=z1.f.length?1:2;}else{z1.f.push(z1.w);z1.l=z1.w;z1.w=null;S.st[aid]=1;}
+  save();akBauen();var ziel=document.getElementById('k'+aid);if(ziel&&ziel.querySelector('.rueck'))ziel.querySelector('.rueck').scrollIntoView({block:'nearest'});return;}
+ if(b.id==='akneu'||b.dataset.akneu){akNeu();akBauen();document.getElementById('r-ankreuzen').scrollIntoView();return;}
+ if((nr=b.dataset.tipp)){S.tp[nr]=!S.tp[nr];b.setAttribute('aria-expanded',S.tp[nr]?'true':'false');b.closest('.in').querySelector('.tipp').hidden=!S.tp[nr];save();return;}
+ if((nr=b.dataset.lsg)){S.auf[nr]=!S.auf[nr];b.setAttribute('aria-expanded',S.auf[nr]?'true':'false');b.closest('.in').querySelector('.lsg').hidden=!S.auf[nr];save();return;}
+ if((nr=b.dataset.pruefen)){var a=aufgabe(nr),fe=b.closest('.in').querySelectorAll('.pruef input'),ma=b.closest('.in').querySelectorAll('.pruef .m');
+  a.pruef.forEach(function(p,i){var v=lesen(fe[i].value),ok=v!==null&&p.soll.some(function(s){return Math.abs(v-s)<0.006;});ma[i].textContent=v===null?'':(ok?'✓':'✗');ma[i].className='m '+(ok?'gut':'schlecht');ma[i].setAttribute('aria-label',ok?'richtig':'noch nicht richtig');});return;}
+ if(b.id==='neu'){document.getElementById('frage').hidden=false;return;}
+ if(b.id==='nein'){document.getElementById('frage').hidden=true;return;}
+ if(b.id==='ja'){S.seed=neuerSeed();S.pk={};S.auf={};S.tp={};save();document.getElementById('frage').hidden=true;bauen();document.getElementById('ueben').scrollIntoView();return;}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.dataset.pk){S.pk[t.dataset.pk]=Number(t.value);save();bilanz();}
+ if(t.dataset.kann){S.kann[t.dataset.kann]=t.checked;save();}
+ if(t.id==='thema'){S.thema=t.value;save();akNeu();akBauen();}
+});
+teileBauen();themaBauen();bauen();akBauen();
+var anker=(location.hash||'').replace('#','');reiter(anker==='ankreuzen'||anker==='uebung'||anker==='formeln'?anker:S.reiter);
+})();
+</script>
+</body>
+</html>
