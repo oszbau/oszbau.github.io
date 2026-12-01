@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Tolga Guerdal">
-<meta name="stand" content="2026-11">
+<meta name="stand" content="2026-12">
 <title>LF 3: KA-Training</title>
 <style>
 :root{--a:#1f2326;--o:#f29100;--g:#eef0f2;--l:#d3d8dc;--r:#b3261e;--t:#4a5057;--gr:#1b6e3c}
@@ -101,7 +101,8 @@ select{font:inherit;padding:.4rem .5rem;border:1px solid var(--a);border-radius:
 <li>Die Formeln und Tabellenwerte für die Rechnungen stehen auf der letzten Seite der Arbeit. Hier finden Sie sie im Reiter „Formeln“.</li>
 <li>Zu jeder Rechnung gehört der Rechenweg. Zu jedem Ergebnis gehört die Einheit.</li>
 <li>Teil 1 ist zum Ankreuzen: fünf Antworten, genau eine ist richtig.</li>
-<li>Manche Kästen beginnen mit „Rechnen Sie weiter mit diesen Werten“. Diese Werte sind neu. So können Sie weiterrechnen, auch wenn vorher etwas falsch war.</li>
+<li>Neu in Teil 2: Sie lesen Maße aus einem Grundriss ab und schreiben sie in Metern auf.</li>
+<li>Nicht in dieser Arbeit: Mörtelgruppen und die Mörtelrechnung (Mörtelfaktor, Raumteile, Säcke). Dazu üben Sie später: am Ende des Reiters „Übung“ und im Reiter „Ankreuzen“ mit dem Thema „Mörtel rechnen“.</li>
 </ul></div>
 <div class="kasten"><h4>So üben Sie</h4>
 <ol>
@@ -131,7 +132,7 @@ select{font:inherit;padding:.4rem .5rem;border:1px solid var(--a);border-radius:
 <details><summary>Schichten</summary>
 <ul><li>Schichtzahl = Mauerhöhe : Schichthöhe</li><li>Mauerhöhe = Schichtzahl · Schichthöhe</li></ul>
 <table><tr><th>Format</th><th>DF</th><th>NF</th><th>2&nbsp;DF</th></tr><tr><th>Schichthöhe</th><td>6,25&nbsp;cm</td><td>8,33&nbsp;cm</td><td>12,5&nbsp;cm</td></tr></table></details>
-<details><summary>Mörtel</summary>
+<details><summary>Mörtel rechnen (kommt erst nach der Klassenarbeit)</summary>
 <ul>
 <li>Ausgangsstoffe = Mörtel · Mörtelfaktor</li>
 <li>Mörtelfaktor: 1,6 bei baufeuchtem Sand; 1,4 bei trockenem Sand</li>
@@ -211,6 +212,10 @@ var KT = (function () {
   function liter(x) { return knapp(x, 1) + NB + 'l'; }
   function qm(h) { return de(h / 100, 2) + NB + 'm²'; }            /* h = Hundertstel m² */
   function pkt(p) { return '[' + knapp(p, 1) + NB + 'P.]'; }
+  function hoch(mm) {                            /* Masszahl wie in der Bauzeichnung: halbe Zentimeter als hochgestellte 5 */
+    var halb = mm % 10 === 5, g = halb ? mm - 5 : mm;
+    return (g < 1000 ? String(g / 10) : de(g / 1000, 2)) + (halb ? '⁵' : '');
+  }
 
   /* ---------- Wertebereiche ---------- */
   var BER = {
@@ -243,11 +248,18 @@ var KT = (function () {
       { f: 'NF', d: '11,5' + NB + 'cm', n: 50, m: 27 }
     ],
     abstand: [40, 45, 50, 60, 65, 70],           /* cm vor der Mauer in 5.3 */
+    plan: {                                      /* Bild 1: Grundriss zum Ablesen; Baunennmasse in mm */
+      d: 365,                                    /* Aussenwand 36,5 cm */
+      li: [3885, 4385, 4635],                    /* Raum innen: Laenge (31; 35; 37 Koepfe als Innenmass) */
+      ti: [2885, 3135, 3385],                    /* Raum innen: Breite (23; 25; 27 Koepfe als Innenmass) */
+      tuerP: [1115, 1240, 1490], tuerB: [1135, 1260], tuerH: 2135,          /* Pfeiler links der Tuer (Aussenmass); Tuer */
+      fbP: [1490, 1740], fbB: [1260, 1510],                                  /* Fenster in der oberen Wand */
+      fcP: [1240, 1490], fcB: [1135, 1260],                                  /* Fenster in der rechten Wand */
+      fenster: [{ brh: 875, h: 1260 }, { brh: 1000, h: 1135 }, { brh: 625, h: 1510 }]   /* Bruestung + Hoehe = 2,135 m */
+    },
     k8: {
       oeffnung: { L: [4000, 5000, 7000], H: [2500, 3250] },
-      saecke: [90, 110, 150, 170, 190],
-      mass: [9, 10, 12, 14],
-      faktor: [200, 250, 350, 450]
+      mass: [9, 10, 12, 14]
     }
   };
 
@@ -278,12 +290,15 @@ var KT = (function () {
     'den Stein setzen, an den Nachbarstein schieben und ausrichten',
     'den herausgequollenen Mörtel mit der Kelle abnehmen'
   ];
-  var BILD5 = ['Stoßfuge', 'Lagerfuge', 'Kopffläche', 'Lagerfläche'];   /* Ziele der vier Hinweislinien in Bild 3 */
+  var BILD5 = ['Stoßfuge', 'Lagerfuge', 'Kopffläche', 'Lagerfläche'];   /* Ziele der vier Hinweislinien in Bild 4 */
 
   /* ---------- Werte ziehen ---------- */
   function ziehe(seed) {
     var r = rng(seed), W = { seed: seed };
-    W.t2 = { paar: wahl(r, [[1, 2], [1, 3], [2, 3]]), auf: wahl(r, [1, 3]) };
+    var P = BER.plan, fe2 = misch(r, [0, 1, 2]);
+    W.t2 = { paar: wahl(r, [[1, 2], [1, 3], [2, 3]]), auf: wahl(r, [1, 3]),
+      li: wahl(r, P.li), ti: wahl(r, P.ti), tp: wahl(r, P.tuerP), tb: wahl(r, P.tuerB), bp: wahl(r, P.fbP), bb: wahl(r, P.fbB),
+      cp: wahl(r, P.fcP), cb: wahl(r, P.fcB), fb: fe2[0], fc: fe2[1], buchst: misch(r, ['a', 'b', 'c']) };   /* buchst: Tuer; Fenster oben; Fenster rechts */
     W.t3 = { erkl: wahl(r, ['A', 'B']), bauteile: wahl(r, [[0, 1], [0, 2], [1, 2]]) };
     var sch = wahl(r, BER.schicht);
     W.t4 = { a: wahl(r, BER.aussen), b: wahl(r, BER.innen), c: wahl(r, BER.anbau), d: wahl(r, BER.dicke), erkl: wahl(r, ['a', 'c']), f: sch.f, sh: sch.sh, h: wahl(r, sch.h) };
@@ -293,8 +308,8 @@ var KT = (function () {
     W.t6 = { ursache: wahl(r, [0, 1]), klasse: wahl(r, [0, 1, 2]), mv: wahl(r, BER.moertel), sand: wahl(r, [0, 1]), mi: mi, v: wahl(r, BER.mischung[mi].v) };
     var wd = wahl(r, BER.wand);
     W.t7 = { L: wd[0], H: wd[1], tu: wd[2], fe: wd[3], st: wd[4] };
-    var art = wahl(r, ['oeffnung', 'saecke', 'mass', 'faktor']);
-    W.t8 = { art: art, L: wahl(r, BER.k8.oeffnung.L), H: wahl(r, BER.k8.oeffnung.H), z: wahl(r, BER.k8.saecke), n: wahl(r, BER.k8.mass), v: wahl(r, BER.k8.faktor) };
+    var art = wahl(r, ['oeffnung', 'mass']);
+    W.t8 = { art: art, L: wahl(r, BER.k8.oeffnung.L), H: wahl(r, BER.k8.oeffnung.H), n: wahl(r, BER.k8.mass) };
     return W;
   }
 
@@ -303,6 +318,9 @@ var KT = (function () {
   function auf(x100) { return Math.floor((x100 + 99) / 100); }              /* Hundertstel -> ganze Zahl, aufgerundet */
   function rechne(W) {
     var R = {};
+    var g = W.t2, d2 = 2 * BER.plan.d;
+    R.plan = { L: g.li + d2, B: g.ti + d2 };
+    R.plan.tr = R.plan.L - g.tp - g.tb; R.plan.br = R.plan.L - g.bp - g.bb; R.plan.cr = R.plan.B - g.cp - g.cb;     /* Reststuecke der Massketten */
     var t = W.t4;
     R.a = t.a * 125 - 10; R.b = t.b * 125 + 10; R.c = t.c * 125;            /* mm */
     R.schichtRoh = t.h * 10 / t.sh; R.schichten = Math.round(R.schichtRoh);
@@ -322,9 +340,7 @@ var KT = (function () {
     R.moertelGenau = Math.ceil((R.wandMm2 - R.oeMm2) * st.m / 1e6 - 1e-9);
     var k = W.t8;
     if (k.art === 'oeffnung') { R.k8wand = hundertstel(k.L * k.H); R.k8oe = hundertstel(1260 * 1260); R.k8 = R.k8wand - R.k8oe; }
-    if (k.art === 'saecke') { R.k8roh = k.z / 20; R.k8falsch = Math.floor(R.k8roh); R.k8 = Math.ceil(R.k8roh); }
     if (k.art === 'mass') { R.k8falsch = k.n * 125 - 10; R.k8 = k.n * 125 + 10; }
-    if (k.art === 'faktor') { R.k8 = k.v * 14 / 10; }
     return R;
   }
 
@@ -335,12 +351,26 @@ var KT = (function () {
 
     /* Teil 2 */
     t = W.t2;
-    A.push({ nr: '2.1', teil: 2, p: 2, bild: 'grundriss',
+    var pl = R.plan, PL = BER.plan, fo = PL.fenster[t.fb], fr = PL.fenster[t.fc], bu = t.buchst;
+    var masse = [['Länge des Gebäudes, außen', pl.L], ['Dicke der Außenwand', PL.d], ['Breite des Raums, innen', t.ti],
+      ['Breite von Öffnung ' + bu[0], t.tb], ['Höhe von Öffnung ' + bu[0], PL.tuerH],
+      ['Breite von Öffnung ' + bu[1], t.bb], ['Höhe von Öffnung ' + bu[1], fo.h], ['Brüstungshöhe von Öffnung ' + bu[2], fr.brh]];
+    A.push({ nr: '2.1', teil: 2, p: 4, bild: 'plan',
+      text: ['**Lesen Sie** in Bild 1 die acht Maße der Liste **ab**. **Schreiben Sie** jeden Wert in Metern **auf**.'],
+      tipp: 'Unter 1' + NB + 'm steht ein Maß in cm; ab 1' + NB + 'm steht es in m. Die kleine hochgestellte 5 bedeutet 5' + NB + 'mm. Bei Türen und Fenstern stehen zwei Maße an der Maßlinie: oben die Breite, unten die Höhe. BRH ist die Brüstungshöhe.',
+      lsg: masse.map(function (y) { return y[0] + ': im Bild ' + hoch(y[1]) + '; das sind ' + m2(y[1]) + ' ' + pkt(0.5); }),
+      pruef: masse.map(function (y) { return { l: y[0] + ' in m', soll: [y[1] / 1000], tol: 0.0004 }; }) });
+    var art3 = ['Tür', 'Fenster', 'Fenster'], zu = ['a', 'b', 'c'].map(function (b) { return b + ': ' + art3[bu.indexOf(b)] + ' ' + pkt(0.5); });
+    A.push({ nr: '2.2', teil: 2, p: 2,
+      text: ['In Bild 1 tragen drei Öffnungen die Buchstaben a, b und c. **Ordnen Sie** jeder Öffnung **zu**: Tür oder Fenster. **Nennen Sie** das Merkmal, an dem Sie die Tür erkennen.'],
+      tipp: 'Eine Tür hat ein Türblatt, das aufschlägt. Bei einem Fenster steht eine Brüstungshöhe.',
+      lsg: [zu.join('; '), 'Merkmal der Tür: Türblatt mit Viertelkreis; keine Brüstung. ' + pkt(0.5) + ' Die Fenster erkennen Sie an den zwei schmalen Linien in der Wand und an der Angabe BRH.'] });
+    A.push({ nr: '2.3', teil: 2, p: 2, bild: 'grundriss',
       angaben: ['Die Decke liegt auf den vier Außenwänden.', 'Wand 2 ist 24' + NB + 'cm dick. Sie ist mit Wand 1 im Verband gemauert.', 'Wand 3 ist 11,5' + NB + 'cm dick.'],
-      text: ['**Ordnen Sie** den Wänden ' + t.paar[0] + ' und ' + t.paar[1] + ' je eine Wandart **zu**: tragend, aussteifend oder nichttragend. **Begründen Sie** mit Bild 1, woran Sie die Wandart erkennen.'],
+      text: ['**Ordnen Sie** den Wänden ' + t.paar[0] + ' und ' + t.paar[1] + ' je eine Wandart **zu**: tragend, aussteifend oder nichttragend. **Begründen Sie** mit Bild 2, woran Sie die Wandart erkennen.'],
       tipp: 'Schauen Sie auf drei Dinge: die Dicke der Wand; ihre Lage; was auf ihr liegt.',
       lsg: t.paar.map(function (n) { return 'Wand ' + n + ': ' + WAND[n].art + ' ' + pkt(0.5) + '; Begründung: ' + WAND[n].grund + ' ' + pkt(0.5); }) });
-    A.push({ nr: '2.2', teil: 2, p: 1,
+    A.push({ nr: '2.4', teil: 2, p: 1,
       text: ['Wand ' + t.auf + ' hat mehrere Aufgaben. **Nennen Sie** zwei davon.'],
       tipp: 'Denken Sie an Lasten, Wind, Wärme, Schall und an die Räume.',
       lsg: ['Zwei Aufgaben aus dieser Liste, je ' + pkt(0.5) + ': ' + AUFGABEN[t.auf] + '.'] });
@@ -404,7 +434,7 @@ var KT = (function () {
     t = W.t5;
     var B = 'ABCD';
     A.push({ nr: '5.1', teil: 5, p: 2, bild: 'mauer',
-      text: ['**Benennen Sie** in Bild 3 die vier Teile mit den Buchstaben A, B, C und D.'],
+      text: ['**Benennen Sie** in Bild 4 die vier Teile mit den Buchstaben A, B, C und D.'],
       tipp: 'Zwei Buchstaben zeigen auf Fugen, zwei auf Flächen des Steins.',
       lsg: [[0, 1, 2, 3].map(function (j) { return B[j] + ': ' + BILD5[t.buchst[j]] + ' ' + pkt(0.5); }).join('; ')] });
     var E = 'ABCDE', reihen = [];
@@ -433,20 +463,20 @@ var KT = (function () {
       : { nr: '6.1', teil: 6, p: 1, text: ['Ein Mörtel ist beim Mischen sehr trocken und krümelig. Später ist er nicht fest genug. **Nennen Sie** die Ursache.'], tipp: 'Was macht den Mörtel plastisch?',
         lsg: ['zu wenig Anmachwasser; die Körner sind nicht ganz mit Bindemittelleim umhüllt ' + pkt(1)] });
     x = BER.klasse[t.klasse];
-    A.push({ nr: '6.2', teil: 6, p: 2,
+    A.push({ nr: 'Zusatz 1', teil: 'Z', p: 2,
       angaben: ['Für die Innenwände steht im Plan ein Mörtel der Mörtelklasse ' + x.k + '.'],
       text: ['**Nennen Sie** zu dieser Mörtelklasse die Mörtelgruppe. **Nennen Sie** auch das Bindemittel.'],
       tipp: 'Fünf Klassen, fünf Gruppen: M' + NB + '1; M' + NB + '2,5; M' + NB + '5; M' + NB + '10; M' + NB + '20 gehören zu I; II; II' + NB + 'a; III; III' + NB + 'a.',
       lsg: ['Mörtelgruppe ' + x.g + ' ' + pkt(1), 'Bindemittel: ' + x.b + ' ' + pkt(1)] });
     var sd = BER.sand[t.sand];
-    A.push({ nr: '6.3', teil: 6, p: 1,
+    A.push({ nr: 'Zusatz 2', teil: 'Z', p: 1,
       angaben: ['Mörtel für die Hofmauer: ' + liter(t.mv), 'Der Sand ist ' + sd.n + '.'],
       text: ['**Lesen Sie** den Mörtelfaktor bei den Formeln **ab**. **Berechnen Sie** das Volumen der Ausgangsstoffe.'],
       tipp: 'Beim Anmachen wird das Volumen kleiner. Sie brauchen deshalb mehr Ausgangsstoffe als Mörtel.',
       lsg: ['Mörtelfaktor bei ' + (sd.n === 'trocken' ? 'trockenem' : 'baufeuchtem') + ' Sand: ' + de(sd.f / 10, 1) + '; ' + liter(t.mv) + ' · ' + de(sd.f / 10, 1) + ' = ' + liter(R.ausgang) + ' ' + pkt(1)],
       pruef: [{ l: 'Ausgangsstoffe in l', soll: [R.ausgang] }] });
     var mi = BER.mischung[t.mi];
-    A.push({ nr: '6.4 a)', teil: 6, p: 2,
+    A.push({ nr: 'Zusatz 3', teil: 'Z', p: 2,
       angabenTitel: 'Rechnen Sie weiter mit diesen Werten. Sie sind neu.',
       angaben: ['1 Sack Zement hat 20' + NB + 'l.', 'Ausgangsstoffe: ' + liter(t.v), 'Mischung in Raumteilen: ' + mi.text],
       text: ['**Berechnen Sie** das Volumen von 1 Raumteil. **Berechnen Sie** dann jeden Bestandteil in Litern.'],
@@ -454,12 +484,12 @@ var KT = (function () {
       lsg: [mi.teile.map(function (y) { return y[1]; }).join(' + ') + ' = ' + R.summe + ' Raumteile; ' + liter(t.v) + ' : ' + R.summe + ' = ' + liter(R.rt) + ' je Raumteil ' + pkt(1),
         R.teile.map(function (y) { return y[0] + ': ' + y[1] + ' · ' + liter(R.rt) + ' = ' + liter(y[2]); }).join('; ') + ' ' + pkt(1)],
       pruef: R.teile.map(function (y) { return { l: y[0] + ' in l', soll: [y[2]] }; }) });
-    A.push({ nr: '6.4 b)', teil: 6, p: 1,
-      text: ['**Berechnen Sie** die Zahl der Zementsäcke für die Bestellung. Es gibt nur ganze Säcke.'],
+    A.push({ nr: 'Zusatz 4', teil: 'Z', p: 1,
+      text: ['**Berechnen Sie** mit dem Zement aus Zusatz 3 die Zahl der Zementsäcke für die Bestellung. Es gibt nur ganze Säcke.'],
       tipp: 'Halbe Säcke gibt es nicht. Was machen Sie mit dem Rest?',
       lsg: [liter(R.zement) + ' : 20' + NB + 'l = ' + knapp(R.saeckeRoh, 2) + (R.saeckeRoh === R.saecke ? '; das sind ' : '; aufgerundet ') + R.saecke + ' Säcke ' + pkt(1)],
       pruef: [{ l: 'Säcke', soll: [R.saecke] }] });
-    A.push({ nr: '6.5', teil: 6, p: 1,
+    A.push({ nr: '6.2', teil: 6, p: 1,
       text: ['Ein Kollege mischt Mörtel ohne Handschuhe und ohne Brille. **Begründen Sie**, warum das gefährlich ist. **Nennen Sie** eine Schutzmaßnahme.'],
       tipp: 'Frischer Mörtel ist eine Lauge.',
       lsg: ['Frischer Mörtel ist ätzend: Er kann die Haut und die Augen verätzen. ' + pkt(0.5) + ' Schutz: Handschuhe tragen; Schutzbrille tragen; Hautkontakt vermeiden. ' + pkt(0.5)] });
@@ -492,13 +522,6 @@ var KT = (function () {
       tipp: 'Wo werden keine Steine gebraucht?',
       lsg: ['Fehler: Das Fenster ist nicht abgezogen. ' + pkt(1), 'Fenster: ' + m2(1260) + ' · ' + m2(1260) + ' ≈ ' + qm(R.k8oe) + '; ' + qm(R.k8wand) + ' − ' + qm(R.k8oe) + ' = ' + qm(R.k8) + ' ' + pkt(1)],
       pruef: [{ l: 'Fläche in m²', soll: [R.k8 / 100] }] });
-    if (t.art === 'saecke') A.push({ nr: '8.1', teil: 8, p: 2,
-      angabenTitel: 'Die Rechnung eines Kollegen',
-      angaben: ['Für den Mörtel werden ' + liter(t.z) + ' Zement gebraucht. 1 Sack hat 20' + NB + 'l.', 'Der Kollege rechnet: ' + liter(t.z) + ' : 20' + NB + 'l = ' + knapp(R.k8roh, 1) + '. Er bestellt ' + R.k8falsch + ' Säcke.'],
-      text: ['**Nennen Sie** den Fehler in dieser Bestellung. **Nennen Sie** dann die richtige Zahl der Säcke.'],
-      tipp: 'Reicht der Zement?',
-      lsg: ['Fehler: Er hat abgerundet. Dann fehlt Zement. ' + pkt(1), 'Säcke immer aufrunden: ' + R.k8 + ' Säcke ' + pkt(1)],
-      pruef: [{ l: 'Säcke', soll: [R.k8] }] });
     if (t.art === 'mass') A.push({ nr: '8.1', teil: 8, p: 2,
       angabenTitel: 'Die Rechnung eines Kollegen',
       angaben: ['Eine Türöffnung zwischen zwei Mauerteilen ist im Entwurf ' + t.n + ' Köpfe breit.', 'Der Kollege rechnet: ' + t.n + ' · 12,5' + NB + 'cm − 1' + NB + 'cm = ' + cm(R.k8falsch) + '.'],
@@ -506,23 +529,17 @@ var KT = (function () {
       tipp: 'Welche Maßart hat eine Öffnung?',
       lsg: ['Fehler: Eine Öffnung ist ein Innenmaß. Er hat wie bei einem Außenmaß 1' + NB + 'cm abgezogen. ' + pkt(1), 'Richtig: ' + t.n + ' · 12,5' + NB + 'cm + 1' + NB + 'cm = ' + cm(R.k8) + ' ' + pkt(1)],
       pruef: [{ l: 'Maß in cm', soll: [R.k8 / 10] }] });
-    if (t.art === 'faktor') A.push({ nr: '8.1', teil: 8, p: 2,
-      angabenTitel: 'Die Bestellung einer Kollegin',
-      angaben: ['Für eine Wand werden ' + liter(t.v) + ' Mörtel gebraucht. Der Sand ist trocken.', 'Die Kollegin misst ab: Sand und Bindemittel, zusammen ' + liter(t.v) + '.'],
-      text: ['**Nennen Sie** den Fehler in dieser Bestellung. **Berechnen Sie** dann, wie viele Liter Ausgangsstoffe wirklich nötig sind.'],
-      tipp: 'Was passiert mit dem Volumen, wenn Wasser dazukommt?',
-      lsg: ['Fehler: Sie hat ohne Mörtelfaktor gerechnet. Beim Anmachen wird das Volumen kleiner. ' + pkt(1), 'Richtig: ' + liter(t.v) + ' · 1,4 = ' + liter(R.k8) + ' ' + pkt(1)],
-      pruef: [{ l: 'Ausgangsstoffe in l', soll: [R.k8] }] });
-    return A;
+    return A.filter(function (a) { return a.teil !== 'Z'; }).concat(A.filter(function (a) { return a.teil === 'Z'; }));
   }
 
   var TEILE = [
-    { n: 1, t: 'Ankreuzen', p: 10 }, { n: 2, t: 'Die Wände der Werkstatt', p: 3 }, { n: 3, t: 'Die Steine', p: 8 },
-    { n: 4, t: 'Die Maße der Hofmauer', p: 10 }, { n: 5, t: 'Das Mauern', p: 4 }, { n: 6, t: 'Der Mörtel', p: 8 },
+    { n: 1, t: 'Ankreuzen', p: 10 }, { n: 2, t: 'Grundriss und Wände', p: 9 }, { n: 3, t: 'Die Steine', p: 8 },
+    { n: 4, t: 'Die Maße der Hofmauer', p: 10 }, { n: 5, t: 'Das Mauern', p: 4 }, { n: 6, t: 'Der Mörtel', p: 2 },
     { n: 7, t: 'Der Baustoffbedarf', p: 5 }, { n: 8, t: 'Kontrollieren', p: 2 }
   ];
 
-  return { BER: BER, TEILE: TEILE, BILD5: BILD5, ziehe: ziehe, rechne: rechne, aufgaben: aufgaben, kette: kette, cm: cm, m2: m2, de: de, knapp: knapp, NB: NB };
+  var ZUSATZ = { t: 'Zusatz: Mörtel rechnen (kommt erst nach der Klassenarbeit)', h: 'Mörtelgruppen, Mörtelfaktor, Raumteile und Säcke kommen in dieser Klassenarbeit nicht vor. Hier üben Sie später damit. Die Punkte zählen nicht zur Summe.' };
+  return { BER: BER, TEILE: TEILE, ZUSATZ: ZUSATZ, hoch: hoch, BILD5: BILD5, ziehe: ziehe, rechne: rechne, aufgaben: aufgaben, kette: kette, cm: cm, m2: m2, de: de, knapp: knapp, NB: NB };
 })();
 if (typeof module !== 'undefined') module.exports = KT;
 
@@ -543,7 +560,7 @@ var AK = (function () {
   function Q(id, t, p, f, r, b, falsch) {
     F.push({ id: id, t: t, p: p, f: nb(f), o: [[nb(r), nb(b)]].concat(falsch.map(function (x) { return [nb(x[0]), nb(x[1])]; })) });
   }
-  var THEMEN = [['W', 'Wände'], ['S', 'Steine'], ['M', 'Maße'], ['A', 'Mauern'], ['O', 'Mörtel'], ['B', 'Baustoffbedarf']];
+  var THEMEN = [['W', 'Wände'], ['S', 'Steine'], ['M', 'Maße'], ['G', 'Grundriss lesen'], ['A', 'Mauern'], ['O', 'Mörtel'], ['B', 'Baustoffbedarf'], ['Z', 'Mörtel rechnen (nach der Klassenarbeit)']];
 
   /* ---------------- Wände ---------------- */
   Q('W01', 'W', 0, 'Welche Wand trennt nur Räume und trägt keine Decke?', 'die nichttragende Wand', 'Nichttragende Wände grenzen Räume ab. Sie tragen nur ihr eigenes Gewicht. Buch S. 84.',
@@ -793,12 +810,38 @@ var AK = (function () {
   Q('B09', 'B', 0, 'Wovon hängt ab, wie viele Steine 1 m² Wand braucht?', 'vom Steinformat und von der Wanddicke', 'Beides lesen Sie in der Tabelle ab. Buch S. 117.',
     [['nur von der Länge der Wand', 'Die Länge bestimmt die Fläche, nicht den Bedarf je m².'], ['von der Farbe der Steine', 'Die Farbe spielt keine Rolle.'], ['vom Wetter', 'Das Wetter spielt keine Rolle.'], ['von der Zahl der Fenster', 'Fenster verkleinern die Fläche, ändern aber nicht den Bedarf je m².']]);
 
+  /* ---------------- Grundriss lesen ---------------- */
+  Q('G01', 'G', 1, 'Wofür steht die Abkürzung BRH in einem Grundriss?', 'Brüstungshöhe', 'BRH ist der Abstand von der Oberkante des fertigen Fußbodens bis zur Unterkante der Fensteröffnung. Buch S. 125.',
+    [['Breite der Öffnung', 'Die Breite steht als Maßzahl über der Maßlinie.'], ['Höhe der Fensteröffnung', 'Die Höhe der Öffnung steht unter der Maßlinie.'], ['Höhe des Raums', 'Die Raumhöhe zeigt der Schnitt, nicht der Grundriss.'], ['Höhe des Sturzes über dem Fußboden', 'BRH misst nur bis zur Unterkante der Öffnung.']]);
+  Q('G02', 'G', 0, 'An der Maßlinie einer Türöffnung stehen zwei Maße: eines über der Linie, eines unter der Linie. Was bedeutet das Maß unter der Linie?', 'die Höhe der Öffnung', 'Über der Maßlinie steht die Breite, darunter die Höhe der Öffnung.',
+    [['die Breite der Öffnung', 'Die Breite steht über der Maßlinie.'], ['die Dicke der Wand', 'Die Wanddicke hat ein eigenes Maß in der Maßkette.'], ['die Brüstungshöhe', 'Eine Tür hat keine Brüstung. Die Brüstungshöhe steht als BRH am Fenster.'], ['den Abstand zur nächsten Wand', 'Dieser Abstand ist ein eigenes Maß in der Maßkette.']]);
+  Q('G03', 'G', 1, 'Im Grundriss steht an einem Fenster BRH 87 mit einer kleinen hochgestellten 5. Wie hoch ist die Brüstung in Metern?', '0,875 m', '87 mit hochgestellter 5 sind 87,5 cm. Das sind 0,875 m.',
+    [['87,5 m', 'Maße unter 1 m stehen in cm: Es sind 87,5 cm.'], ['8,75 m', 'Von cm in m rücken Sie das Komma zwei Stellen nach links.'], ['0,87 m', 'Die hochgestellte 5 fehlt: Es sind 5 mm mehr.'], ['0,0875 m', 'Sie haben das Komma eine Stelle zu weit gerückt.']]);
+  Q('G04', 'G', 0, 'In einem Grundriss steht das Maß 1,13 mit einer kleinen hochgestellten 5. Wie schreiben Sie es in Metern?', '1,135 m', 'Ab 1 m steht das Maß in m. Die hochgestellte 5 ist die dritte Stelle nach dem Komma: 5 mm.',
+    [['1,13 m', 'Die hochgestellte 5 fehlt: Es sind 5 mm mehr.'], ['113,5 m', 'Das Maß steht schon in m.'], ['11,35 m', 'Das Komma bleibt, wo es ist. Die 5 kommt hinten an.'], ['1,18 m', 'Die 5 wird nicht dazugezählt. Sie steht für 5 mm.']]);
+  Q('G05', 'G', 0, 'Was zeigt ein Grundriss?', 'einen waagerechten Schnitt durch das Gebäude, von oben gesehen', 'Man sieht die Räume, die Wanddicken und die Öffnungen für Türen und Fenster.',
+    [['das Gebäude von vorn', 'Das zeigt die Ansicht.'], ['einen senkrechten Schnitt durch das Gebäude', 'Das zeigt der Schnitt.'], ['das Dach von oben', 'Das zeigt die Dachaufsicht.'], ['die Lage des Gebäudes auf dem Grundstück', 'Das zeigt der Lageplan.']]);
+  Q('G06', 'G', 0, 'Mit welcher Linie zeichnen Sie im Grundriss die Kanten von geschnittenen Wänden?', 'mit der breiten Volllinie', 'Schnittkanten sind breit. Sichtbare Kanten und Maßlinien sind schmal.',
+    [['mit der schmalen Volllinie', 'Schmal sind sichtbare Kanten, Maßlinien und Schraffuren.'], ['mit der Strichlinie', 'Die Strichlinie zeigt verdeckte Kanten.'], ['mit der Strichpunktlinie', 'Die Strichpunktlinie zeigt Achsen.'], ['mit einer Freihandlinie', 'Freihandlinien sind keine Linien für Wandkanten.']]);
+  Q('G07', 'G', 0, 'Was bedeutet die Schraffur in einer Wand im Grundriss?', 'Die Wand ist geschnitten.', 'Die Art der Schraffur zeigt den Baustoff, zum Beispiel Mauerwerk. Buch S. 125.',
+    [['Die Wand ist nichttragend.', 'Ob eine Wand trägt, zeigt die Schraffur nicht.'], ['Die Wand wird abgebrochen.', 'Abbruch wird anders gekennzeichnet.'], ['Die Wand ist verputzt.', 'Putz zeigt die Schraffur nicht.'], ['Die Wand ist eine Brandwand.', 'Eine Brandwand erkennt man nicht an der Schraffur.']]);
+  Q('G08', 'G', 0, 'Woran erkennen Sie im Grundriss eine Tür?', 'an der Öffnung mit Türblatt und Viertelkreis', 'Der Viertelkreis zeigt, wohin die Tür aufschlägt.',
+    [['an zwei schmalen Linien in der Wand', 'So ist ein Fenster gezeichnet.'], ['an der Angabe BRH', 'BRH steht an Fenstern.'], ['an der Schraffur', 'Die Schraffur zeigt geschnittenes Mauerwerk.'], ['an einem Kreuz in der Öffnung', 'Ein Kreuz steht nicht für eine Tür.']]);
+  Q('G09', 'G', 0, 'Welche Maßkette steht in einem Grundriss ganz außen?', 'die Maßkette mit dem Gesamtmaß', 'Nah am Gebäude stehen die Maße der Öffnungen und Wände. Ganz außen steht das Gesamtmaß.',
+    [['die Maßkette mit den Fenstern', 'Die Maße der Öffnungen stehen näher am Gebäude.'], ['die Maßkette mit den Innenwänden', 'Sie steht näher am Gebäude.'], ['die Brüstungshöhen', 'Die Brüstungshöhe steht als BRH direkt am Fenster.'], ['die Höhen der Türen', 'Die Höhe steht unter der Maßlinie der Öffnung.']]);
+  Q('G10', 'G', 1, 'Ein Fenster hat die Brüstungshöhe 1,00 m. Die Öffnung ist 1,26 m hoch. Wie hoch liegt die Oberkante der Öffnung über dem Fußboden?', '2,26 m', '1,00 m + 1,26 m = 2,26 m.',
+    [['0,26 m', 'Sie haben abgezogen. Die Öffnung beginnt über der Brüstung: zusammenzählen.'], ['1,26 m', 'Das ist nur die Höhe der Öffnung. Die Brüstung fehlt.'], ['1,00 m', 'Das ist nur die Brüstungshöhe: die Unterkante der Öffnung.'], ['2,52 m', 'Sie haben die Höhe der Öffnung doppelt gezählt.']]);
+
+  /* Themen neu zugeordnet: Zeichnungslesen zum Thema G; Moertelgruppen und Moertelrechnung zum Thema Z (nicht in dieser Klassenarbeit). */
+  var NACH_G = ['M15', 'M16', 'M17', 'M18'], NACH_Z = ['O05', 'O10', 'O11', 'O12', 'O13', 'O14', 'O15', 'O16', 'O17', 'O18', 'O19', 'O20', 'O25', 'O27'];
+  F.forEach(function (q) { if (NACH_G.indexOf(q.id) >= 0) q.t = 'G'; if (NACH_Z.indexOf(q.id) >= 0) q.t = 'Z'; });
+
   /* ---------------- Runde ziehen ---------------- */
   function misch(rnd, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* stand: {id: 2} = im ersten Versuch richtig; {id: 1} = erster Versuch falsch; thema: '' = alle. */
   function runde(stand, thema, rnd, n) {
     n = n || 10; stand = stand || {};
-    var pool = misch(rnd, F.filter(function (q) { return !thema || q.t === thema; }));
+    var pool = misch(rnd, F.filter(function (q) { return thema ? q.t === thema : q.t !== 'Z'; }));   /* ohne Thema: nur Stoff der Klassenarbeit */
     function rang(q) { return stand[q.id] === 1 ? 0 : (stand[q.id] === 2 ? 2 : 1); }     /* zuerst: zuletzt falsch; dann: noch nie gesehen; zuletzt: sitzt schon */
     pool.sort(function (a, b) { return rang(a) - rang(b); });
     var je = {}, aus = [], rest = [], grenze = thema ? n : 3;
@@ -827,15 +870,15 @@ function id(nr){return nr.replace(/[^0-9a-z]/g,'');}
 
 var UEBEN=[
  ['Wissen aus allen Themen; im Reiter „Ankreuzen“','alle Arbeitspakete; Buch S. 84 bis 117'],
- ['Wandarten und ihre Aufgaben','LS 3.1: AP 1.1; Buch S. 84'],
+ ['Maße aus dem Grundriss ablesen und in Metern schreiben; Öffnungen erkennen; Wandarten und ihre Aufgaben','LS 3.2: AP 2 (Grundriss); LS 3.1: AP 1.1; Buch S. 84, 124 und 125'],
  ['Bezeichnung eines Steins lesen; Stein auswählen und begründen','LS 3.1: AP 2.1, AP 3.1 bis 3.4, AP 5.1 und AP 6.1; Buch S. 85 bis 92'],
  ['Außenmaß, Innenmaß, Anbaumaß; zeichnen und bemaßen; Schichten','LS 3.2: AP 1.1, AP 1.2 und AP 2; Buch S. 101 und 102'],
  ['Flächen und Fugen; Arbeitsgänge; Arbeitsplatz','LS 3.2: AP 3; Buch S. 103 bis 105'],
- ['Bestandteile; Mörtelgruppen; Mörtelfaktor; Raumteile; Säcke','Lerntheke Mörtel: Station 1 bis 4; AP 2 (Mörtelmischungen); Buch S. 94 bis 99'],
+ ['Bestandteile; Fehler im Mörtel; Arbeitsschutz','Lerntheke Mörtel; Buch S. 94 bis 97'],
  ['Steine und Mörtel für eine Wand','LS 3.1: AP 7; Buch S. 116 und 117'],
- ['Fehler in einer Rechnung finden','Lerntheke Mörtel: Station 4; alle Rechenaufgaben']
+ ['Fehler in einer Rechnung finden','alle Rechenaufgaben zu Maßen und Baustoffbedarf']
 ];
-var NAME=['Ankreuzen','Wände','Steine','Maße','Mauern','Mörtel','Baustoffbedarf','Kontrollieren'];
+var NAME=['Ankreuzen','Grundriss und Wände','Steine','Maße','Mauern','Mörtel','Baustoffbedarf','Kontrollieren'];
 function teileBauen(){
  var h='';
  KT.TEILE.forEach(function(t,i){
@@ -855,6 +898,45 @@ function li(x1,y1,x2,y2,f,b){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y
 function re(x,y,w,h,fill,f,b){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(fill||'none')+'" stroke="'+(f||'#1f2326')+'" stroke-width="'+(b||1.5)+'"/>';}
 function mass(x1,x2,y,t,f){f=f||'#1f2326';var s=li(x1,y,x2,y,f)+li(x1,y-7,x1,y+7,f)+li(x2,y-7,x2,y+7,f)+li(x1-4,y+4,x1+4,y-4,f,1.6)+li(x2-4,y+4,x2+4,y-4,f,1.6);return s+tx((x1+x2)/2,y-5,t,{f:f});}
 
+function hz(mm){                                   /* Masszahl wie in der Bauzeichnung: halbe Zentimeter als kleine hochgestellte 5 */
+ var halb=mm%10===5,g=halb?mm-5:mm;
+ return esc(g<1000?String(g/10):KT.de(g/1000,2))+(halb?'<tspan class="hoch" dy="-6" font-size="12">5</tspan>':'');
+}
+function txh(x,y,inh,r){return '<text x="'+x+'" y="'+y+'" text-anchor="middle"'+(r?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+inh+'</text>';}
+function mk(x1,x2,y,oben,unten){                   /* Masslinie waagerecht: Zahl ueber der Linie; bei Oeffnungen die Hoehe darunter */
+ var s=li(x1,y,x2,y)+li(x1,y-7,x1,y+7)+li(x2,y-7,x2,y+7)+li(x1-4,y+4,x1+4,y-4,'#1f2326',1.6)+li(x2-4,y+4,x2+4,y-4,'#1f2326',1.6)+txh((x1+x2)/2,y-6,oben);
+ return unten?s+txh((x1+x2)/2,y+19,unten):s;
+}
+function mkv(x,y1,y2,links,rechts){                /* Masslinie senkrecht: Zahl links der Linie; bei Oeffnungen die Hoehe rechts */
+ var s=li(x,y1,x,y2)+li(x-7,y1,x+7,y1)+li(x-7,y2,x+7,y2)+li(x-4,y1+4,x+4,y1-4,'#1f2326',1.6)+li(x-4,y2+4,x+4,y2-4,'#1f2326',1.6)+txh(x-6,(y1+y2)/2,links,1);
+ return rechts?s+txh(x+19,(y1+y2)/2,rechts,1):s;
+}
+function weiss(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff"/>';}
+function bildPlan(){
+ var t=W.t2,R=KT.rechne(W).plan,P=KT.BER.plan,fo=P.fenster[t.fb],fr=P.fenster[t.fc],k=0.043,d=P.d*k,s='';
+ var x0=68,y0=92,x1=x0+R.L*k,y1=y0+R.B*k;
+ s+=tx(4,16,'Maße in m und cm; ohne Maßstab',{a:'start'});
+ s+=re(x0,y0,x1-x0,y1-y0,'url(#sch)')+re(x0+d,y0+d,x1-x0-2*d,y1-y0-2*d,'#fff');
+ var ta=x0+t.tp*k,tb=ta+t.tb*k,rT=tb-ta;                                  /* Tuer in der unteren Wand */
+ s+=weiss(ta,y1-d-1,tb-ta,d+3)+li(ta,y1-d,ta,y1)+li(tb,y1-d,tb,y1)+li(ta,y1-d,ta,y1-d-rT,'#1f2326',1.8);
+ s+='<path d="M '+ta+' '+(y1-d-rT)+' A '+rT+' '+rT+' 0 0 1 '+tb+' '+(y1-d)+'" fill="none" stroke="#1f2326" stroke-width="1"/>';
+ var ba=x0+t.bp*k,bb=ba+t.bb*k;                                           /* Fenster in der oberen Wand */
+ s+=weiss(ba,y0-2,bb-ba,d+3)+li(ba,y0,ba,y0+d)+li(bb,y0,bb,y0+d)+li(ba,y0+d*.35,bb,y0+d*.35,'#1f2326',1)+li(ba,y0+d*.65,bb,y0+d*.65,'#1f2326',1);
+ var cb=y1-t.cp*k,ca=cb-t.cb*k;                                           /* Fenster in der rechten Wand */
+ s+=weiss(x1-d-1,ca,d+3,cb-ca)+li(x1-d,ca,x1,ca)+li(x1-d,cb,x1,cb)+li(x1-d*.65,ca,x1-d*.65,cb,'#1f2326',1)+li(x1-d*.35,ca,x1-d*.35,cb,'#1f2326',1);
+ var yu=y1+26,yg=y1+78,yo=y0-30,xl=x0-26,xr=x1+26;
+ s+=li(x0,y1+4,x0,yg+7)+li(x1,y1+4,x1,yg+7)+li(ta,y1+4,ta,yu+7)+li(tb,y1+4,tb,yu+7);
+ s+=mk(x0,ta,yu,hz(t.tp))+mk(ta,tb,yu,hz(t.tb),hz(P.tuerH))+mk(tb,x1,yu,hz(R.tr))+mk(x0,x1,yg,hz(R.L));
+ s+=li(x0,y0-4,x0,yo-7)+li(x1,y0-4,x1,yo-7)+li(ba,y0-4,ba,yo-7)+li(bb,y0-4,bb,yo-7);
+ s+=mk(x0,ba,yo,hz(t.bp))+mk(ba,bb,yo,hz(t.bb),hz(fo.h))+mk(bb,x1,yo,hz(R.br));
+ s+=li(x0-4,y0,xl-7,y0)+li(x0-4,y0+d,xl-7,y0+d)+li(x0-4,y1-d,xl-7,y1-d)+li(x0-4,y1,xl-7,y1);
+ s+=mkv(xl,y0,y0+d,'')+mkv(xl,y0+d,y1-d,hz(t.ti))+mkv(xl,y1-d,y1,'')+'<text x="'+(xl-9)+'" y="'+(y1-d/2+6)+'" text-anchor="end">'+hz(P.d)+'</text>';
+ s+=li(x1+4,y0,xr+7,y0)+li(x1+4,ca,xr+7,ca)+li(x1+4,cb,xr+7,cb)+li(x1+4,y1,xr+7,y1);
+ s+=mkv(xr,y0,ca,hz(R.cr))+mkv(xr,ca,cb,hz(t.cb),hz(fr.h))+mkv(xr,cb,y1,hz(t.cp));
+ s+=txh((ba+bb)/2,y0+d+20,'BRH '+hz(fo.brh))+txh(x1-d-8,(ca+cb)/2,'BRH '+hz(fr.brh),1);
+ s+=kreis(tb+17,y1-d-17,t.buchst[0])+kreis((ba+bb)/2,y0+d+42,t.buchst[1])+kreis(x1-d-44,(ca+cb)/2,t.buchst[2]);
+ return svg(350,Math.round(yg+12),s,'Grundriss eines Lagerraums mit Maßketten, einer Tür und zwei Fenstern');
+}
 function bildGrundriss(){
  var s='';
  s+=re(15,30,320,170,'url(#sch)')+re(27,42,296,146,'#fff');              /* Aussenwaende 24 cm */
@@ -907,7 +989,7 @@ function bildMauer(){
  s+=li(sx+lw+dx/2,sy+dy/2+hh/2,sx+lw+dx+14,sy+hh+16)+tx(sx+lw+dx+16,sy+hh+34,z[2],{b:1});
  s+=li(sx+lw/2+dx/2,sy+dy/2,sx+lw/2,36)+tx(sx+lw/2,30,z[3],{b:1});
  s+=tx(sx+lw/2+10,y0+3*(sh+f)+18,'ein Stein');
- return svg(350,165,s,'Bild 3: Mauer von vorn und ein einzelner Stein mit den Buchstaben A bis D');
+ return svg(350,165,s,'Bild 4: Mauer von vorn und ein einzelner Stein mit den Buchstaben A bis D');
 }
 function bildWand(){
  var t=W.t7,tu=KT.BER.tuer[t.tu],fe=KT.BER.fenster[t.fe],s='',x0=46,y0=22,w=270,h=118;
@@ -919,7 +1001,7 @@ function bildWand(){
  s+=tx(338,y0+h+62,'Maße in m; ohne Maßstab',{a:'end'});
  return svg(350,y0+h+70,s,'Ansicht der Wand mit Tür und Fenster');
 }
-var BILD={grundriss:[bildGrundriss,'Bild 1: Grundriss der Werkstatt; ohne Maßstab'],entwurf:[bildEntwurf,'Bild 2: die Hofmauer von oben'],mauer:[bildMauer,'Bild 3'],wand:[bildWand,'Bild 4: die Wand von vorn'],kette:[bildKette,'Lösungsbild: 1 Kästchen ist 1 Kopf; Maße unter 1'+NB+'m in cm, ab 1'+NB+'m in m']};
+var BILD={plan:[bildPlan,'Bild 1: Grundriss eines Lagerraums'],grundriss:[bildGrundriss,'Bild 2: Grundriss der Werkstatt; ohne Maßstab'],entwurf:[bildEntwurf,'Bild 3: die Hofmauer von oben'],mauer:[bildMauer,'Bild 4'],wand:[bildWand,'Bild 5: die Wand von vorn'],kette:[bildKette,'Lösungsbild: 1 Kästchen ist 1 Kopf; Maße unter 1'+NB+'m in cm, ab 1'+NB+'m in m']};
 function figur(k){return '<figure>'+BILD[k][0]()+'<figcaption>'+esc(BILD[k][1])+'</figcaption></figure>';}
 
 /* ---------- Uebungsarbeit aufbauen ---------- */
@@ -944,7 +1026,7 @@ function akBauen(){
  if(fertig)h+='<div class="fertigbox"><b>Runde fertig: '+akPunkte()+' von '+S.ak.r.length+' Punkten.</b><p>Fragen mit einem falschen ersten Versuch kommen in einer der nächsten Runden wieder.</p><button class="kn voll" data-akneu="1">Neue Fragen</button></div>';
  else h+='<div class="reihe"><button class="kn" data-akneu="1">Neue Fragen</button></div>';
  document.getElementById('runde').innerHTML=h;
- var sicher=0,alle=AK.FRAGEN.filter(function(q){return !S.thema||q.t===S.thema;});
+ var sicher=0,alle=AK.FRAGEN.filter(function(q){return S.thema?q.t===S.thema:q.t!=='Z';});
  alle.forEach(function(q){if(S.st[q.id]===2)sicher+=1;});
  document.getElementById('vorrat').textContent='Fragen zu dieser Auswahl: '+alle.length+'; davon schon im ersten Versuch richtig: '+sicher+'.';
  bilanz();
@@ -984,6 +1066,8 @@ function bauen(){
   if(t.n===1)h+='<p>Teil 1 bearbeiten Sie im Reiter „Ankreuzen“: zehn Fragen je Runde.</p><p><button class="kn" data-reiter="ankreuzen">Zum Reiter „Ankreuzen“</button></p>';
   else A.forEach(function(a){if(a.teil===t.n)h+=karte(a);});
  });
+ var Z=A.filter(function(a){return a.teil==='Z';});
+ if(Z.length){h+='<details class="zusatz"><summary>'+esc(KT.ZUSATZ.t)+'</summary><p>'+esc(KT.ZUSATZ.h)+'</p>';Z.forEach(function(a){h+=karte(a);});h+='</details>';}
  document.getElementById('arbeit').innerHTML=h;
  A.forEach(function(a){var s=document.getElementById('p'+id(a.nr));if(s&&S.pk[a.nr]!==undefined)s.value=String(S.pk[a.nr]);});
  bilanz();
@@ -1016,7 +1100,7 @@ document.addEventListener('click',function(e){
  if((nr=b.dataset.tipp)){S.tp[nr]=!S.tp[nr];b.setAttribute('aria-expanded',S.tp[nr]?'true':'false');b.closest('.in').querySelector('.tipp').hidden=!S.tp[nr];save();return;}
  if((nr=b.dataset.lsg)){S.auf[nr]=!S.auf[nr];b.setAttribute('aria-expanded',S.auf[nr]?'true':'false');b.closest('.in').querySelector('.lsg').hidden=!S.auf[nr];save();return;}
  if((nr=b.dataset.pruefen)){var a=aufgabe(nr),fe=b.closest('.in').querySelectorAll('.pruef input'),ma=b.closest('.in').querySelectorAll('.pruef .m');
-  a.pruef.forEach(function(p,i){var v=lesen(fe[i].value),ok=v!==null&&p.soll.some(function(s){return Math.abs(v-s)<0.006;});ma[i].textContent=v===null?'':(ok?'✓':'✗');ma[i].className='m '+(ok?'gut':'schlecht');ma[i].setAttribute('aria-label',ok?'richtig':'noch nicht richtig');});return;}
+  a.pruef.forEach(function(p,i){var v=lesen(fe[i].value),ok=v!==null&&p.soll.some(function(s){return Math.abs(v-s)<(p.tol||0.006);});ma[i].textContent=v===null?'':(ok?'✓':'✗');ma[i].className='m '+(ok?'gut':'schlecht');ma[i].setAttribute('aria-label',ok?'richtig':'noch nicht richtig');});return;}
  if(b.id==='neu'){document.getElementById('frage').hidden=false;return;}
  if(b.id==='nein'){document.getElementById('frage').hidden=true;return;}
  if(b.id==='ja'){S.seed=neuerSeed();S.pk={};S.auf={};S.tp={};save();document.getElementById('frage').hidden=true;bauen();document.getElementById('ueben').scrollIntoView();return;}
