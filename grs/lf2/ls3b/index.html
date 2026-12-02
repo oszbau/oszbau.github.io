@@ -1390,7 +1390,7 @@ function vmBs(box,id,b){           // Baustein zeichnen: selbst, wahl, zusel (Au
     })();
   }
 }
-function vmNeu(){S.kav={v:1,P:vmZiehe(),a:{}};save();vmZeig();if(VMEL)VMEL.scrollIntoView();}
+function vmNeu(){S.kav={v:2,P:vmZiehe(),a:{}};save();vmZeig();if(VMEL)VMEL.scrollIntoView();}
 function vmZeig(){
   if(!VMEL)return;
   if(!KA_AN){VMEL.innerHTML='<p class="achtung">'+KA_AUS+'</p>';return;}
@@ -1412,6 +1412,9 @@ function vmMerk(){
     +'<h4>'+t.merk_hoehe+'</h4>'+vmFig(vmHoehe({}))+t.merk_hoehe_zeilen.map(function(z){return '<p>'+mark(nb(z))+'</p>';}).join('');
 }
 function vmStart(){
+  // Stand v2: „Stativ“ statt „Dreibeinstativ“; damit hat die Auswahlliste in Aufgabe 4 eine andere Reihenfolge.
+  // Eine schon gespeicherte Auswahl zu Aufgabe 4 passt nicht mehr zur Liste: Sie wird verworfen, Aufgabe 4 ist wieder offen. Alles andere bleibt.
+  if(S.kav&&S.kav.P&&S.kav.v!==2){if(S.kav.a)delete S.kav.a.v4b0;S.kav.v=2;save();}
   var tabs=$$('.katab button'),mk=$('#kamerk');
   function reiter(n){S.kat=n;save();tabs.forEach(function(b){var an=+b.getAttribute('data-kt')===n;b.classList.toggle('hell',!an);b.setAttribute('aria-pressed',an?'true':'false');});
     var a=$('#kat1'),b2=$('#kat2');if(a)a.hidden=(n!==1);if(b2)b2.hidden=(n!==2);if(n===2&&VMEL&&!VMEL.innerHTML)vmZeig();}
