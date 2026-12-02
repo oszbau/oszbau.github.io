@@ -1308,7 +1308,8 @@ function vmZiehe(){
   P.v7=misch(ids).slice(0,6);
   return P;
 }
-function vmGal(gs,cap){return '<div class="vmgal">'+gs.map(function(g,i){return '<figure>'+vmGeraet(g.id)+'<figcaption>'+cap(g,i)+'</figcaption></figure>';}).join('')+'</div>';}
+function vmSh(s){return s.replace(/(Nivellier|Rotations|Schlauch|Winkel|Latten|Kreuz|Wasser|Flucht|Meter|Senk|Dreibein|Fokussier|Dosen|Entfernungs|Tachy|Höhen|Fuß)(?=[a-zäöüß])/g,'$1\u00ad');}   // weiche Trennstellen nur für die Anzeige, damit schmale Karten nicht mitten im Wort umbrechen
+function vmGal(gs,cap){return '<div class="vmgal">'+gs.map(function(g,i){return '<figure>'+vmGeraet(g.id)+'<figcaption>'+vmSh(cap(g,i))+'</figcaption></figure>';}).join('')+'</div>';}
 function vmBau(P){                 // die sieben Aufgaben eines Durchgangs
   var t=VM.t,A=[],AB='ABCDEF';
   A.push({id:'v1',text:t.V1,bs:[{a:'selbst',max:3,stich:VM.gruppen.map(function(g){return '<b>'+g[1]+':</b> '+g[2];}).concat([t.V1fuss,t.V1bild])}]});
