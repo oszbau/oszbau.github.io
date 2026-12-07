@@ -9,7 +9,8 @@
     "grs/26-1": "Jahrgang 26.1",
     "grs/26-1/lf3": "LF 3 – Einschalige Baukörper mauern",
     "bgf": "Baugeräteführer",
-    "bgf/lf1": "LF 1 – Einrichten einer Baustelle"
+    "bgf/lf1": "LF 1 – Einrichten einer Baustelle",
+    "bgf/mathe": "Mathematik"
   },
   "seiten": [
     {
@@ -75,6 +76,15 @@
       "status": "online",
       "gelistet": true,
       "quelle": "CO BGF\\LF01_Baustelle_einrichten\\LS1.2_Unsere-Baustelle\\_Upload-GitHub"
+    },
+    {
+      "pfad": "bgf/mathe/",
+      "titel": "Mathematik: Rechnen wie in der Prüfung",
+      "fassung": "Lernseite für das ganze Jahr (Blöcke 5 bis 7, Prüfungsteil)",
+      "stand": "2026-12-07",
+      "status": "online",
+      "gelistet": true,
+      "quelle": "OSZ Bautechnik\\2. BGF - GÜR\\20 Mathematik\\02 Reihe NEU Prüfungsniveau\\_Upload-GitHub"
     }
   ]
 }
