@@ -7,7 +7,9 @@
     "fhr/mathe": "Mathematik",
     "grs/mathe": "Mathematik",
     "grs/26-1": "Jahrgang 26.1",
-    "grs/26-1/lf3": "LF 3 – Einschalige Baukörper mauern"
+    "grs/26-1/lf3": "LF 3 – Einschalige Baukörper mauern",
+    "bgf": "Baugeräteführer",
+    "bgf/lf1": "LF 1 – Einrichten einer Baustelle"
   },
   "seiten": [
     {
@@ -64,6 +66,15 @@
       "status": "online",
       "gelistet": true,
       "quelle": "CO GRS\\LF 3 - Einschalige Baukörper mauern\\Lernseite KA-Training LF 3\\_Upload-GitHub"
+    },
+    {
+      "pfad": "bgf/lf1/ls2/",
+      "titel": "LS 1.2 Unsere Baustelle",
+      "fassung": "Etappen-Heft mit Lernseite",
+      "stand": "2026-12-07",
+      "status": "online",
+      "gelistet": true,
+      "quelle": "CO BGF\\LF01_Baustelle_einrichten\\LS1.2_Unsere-Baustelle\\_Upload-GitHub"
     }
   ]
 }
