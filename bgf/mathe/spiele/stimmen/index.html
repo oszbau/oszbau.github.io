@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="stand" content="07.12.2026">
+<meta name="author" content="Tolga Guerdal">
+<meta name="robots" content="noindex">
+<title>Kann das stimmen?</title>
+<style>
+:root{--a:#1f2326;--o:#f29100;--g:#eef0f2;--l:#d3d8dc;--r:#b3261e;--t:#4a5057;--gr:#1b6b2c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--a);background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 5.6rem}
+.kopf{background:var(--a);padding:.7rem 1rem;position:sticky;top:0;z-index:5}
+.kopf a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:46rem;margin:0 auto;padding:1rem}
+main>section{scroll-margin-top:6rem}
+h1{font-size:1.5rem;line-height:1.2;margin:.3rem 0 .6rem}
+h2{font-size:1.35rem;line-height:1.25;margin:.4rem 0 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+h3{font-size:1rem;letter-spacing:.06em;margin:1.6rem 0 .6rem;color:var(--t);text-transform:uppercase}
+h4{margin:.9rem 0 .4rem;font-size:1.05rem}
+p{margin:.5rem 0}
+.zmarke{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .5rem;font-size:.95rem;letter-spacing:.05em;font-weight:700}
+.st{color:var(--o);letter-spacing:.1em;font-weight:700;font-size:1rem}
+.leit{font-weight:700;font-size:1.1rem}
+.nachricht{border-left:6px solid var(--o);background:var(--g);border-radius:0 .8rem .8rem 0;padding:.6rem .9rem;margin:0 0 1rem}
+.karte{border:1px solid var(--l);border-radius:.8rem;margin:0 0 .9rem;overflow:hidden;background:#fff;scroll-margin-top:4rem}
+.karte>header{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--g);flex-wrap:wrap;font-weight:700}
+.karte.schnell{border:2px solid var(--o)}
+.karte.schnell>header{background:#fff3dc}
+.text{padding:.6rem .8rem .7rem}
+button{font:inherit;cursor:pointer;color:var(--a)}
+.knopf,.hb,.wahl button,.mini{border:1px solid var(--a);background:#fff;color:var(--a);border-radius:.6rem;padding:.55rem .8rem;min-height:2.75rem}
+.knopf{font-weight:700;text-decoration:none;display:inline-block}
+.knopf.dunkel{background:var(--a);color:#fff}
+.knopf.gross{background:var(--o);border-color:var(--o)}
+.knopf[disabled],.hb[disabled],.mini[disabled],.wahl button[disabled]{opacity:.4;cursor:default}
+.hb[aria-expanded=true]{background:var(--a);color:#fff}
+.hilfen{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.hilfe{flex-basis:100%;background:var(--g);border-radius:.6rem;padding:.6rem .8rem}
+.lsg{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--r);color:var(--r)}
+.lsg p{margin:.3rem 0}
+.angaben{border:2px solid var(--a);border-radius:.8rem;margin:.6rem 0 .9rem;padding:.5rem .8rem .6rem;background:#fff}
+.angaben>b{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .45rem;font-size:.95rem;letter-spacing:.05em;margin-bottom:.3rem}
+.angaben ul{list-style:none;margin:0;padding:0}
+.angaben li{border-top:1px solid var(--l);padding:.25rem 0}
+.merk{border:1px solid var(--l);border-radius:.8rem;background:var(--g);margin:1rem 0;padding:.2rem .9rem}
+.merk summary{font-weight:700;padding:.6rem 0;cursor:pointer;letter-spacing:.04em}
+.merk ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.wahl button{min-height:2.6rem;padding:.35rem .7rem}
+.wahl button.an{background:var(--a);color:#fff}
+.wahl button.richtig{background:#e3f1e5;border-color:var(--gr);color:var(--gr);font-weight:700}
+.wahl button.falsch{background:#fbe9e7;border-color:var(--r);color:var(--r)}
+.rl{font-weight:600;margin:.5rem 0 .1rem}
+.teile{list-style:none;margin:.4rem 0;padding-left:0}
+.teile>li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);margin:.8rem 0}
+.teile>li>b{font-weight:700}
+.eing{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:.35rem 0}
+.eing label{display:inline-flex;align-items:center;gap:.35rem}
+.lf{font:inherit;border:1px solid var(--a);border-radius:.5rem;padding:.35rem .4rem;min-height:2.6rem;width:5.4rem;background:#fff;color:var(--a)}
+.lf.gut{border-color:var(--gr);background:#e3f1e5}
+.lf.schlecht{border-color:var(--r);background:#fbe9e7}
+.urt{flex-basis:100%;font-size:.97rem;min-height:1.2rem}
+.urt.gut{color:var(--gr);font-weight:700}
+.urt.schlecht{color:var(--r);font-weight:600}
+.weg{flex-basis:100%;font-size:.95rem;color:var(--t)}
+.mini{min-height:2.6rem;padding:.3rem .8rem}
+.feld{border:2px solid var(--a);border-radius:.8rem;padding:.7rem .8rem;margin:.8rem 0 1rem}
+.feld h4:first-child{margin-top:.1rem}
+.stepper{display:flex;align-items:center;gap:.6rem;margin:.3rem 0 .6rem}
+.stepper output{font-size:1.5rem;font-weight:700;min-width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .mini{min-width:2.9rem;font-size:1.3rem;font-weight:700}
+.leiste{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+figure{margin:.6rem 0}
+.planrahmen{display:flex;border:1px solid var(--l);border-radius:.6rem;background:#fff;overflow:hidden}
+.planl{flex:none;border-right:1px solid var(--l)}
+.rollen{overflow-x:auto;flex:1 1 auto;min-width:0}
+svg{display:block}
+svg.strecke,svg.lade{width:100%;height:auto;max-width:40rem;margin-inline:auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:var(--a)}
+.legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;color:var(--t);margin:.4rem 0}
+.legende span{display:inline-flex;align-items:center;gap:.35rem}
+.zaehler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.zaehler div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.zaehler b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+@media(min-width:36rem){.zaehler{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rueck{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;background:var(--g)}
+.rueck.gut>p:first-child{color:var(--gr);font-weight:700}
+.rueck.schlecht>p:first-child{color:var(--r);font-weight:700}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--l);padding:.4rem .4rem;text-align:left;vertical-align:top}
+th{background:var(--g)}
+td.leer{color:var(--t)}
+.anz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.anz div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.anz b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.heft{display:flex;gap:.6rem;align-items:flex-start;margin:.5rem 0;cursor:pointer}
+input[type=checkbox]{width:1.5rem;height:1.5rem;accent-color:var(--gr);flex:none;margin:.1rem 0 0}
+.fallwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0 1rem}
+.fallwahl button{text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .7rem;min-height:3.2rem;line-height:1.25}
+.fallwahl button.an{background:var(--a);color:#fff}
+.fallwahl button.fertig{border-color:var(--gr);border-width:2px}
+.fallwahl button small{display:block;font-size:.9rem}
+.weg3{display:grid;gap:.5rem;margin:.8rem 0}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem;background:var(--g);border-radius:.7rem;padding:.6rem .8rem;text-decoration:none;color:var(--a);min-height:3.4rem}
+.wk b{display:block}
+.wk span{font-size:.95rem}
+.wk i{font-style:normal;font-size:.95rem;color:var(--gr);font-weight:700;white-space:nowrap}
+.kl{list-style:none;padding:0;margin:.4rem 0 .8rem}
+.kl li{border-top:1px solid var(--l);padding:.55rem 0}
+.kl label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+.wliste>div{padding:.5rem 0;border-bottom:1px solid var(--l)}
+.wliste dt{font-weight:700}
+.wliste dd{margin:0}
+.rs{margin:1.6rem 0 .4rem;font-size:.92rem;color:var(--t)}
+.rsb{background:none;border:0;padding:.4rem 0;min-height:2.3rem;font:inherit;color:var(--t);text-decoration:underline;cursor:pointer}
+.rsf{border:2px solid var(--r);border-radius:.6rem;padding:.6rem .8rem;background:#fff;color:var(--a)}
+.rsf .knopf{margin:0 .5rem .3rem 0}
+.rsf .rsja{border-color:var(--r);color:var(--r)}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;background:#fff;border-top:1px solid var(--l);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;place-items:center;text-align:center;padding:.6rem .1rem;text-decoration:none;color:var(--t);font-weight:600;font-size:.95rem;line-height:1.15;border-top:4px solid transparent}
+.tabs a.an{color:var(--a);border-top-color:var(--o)}
+@media (max-width:30rem){.tabs a{font-size:.85rem}}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media print{.tabs,.kopf{display:none}main>section{display:block!important}}
+.klein{font-size:.92rem;color:var(--t)}
+.merk{padding:.4rem .9rem}
+.beleg{border:2px solid var(--a);border-radius:.4rem;background:#fffdf6;margin:.8rem 0 1rem}
+.beleg>header{border-bottom:2px dashed var(--a);padding:.5rem .8rem}
+.beleg>header b{display:block;font-size:1.1rem;letter-spacing:.03em}
+.beleg>header span{font-size:.92rem;color:var(--t)}
+.bz{border-bottom:1px dashed var(--t);padding:.6rem .8rem .7rem}
+.bz:last-child{border-bottom:0}
+.bz h4{margin:0 0 .2rem;font-size:1rem}
+.bz.fertig h4::after{content:" ✓";color:var(--gr)}
+.rech{font-size:1.1rem;font-variant-numeric:tabular-nums;margin:.2rem 0 .4rem}
+.rech s{color:var(--r)}
+.rech .neu{color:var(--gr);font-weight:700;white-space:nowrap}
+.eing label span:first-child{font-weight:600}
+svg.zl{width:100%;height:auto;max-width:34rem}
+.ant{display:grid;gap:.4rem;margin:.5rem 0 .6rem}
+.ant button{border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .8rem;min-height:2.75rem;text-align:left;font-variant-numeric:tabular-nums}
+.ant button.weg{text-decoration:line-through;color:var(--t);background:var(--g);border-style:dashed}
+.ant button.richtig{background:#e3f1e5;border-color:var(--gr);color:var(--gr);font-weight:700}
+.ant button.falsch{background:#fbe9e7;border-color:var(--r);color:var(--r)}
+.ant button[disabled]{cursor:default}
+ol.so{padding-left:1.4rem;margin:.5rem 0}
+ol.so li{margin:.25rem 0}
+.weg ul{margin:.2rem 0;padding-left:1.2rem}
+.rueck ul{margin:.3rem 0;padding-left:1.2rem}
+.urt{margin:.2rem 0 .4rem}
+.wahl button{min-width:2.75rem}
+</style>
+</head>
+<body>
+<header class="kopf"><a href="#start">Kann das stimmen?</a></header>
+<main>
+<section id="start"></section>
+<section id="teil-a" hidden></section>
+<section id="teil-b" hidden></section>
+<section id="teil-c" hidden></section>
+</main>
+<nav class="tabs" aria-label="Bereiche"><a href="#start" data-t="start">Start</a><a href="#teil-a" data-t="teil-a">Teil A</a><a href="#teil-b" data-t="teil-b">Teil B</a><a href="#teil-c" data-t="teil-c">Teil C</a></nav>
+<script>
+(function(){
+'use strict';
+var D={"stand":"07.12.2026","ui":{"titel":"Kann das stimmen?","unter":"Mathematik BGF, Block 1: Rechnen wie in der Prüfung","start":"Eine Rechnung ist schnell getippt und schnell vertippt. <b>Prüfen Sie<\/b> jedes Ergebnis zuerst mit dem Überschlag.","regel_t":"Die Regel","speicher":"Die Seite merkt sich Ihren Stand nur in diesem Browser. Sie speichert keine Namen und sendet nichts.","reset":"Alles zurücksetzen","resetfrage":"Wirklich alles zurücksetzen? Ihre Eingaben auf diesem Gerät werden gelöscht.","resetja":"Ja, zurücksetzen","resetnein":"Abbrechen","teil":"Teil","von":"von","schnell":"Für Schnelle","hilfe":"Hilfe","hilfen":"Hilfen","pruefen":"Prüfen","leer":"Bitte tragen Sie eine Zahl ein.","richtig":"Richtig.","falsch":"Das stimmt noch nicht. <b>Prüfen Sie<\/b> Ihre Rechnung.","heft":"Antwort im Heft","lsgzeigen":"Lösung zeigen","lsgzu":"Lösung schließen","beispiel":"Beispielantwort","auftrag":"Auftrag","wird":"wird","ihr_ueb":"Ihr Überschlag:","welches":"Welches Ergebnis kann stimmen?","erst":"<b>Runden Sie<\/b> zuerst jede Zahl.","genau":"Genau gerechnet:","leistealt":"Zehner-Leiste mit Ihrem Überschlag und den Ergebnissen","leg_u":"Ihr Überschlag","leg_p":"Ergebnis vom Beleg","leg_band":"Hälfte bis Doppeltes","leg_k":"Ergebnisse zur Auswahl","leg_a":"die fünf Antworten","beleg":"Beleg","zeile":"Zeile","aufbeleg":"Auf dem Beleg steht:","s_ueb":"Überschlag","ja":"kann stimmen","nein":"kann nicht stimmen","s_ber":"richtiges Ergebnis","ent":"Entscheiden","ent_ok":"Beleg ist in Ordnung","ent_zurueck":"Beleg geht zurück","ent_erst":"<b>Prüfen Sie<\/b> zuerst alle Zeilen.","pb_zeile":"ist falsch. Richtig:","melden":"Melden","heftsteht":"Mein Satz steht im Heft.","fehlt":"Für diesen Beleg fehlt noch: alle Zeilen prüfen und entscheiden.","aufgabe":"Prüfungsaufgabe","streichen":"Streichen prüfen","str_erst":"<b>Tragen Sie<\/b> zuerst Ihren Überschlag <b>ein<\/b>.","gestrichen":"Gestrichen:","waehlen":"<b>Rechnen Sie<\/b> jetzt und tippen Sie die richtige Antwort an.","wort_t":"Wörter","mit_t":"Das nehmen Sie mit","kann_t":"Bin ich fertig?"},"regel":"Ein Ergebnis kann stimmen, wenn es höchstens doppelt so groß und mindestens halb so groß ist wie Ihr Überschlag.","leiste":"Die Zehner-Leiste zeigt, wie groß eine Zahl ist. Jeder Schritt nach rechts ist zehnmal so groß: 0,1; 1; 10; 100; 1 000; 10 000.","A":{"marke":"AUSPROBIEREN","name":"Wie groß ungefähr?","intro":"Eine Rechnung steht da. Sie runden jede Zahl mit einem Tipp. Die Seite rechnet Ihren Überschlag aus und zeigt ihn auf der Zehner-Leiste. Daneben liegen drei Ergebnisse. <b>Entscheiden Sie<\/b>, welches stimmen kann.","auftrag":"<b>Runden Sie<\/b> jede Zahl. <b>Entscheiden Sie<\/b>: Welches Ergebnis kann stimmen?","a5":"<b>Runden Sie<\/b> in Auftrag 1 die Zahl 38,4 mit Absicht falsch auf 400. <b>Beobachten Sie<\/b> die Zehner-Leiste. <b>Beschreiben Sie<\/b> in einem Satz, was passiert.","a5lsg":"Der Überschlag springt um einen Schritt nach rechts: 400 · 2 = 800. Wer beim Runden das Komma verschiebt, macht denselben Fehler wie die falsche Rechnung. Beispielsatz: „Beim Runden muss das Komma bleiben, wo es ist. Sonst ist der Überschlag zehnmal zu groß.“","hilfen":["Runden Sie jede Zahl auf eine Stelle, die nicht null ist. Das Komma bleibt, wo es ist: 38,4 wird 40.","Rechnen Sie den Überschlag im Kopf, zum Beispiel 40 · 2 = 80.","Suchen Sie das Ergebnis in der Nähe des Überschlags: höchstens doppelt so groß, mindestens halb so groß."],"t":{"ok":"Richtig.","rund":"Beim Runden bleibt das Komma, wo es ist. <b>Runden Sie<\/b> neu.","gross":"Das kann nicht stimmen. Dieses Ergebnis ist mehr als doppelt so groß wie Ihr Überschlag.","klein":"Das kann nicht stimmen. Dieses Ergebnis ist weniger als halb so groß wie Ihr Überschlag."},"auftraege":[{"nr":1,"name":"Schotter","rechnung":"38,4 m³ · 1,7 t/m³","form":"a*b","einheit":"t","hinweis":"","zahlen":[{"t":"38,4 m³","w":[4.0,40.0,400.0],"ws":["4","40","400"],"r":1},{"t":"1,7 t/m³","w":[0.2,2.0,20.0],"ws":["0,2","2","20"],"r":1}],"kand":[{"v":6.528,"s":"6,528 t","ok":false},{"v":65.28,"s":"65,28 t","ok":true},{"v":652.8,"s":"652,8 t","ok":false}],"ueb":"40 · 2 = 80","genau":"38,4 m³ · 1,7 t/m³ = 65,28 t"},{"nr":2,"name":"Miete je Stunde","rechnung":"2 870,00 EUR : 20,5 h","form":"a/b","einheit":"EUR/h","hinweis":"","zahlen":[{"t":"2 870,00 EUR","w":[300.0,3000.0,30000.0],"ws":["300","3 000","30 000"],"r":1},{"t":"20,5 h","w":[2.0,20.0,200.0],"ws":["2","20","200"],"r":1}],"kand":[{"v":14.0,"s":"14,00 EUR/h","ok":false},{"v":140.0,"s":"140,00 EUR/h","ok":true},{"v":1400.0,"s":"1 400,00 EUR/h","ok":false}],"ueb":"3 000 : 20 = 150","genau":"2 870,00 EUR : 20,5 h = 140,00 EUR/h"},{"nr":3,"name":"Aushub für einen Graben","rechnung":"0,62 m · 0,85 m · 42 m","form":"a*b*c","einheit":"m³","hinweis":"","zahlen":[{"t":"0,62 m","w":[0.06,0.6,6.0],"ws":["0,06","0,6","6"],"r":1},{"t":"0,85 m","w":[0.09,0.9,9.0],"ws":["0,09","0,9","9"],"r":1},{"t":"42 m","w":[4.0,40.0,400.0],"ws":["4","40","400"],"r":1}],"kand":[{"v":2.2134,"s":"2,2134 m³","ok":false},{"v":22.134,"s":"22,134 m³","ok":true},{"v":221.34,"s":"221,34 m³","ok":false}],"ueb":"0,6 · 0,9 · 40 = 21,6","genau":"0,62 m · 0,85 m · 42 m = 22,134 m³"},{"nr":4,"name":"Transport mit dem Tieflader","rechnung":"150,00 EUR + 3,80 EUR/km · 42 km","form":"a+b*c","einheit":"EUR","hinweis":"Die Formel heißt K = G + k · s. Achten Sie auf Punkt vor Strich.","zahlen":[{"t":"150,00 EUR","w":[20.0,200.0,2000.0],"ws":["20","200","2 000"],"r":1},{"t":"3,80 EUR/km","w":[0.4,4.0,40.0],"ws":["0,4","4","40"],"r":1},{"t":"42 km","w":[4.0,40.0,400.0],"ws":["4","40","400"],"r":1}],"kand":[{"v":309.6,"s":"309,60 EUR","ok":true},{"v":3096.0,"s":"3 096,00 EUR","ok":false},{"v":6459.6,"s":"6 459,60 EUR","ok":false}],"ueb":"200 + 4 · 40 = 360","genau":"150,00 EUR + 3,80 EUR/km · 42 km = 309,60 EUR"}]},"B":{"marke":"SPIELEN","name":"Belege prüfen","situation":"Sie führen einen Radlader. Am Ende der Woche liegt die Mappe mit den Belegen im Baubüro. Bevor die Belege in die Abrechnung gehen, <b>prüfen Sie<\/b> jede Zeile mit dem Überschlag. Der Taschenrechner bleibt zuerst in der Tasche.","schritte":[["Überschlagen","<b>Runden Sie<\/b> die Zahlen und <b>rechnen Sie<\/b> im Kopf. <b>Tragen Sie<\/b> Ihren Überschlag <b>ein<\/b>."],["Urteilen","Tippen Sie an: „kann stimmen“ oder „kann nicht stimmen“."],["Sehen","Die Zehner-Leiste zeigt Ihren Überschlag und das Ergebnis vom Beleg."],["Berichtigen","Kann das Ergebnis nicht stimmen, <b>rechnen Sie<\/b> mit dem Taschenrechner nach. <b>Tragen Sie<\/b> das richtige Ergebnis <b>ein<\/b>."],["Entscheiden","Sind alle Zeilen geprüft, <b>entscheiden Sie<\/b>: „Beleg ist in Ordnung“ oder „Beleg geht zurück“. Die Seite zeigt dann den Prüfbericht."],["Melden","<b>Schreiben Sie<\/b> dem Büro in einem Satz ins Heft, was Sie geprüft haben und was berichtigt werden muss."]],"geschafft":"Ein Beleg ist geschafft, wenn alle Zeilen geprüft und berichtigt sind, Ihre Entscheidung stimmt und Ihr Satz im Heft steht. Dann zeigt die Seite eine Beispielantwort.","friedrich":"Die Rechenregeln (Klammer, Punkt vor Strich) stehen im Friedrich auf S. 1-3. Das Zeichen ≈ für „ungefähr gleich“ steht auf S. 1-2.","hilfen":["Runden Sie jede Zahl auf eine Stelle, die nicht null ist: 462,0 wird 500; 38,5 wird 40. Das Komma bleibt, wo es ist.","Ein Ergebnis kann stimmen, wenn es höchstens doppelt so groß und mindestens halb so groß ist wie Ihr Überschlag.","Kann ein Ergebnis nicht stimmen, ist oft das Komma verrutscht. Rechnen Sie mit dem Taschenrechner nach und vergleichen Sie die Ziffern."],"t":{"ueb_ok":"Ihr Überschlag passt.","ueb_weit":"Ihr Überschlag liegt zu weit weg. <b>Runden Sie<\/b> jede Zahl auf eine Stelle, die nicht null ist. Das Komma bleibt, wo es ist.","ja_ok":"Richtig. Das Ergebnis liegt nah an Ihrem Überschlag.","nein_ok":"Richtig. Das Ergebnis kann nicht stimmen. <b>Berechnen Sie<\/b> das richtige Ergebnis mit dem Taschenrechner.","ja_falsch":"Das Ergebnis kann nicht stimmen. <b>Sehen Sie<\/b> auf die Zehner-Leiste: Es liegt weit weg von Ihrem Überschlag.","nein_falsch":"Das Ergebnis kann stimmen. <b>Sehen Sie<\/b> auf die Zehner-Leiste: Es liegt nah an Ihrem Überschlag.","ber_falsch":"Das stimmt noch nicht. <b>Rechnen Sie<\/b> mit dem Taschenrechner nach.","ber_beleg":"Das ist der Wert vom Beleg. Er kann nicht stimmen.","ent_falsch_zurueck":"<b>Prüfen Sie<\/b> Ihre Entscheidung: Ein Beleg mit einer falschen Zeile geht zurück.","ent_falsch_ok":"<b>Prüfen Sie<\/b> Ihre Entscheidung: Auf diesem Beleg kann jede Zeile stimmen.","bericht_ok":"Prüfbericht: Alle Zeilen können stimmen. Der Beleg ist in Ordnung.","bericht_zurueck":"Prüfbericht: Der Beleg geht zurück."},"heft_ok":"<b>Begründen Sie<\/b> dem Büro in einem Satz, warum der Beleg in Ordnung ist.","heft_zurueck":"<b>Schreiben Sie<\/b> dem Büro in einem Satz, was berichtigt werden muss.","belege":[{"nr":1,"titel":"Tankbeleg und Betriebsstunden","kopf":"Radlader; Abrechnung der Woche","ok":false,"beispiel":"„Der Tankbeleg geht zurück. In Zeile 2 ist das Komma verrutscht: Der Verbrauch ist 12 l/h, nicht 1,2 l/h.“","bericht":"","zeilen":[{"name":"Diesel","rechnung":"462,0 l · 1,52 EUR/l","einheit":"EUR","E":702.24,"Es":"702,24 EUR","P":702.24,"Ps":"702,24 EUR","stimmt":true,"ueb":"500 · 1,5 = 750","fehler":"","folge":"","fehl":[]},{"name":"Verbrauch je Betriebsstunde","rechnung":"462,0 l : 38,5 h","einheit":"l/h","E":12.0,"Es":"12 l/h","P":1.2,"Ps":"1,2 l/h","stimmt":false,"ueb":"500 : 40 = 12,5","fehler":"Das Komma ist um eine Stelle verrutscht. 1,2 l/h ist zehnmal zu klein.","folge":"Mit 1,2 l/h plant das Büro für 165 Betriebsstunden im Monat nur 198 l Diesel. Gebraucht werden 1 980 l.","fehl":[{"w":0.08,"t":"Sie haben umgekehrt geteilt. Gefragt ist Liter durch Stunden."}]},{"name":"Dieselkosten je Betriebsstunde","rechnung":"702,24 EUR : 38,5 h","einheit":"EUR/h","E":18.24,"Es":"18,24 EUR/h","P":18.24,"Ps":"18,24 EUR/h","stimmt":true,"ueb":"700 : 40 = 17,5","fehler":"","folge":"","fehl":[]},{"name":"Hydrauliköl","rechnung":"18,5 l · 4,90 EUR/l","einheit":"EUR","E":90.65,"Es":"90,65 EUR","P":90.65,"Ps":"90,65 EUR","stimmt":true,"ueb":"20 · 5 = 100","fehler":"","folge":"","fehl":[]}]},{"nr":2,"titel":"Lieferschein Schotter und Splitt","kopf":"Baustoffhandel; Lieferung für die Baustraße","ok":false,"beispiel":"„Der Lieferschein geht zurück. Drei Zeilen sind falsch: Der Schotter kostet 877,68 EUR, der Splitt 197,40 EUR, und die Schicht ist 0,25 m dick.“","bericht":"Rechnungsbetrag auf dem Beleg: 8 776,80 EUR + 19,74 EUR = 8 796,54 EUR. Richtig: 877,68 EUR + 197,40 EUR = 1 075,08 EUR. Der Beleg ist um 7 721,46 EUR zu hoch.","zeilen":[{"name":"Schotter, Masse","rechnung":"26,5 m³ · 1,8 t/m³","einheit":"t","E":47.7,"Es":"47,7 t","P":47.7,"Ps":"47,7 t","stimmt":true,"ueb":"30 · 2 = 60","fehler":"","folge":"","fehl":[]},{"name":"Schotter, Preis","rechnung":"47,7 t · 18,40 EUR/t","einheit":"EUR","E":877.68,"Es":"877,68 EUR","P":8776.8,"Ps":"8 776,80 EUR","stimmt":false,"ueb":"50 · 20 = 1 000","fehler":"Das Komma ist um eine Stelle verrutscht. 8 776,80 EUR ist zehnmal zu groß.","folge":"Die Firma hätte 7 899,12 EUR zu viel bezahlt.","fehl":[]},{"name":"Splitt, Preis","rechnung":"8,4 t · 23,50 EUR/t","einheit":"EUR","E":197.4,"Es":"197,40 EUR","P":19.74,"Ps":"19,74 EUR","stimmt":false,"ueb":"8 · 20 = 160","fehler":"Das Komma ist um eine Stelle verrutscht. 19,74 EUR ist zehnmal zu klein.","folge":"Der Händler hätte 177,66 EUR zu wenig bekommen. Auch das ist ein Fehler.","fehl":[]},{"name":"Dicke der Schotterschicht","rechnung":"26,5 m³ : 106 m²","einheit":"m","E":0.25,"Es":"0,25 m","P":2809.0,"Ps":"2 809 m","stimmt":false,"ueb":"30 : 100 = 0,3","fehler":"Hier wurde malgenommen statt geteilt: 26,5 · 106 = 2 809.","folge":"Eine Schicht von 2 809 m Dicke gibt es nicht. Richtig sind 0,25 m, also 25 cm.","fehl":[{"w":4.0,"t":"Sie haben umgekehrt geteilt. Gefragt ist Volumen durch Fläche."},{"w":25.0,"t":"Das sind Zentimeter. Gefragt sind Meter."}]}]},{"nr":3,"titel":"Mietrechnung Minibagger","kopf":"Mietpark; Minibagger für den Hausanschluss","ok":true,"beispiel":"„Die Mietrechnung ist in Ordnung. Alle drei Zeilen liegen nah am Überschlag. Grobe Fehler gibt es nicht.“","bericht":"Rechnungsbetrag: 661,50 EUR + 742,00 EUR + 158,40 EUR = 1 561,90 EUR.","zeilen":[{"name":"Miete","rechnung":"3,5 Tage · 189,00 EUR je Tag","einheit":"EUR","E":661.5,"Es":"661,50 EUR","P":661.5,"Ps":"661,50 EUR","stimmt":true,"ueb":"4 · 200 = 800","fehler":"","folge":"","fehl":[]},{"name":"Bedienung","rechnung":"28 h · 26,50 EUR/h","einheit":"EUR","E":742.0,"Es":"742,00 EUR","P":742.0,"Ps":"742,00 EUR","stimmt":true,"ueb":"30 · 30 = 900","fehler":"","folge":"","fehl":[]},{"name":"Diesel","rechnung":"96 l · 1,65 EUR/l","einheit":"EUR","E":158.4,"Es":"158,40 EUR","P":158.4,"Ps":"158,40 EUR","stimmt":true,"ueb":"100 · 2 = 200","fehler":"","folge":"","fehl":[]}]},{"nr":4,"titel":"Stundenzettel und Transport","kopf":"Radlader; Umsetzen auf die nächste Baustelle","ok":false,"beispiel":"„Der Beleg geht zurück. Der Transport kostet 314,40 EUR, und die Wartung hat 2,25 h gedauert.“","bericht":"","zeilen":[{"name":"Transport mit dem Tieflader","rechnung":"180,00 EUR + 4,20 EUR/km · 32 km","einheit":"EUR","E":314.4,"Es":"314,40 EUR","P":5894.4,"Ps":"5 894,40 EUR","stimmt":false,"ueb":"200 + 4 · 30 = 320","fehler":"Hier wurde zuerst addiert und dann malgenommen: (180 + 4,20) · 32. Es gilt Punkt vor Strich. Den Grundpreis zahlt die Firma nur einmal.","folge":"Die Firma hätte 5 580,00 EUR zu viel bezahlt.","fehl":[{"w":134.4,"t":"Der Grundpreis von 180,00 EUR fehlt."}]},{"name":"Wartung und Pflege","rechnung":"135 min : 60","einheit":"h","E":2.25,"Es":"2,25 h","P":22.5,"Ps":"22,5 h","stimmt":false,"ueb":"120 : 60 = 2","fehler":"Das Komma ist um eine Stelle verrutscht. 22,5 h ist zehnmal zu groß.","folge":"Auf dem Stundenzettel hätten 20,25 h zu viel gestanden.","fehl":[{"w":8100.0,"t":"Sie haben malgenommen. Minuten werden zu Stunden, wenn Sie durch 60 teilen."}]},{"name":"Radlader mit Bedienung","rechnung":"38,5 h · 48,00 EUR/h","einheit":"EUR","E":1848.0,"Es":"1 848,00 EUR","P":1848.0,"Ps":"1 848,00 EUR","stimmt":true,"ueb":"40 · 50 = 2 000","fehler":"","folge":"","fehl":[]}]}]},"C":{"marke":"SPIELEN","name":"Erst streichen, dann rechnen","intro":"In der Prüfung stehen fünf Antworten da. Oft fallen mehrere weg, bevor Sie rechnen. <b>Überschlagen Sie<\/b> zuerst. <b>Streichen Sie<\/b> alle Antworten, die nicht stimmen können. <b>Rechnen Sie<\/b> erst dann.","schritte":[["Überschlagen","<b>Tragen Sie<\/b> Ihren Überschlag <b>ein<\/b>."],["Streichen","Tippen Sie jede Antwort an, die nicht stimmen kann. Tippen Sie dann auf „Streichen prüfen“."],["Rechnen","<b>Rechnen Sie<\/b> mit dem Taschenrechner und tippen Sie die richtige Antwort an."]],"hilfen":["Runden Sie jede Zahl auf eine Stelle, die nicht null ist, und rechnen Sie im Kopf.","Streichen Sie jede Antwort, die mehr als doppelt so groß oder weniger als halb so groß ist wie Ihr Überschlag.","Bleiben zwei Antworten übrig, entscheidet die genaue Rechnung. Der Überschlag ersetzt sie nicht."],"t":{"alle":"Alle drei sind weg. Zwischen den letzten zwei Antworten entscheidet die Rechnung.","teil":"Sie haben {n} von 3 Antworten gestrichen, die nicht stimmen können. <b>Suchen Sie<\/b> weiter.","zuviel":"Achtung: Sie haben eine Antwort gestrichen, die stimmen kann. Sie liegt nah an Ihrem Überschlag.","ok":"Richtig.","bilanz":"Drei von fünf Antworten waren weg, bevor Sie gerechnet haben."},"aufgaben":[{"nr":1,"frage":"Ein Graben ist 0,6 m breit, 0,9 m tief und 48 m lang. Wie groß ist das Volumen?","einheit":"m³","E":25.92,"ueb":"0,6 · 0,9 · 50 = 27","erkl":"0,6 m · 0,9 m · 48 m = 25,92 m³","antworten":[{"v":2.592,"s":"2,592 m³","art":"w","t":"Zehnmal zu klein. Der Überschlag liegt bei 27."},{"v":25.92,"s":"25,92 m³","art":"r","t":""},{"v":28.8,"s":"28,8 m³","art":"n","t":"Hier wurde mit 1,0 m Tiefe gerechnet. Die Tiefe ist 0,9 m."},{"v":259.2,"s":"259,2 m³","art":"w","t":"Zehnmal zu groß. Der Überschlag liegt bei 27."},{"v":2592.0,"s":"2 592 m³","art":"w","t":"Hundertmal zu groß. Der Überschlag liegt bei 27."}]},{"nr":2,"frage":"Ein Bagger verbraucht 14,5 l Diesel je Betriebsstunde. Wie viel Diesel braucht er in 38 Betriebsstunden?","einheit":"l","E":551.0,"ueb":"15 · 40 = 600","erkl":"14,5 l/h · 38 h = 551 l","antworten":[{"v":52.5,"s":"52,5 l","art":"w","t":"Hier wurde addiert: 14,5 + 38. Gefragt ist mal."},{"v":55.1,"s":"55,1 l","art":"w","t":"Zehnmal zu klein. Der Überschlag liegt bei 600."},{"v":551.0,"s":"551 l","art":"r","t":""},{"v":580.0,"s":"580 l","art":"n","t":"Hier wurde mit 40 Betriebsstunden gerechnet. Der Überschlag ist nicht das Ergebnis."},{"v":5510.0,"s":"5 510 l","art":"w","t":"Zehnmal zu groß. Der Überschlag liegt bei 600."}]},{"nr":3,"frage":"Ein Radlader wird gemietet. Die Rechnung für 38 Betriebsstunden beträgt 1 596,00 EUR. Wie viel kostet eine Betriebsstunde?","einheit":"EUR/h","E":42.0,"ueb":"1 600 : 40 = 40","erkl":"(1 596,00 EUR) : (38 h) = 42,00 EUR/h","antworten":[{"v":4.2,"s":"4,20 EUR/h","art":"w","t":"Zehnmal zu klein. Der Überschlag liegt bei 40."},{"v":39.9,"s":"39,90 EUR/h","art":"n","t":"Hier wurde durch 40 geteilt. Der Überschlag ist nicht das Ergebnis."},{"v":42.0,"s":"42,00 EUR/h","art":"r","t":""},{"v":420.0,"s":"420,00 EUR/h","art":"w","t":"Zehnmal zu groß. Der Überschlag liegt bei 40."},{"v":60648.0,"s":"60 648,00 EUR/h","art":"w","t":"Hier wurde malgenommen statt geteilt."}]},{"nr":4,"frage":"Die Miete für einen Minibagger ist K = G + p · t mit G = 150,00 EUR, p = 36,00 EUR/h und t = 6,5 h. Wie hoch ist die Miete?","einheit":"EUR","E":384.0,"ueb":"150 + 40 · 7 = 430","erkl":"K = 150,00 EUR + 36,00 EUR/h · 6,5 h = 150,00 EUR + 234,00 EUR = 384,00 EUR","antworten":[{"v":38.4,"s":"38,40 EUR","art":"w","t":"Zehnmal zu klein. Der Überschlag liegt bei 430."},{"v":384.0,"s":"384,00 EUR","art":"r","t":""},{"v":402.0,"s":"402,00 EUR","art":"n","t":"Hier wurde mit 7 h gerechnet. Der Überschlag ist nicht das Ergebnis."},{"v":1209.0,"s":"1 209,00 EUR","art":"w","t":"Hier wurde zuerst addiert: (150 + 36) · 6,5. Es gilt Punkt vor Strich."},{"v":3840.0,"s":"3 840,00 EUR","art":"w","t":"Zehnmal zu groß. Der Überschlag liegt bei 430."}]}],"schnell":{"titel":"Was der Überschlag nicht findet","kopf":"Drei Zeilen aus der Wochenmappe:","intro":"Der Überschlag sagt bei allen drei Zeilen: kann stimmen. <b>Rechnen Sie<\/b> genau nach. <b>Tragen Sie<\/b> für jede Zeile das richtige Ergebnis <b>ein<\/b>.","heft":"<b>Erklären Sie<\/b> in einem Satz, was der Überschlag findet und was nicht.","beispiel":"„Der Überschlag findet grobe Fehler wie ein verrutschtes Komma. Kleine Fehler findet nur die genaue Rechnung.“","hilfen":["Zu a: Eine Stunde hat 60 min. 45 min sind 45 : 60 Stunden.","Zu b: Rechnen Sie mit dem Taschenrechner nach. Vergleichen Sie jede Ziffer.","Zu c: Es gibt nur ganze Fahrten. Auch für den Rest muss ein Lkw fahren."],"zeilen":[{"k":"a","zeile":"Stundenzettel: 7 h 45 min = 7,45 h","einheit":"h","E":7.75,"weg":"<b>7,75 h<\/b>; 45 min sind (45) : (60) = 0,75 h; also 7,75 h","fehl":[{"w":7.45,"t":"45 min sind nicht 0,45 h. <b>Rechnen Sie<\/b> 45 : 60."}]},{"k":"b","zeile":"Lieferschein: 12,4 t · 23,50 EUR/t = 291,40 EUR","einheit":"EUR","E":291.4,"weg":"<b>291,40 EUR<\/b>; 12,4 t · 23,50 EUR/t = 291,40 EUR; die Zeile stimmt","fehl":[]},{"k":"c","zeile":"Abfuhr: 87 m³ : 10 m³ je Lkw = 8 Fahrten","einheit":"Fahrten","E":9.0,"weg":"<b>9 Fahrten<\/b>; (87 m³) : (10 m³) = 8,7; es gibt nur ganze Fahrten; aufgerundet 9 Fahrten","fehl":[{"w":8.0,"t":"Mit 8 Fahrten bleiben 7 m³ liegen. Anzahlen runden Sie auf."},{"w":8.7,"t":"Es gibt nur ganze Fahrten. <b>Runden Sie auf<\/b>."}]}]}},"schluss":{"mit":["Erst überschlagen, dann rechnen. Beim Runden bleibt das Komma, wo es ist.","Kann stimmen heißt: höchstens doppelt so groß und mindestens halb so groß wie der Überschlag.","Zehnmal zu groß oder zehnmal zu klein: Das Komma ist verrutscht.","In der Prüfung: erst streichen, dann rechnen. Der Überschlag ersetzt die Rechnung nicht.","Der Überschlag findet grobe Fehler. Kleine Fehler findet nur die genaue Rechnung."],"kann":["Ich kann zu einer Rechnung im Kopf einen Überschlag angeben. (Nachweis: Teil B, Überschlagen)","Ich kann mit dem Überschlag entscheiden, ob ein Ergebnis stimmen kann. (Nachweis: Teil B, Urteilen)","Ich kann in einer Prüfungsaufgabe Antworten streichen, bevor ich rechne. (Nachweis: Teil C)"],"wort":[["Beleg","Ein Papier, das eine Lieferung, eine Arbeit oder eine Zahlung nachweist, zum Beispiel ein Tankbeleg."],["Lieferschein","Der Beleg, der mit einer Lieferung kommt. Darauf steht, was geliefert wurde und wie viel."],["Größenordnung","Wie groß eine Zahl ungefähr ist: Einer, Zehner, Hunderter oder Tausender."],["Zehner-Leiste","Eine Zahlenleiste auf dieser Seite. Jeder Schritt nach rechts ist zehnmal so groß."],["berichtigen","Einen Fehler durch den richtigen Wert ersetzen."],["Prüfbericht","Kurzer Bericht nach der Prüfung: Welche Zeilen sind falsch, und was hätte der Fehler gekostet?"]]}};
+var KEY='bgf-mathe-spiel-stimmen-v1', NB=' ';
+var S={a:{},u:{},j:{},c:{},ent:{},heft:{},h:{},ls:{},k:{},e:{},beleg:1,cu:{},cs:{},cok:{},cm:{},ca:{}};
+try{var roh=localStorage.getItem(KEY);if(roh){var alt=JSON.parse(roh);for(var x in alt)S[x]=alt[x];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function zahl(t){t=String(t==null?'':t).replace(/[\s ]/g,'').replace(',','.');if(t===''||isNaN(t))return null;return parseFloat(t);}
+function fz(x){                       /* Zahl mit Komma, hoechstens vier Stellen nach dem Komma, Tausender mit geschuetztem Leerzeichen */
+  var r=Math.round(parseFloat(x.toPrecision(7))*1e4)/1e4,neg=r<0,s=String(Math.abs(r)),p=s.split('.');
+  var g=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+  return (neg?'-':'')+g+(p[1]?','+p[1]:'');
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+var AN=[2/3,3/2];                     /* so weit darf der Ueberschlag vom genauen Ergebnis entfernt sein */
+function uebOk(v,E){return v!==null&&v>=E*AN[0]-1e-9&&v<=E*AN[1]+1e-9;}
+function nahe(v,E){return v!==null&&Math.abs(v-E)<=0.0051;}
+
+/* ---------- Zehner-Leiste (eigene Zeichnung) ---------- */
+function leiste(o){
+  /* o.u: Ueberschlag oder null; o.p: Liste {v, typ:'p'|'k'|'a', b: Buchstabe} */
+  var vals=o.p.map(function(q){return q.v;});if(o.u){vals.push(o.u);}
+  vals=vals.filter(function(v){return v>0;});
+  var lo=Math.floor(Math.log10(Math.min.apply(null,vals))+1e-9),hi=Math.ceil(Math.log10(Math.max.apply(null,vals))-1e-9);
+  if(hi===lo)hi=lo+1;
+  while(hi-lo<3){if((hi-lo)%2)lo--;else hi++;}
+  var W=340,x0=26,x1=314,ya=44,h='';
+  function X(v){return x0+(Math.log10(v)-lo)/(hi-lo)*(x1-x0);}
+  h+='<rect x="0" y="0" width="'+W+'" height="84" fill="#fff"/>';
+  if(o.u){var a=Math.max(x0-10,X(o.u/2)),b=Math.min(x1+10,X(o.u*2));h+='<rect x="'+a.toFixed(1)+'" y="'+(ya-17)+'" width="'+(b-a).toFixed(1)+'" height="34" fill="#e3e6e9" stroke="#4a5057" stroke-width="1" stroke-dasharray="4 3"/>';}
+  h+='<line x1="'+(x0-12)+'" y1="'+ya+'" x2="'+(x1+12)+'" y2="'+ya+'" stroke="#1f2326" stroke-width="2"/>';
+  for(var k=lo;k<=hi;k++){var xx=X(Math.pow(10,k));h+='<line x1="'+xx.toFixed(1)+'" y1="'+(ya-7)+'" x2="'+xx.toFixed(1)+'" y2="'+(ya+7)+'" stroke="#1f2326" stroke-width="2"/><text x="'+xx.toFixed(1)+'" y="'+(ya+33)+'" text-anchor="middle" font-size="13">'+fz(Math.pow(10,k))+'</text>';}
+  o.p.forEach(function(q){
+    var xx=X(q.v).toFixed(1);
+    if(q.typ==='k')h+='<circle cx="'+xx+'" cy="'+ya+'" r="9.5" fill="#fff" stroke="#1f2326" stroke-width="1.6"/><text x="'+xx+'" y="'+(ya+4.3)+'" text-anchor="middle" font-size="12" font-weight="700">'+q.b+'</text>';
+    else if(q.typ==='a')h+='<circle cx="'+xx+'" cy="'+ya+'" r="5.5" fill="#fff" stroke="#1f2326" stroke-width="1.8"/>';
+    else h+='<circle cx="'+xx+'" cy="'+ya+'" r="6.5" fill="#1f2326"/>';
+  });
+  if(o.u){var xu=X(o.u);h+='<path d="M'+xu.toFixed(1)+','+(ya-9)+' l-8.5,-15 h17 z" fill="#f29100" stroke="#1f2326" stroke-width="1.4" stroke-linejoin="round"/>';}
+  var leg='<span><svg width="18" height="14" aria-hidden="true"><path d="M9,13 l-7,-11 h14 z" fill="#f29100" stroke="#1f2326" stroke-width="1.2"/></svg>'+D.ui.leg_u+(o.u?': '+fz(o.u):'')+'</span>';
+  if(o.p.some(function(q){return q.typ==='p';}))leg+='<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#1f2326"/></svg>'+D.ui.leg_p+'</span>';
+  if(o.p.some(function(q){return q.typ==='k';}))leg+='<span><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1f2326" stroke-width="1.4"/></svg>'+D.ui.leg_k+'</span>';
+  if(o.p.some(function(q){return q.typ==='a';}))leg+='<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#fff" stroke="#1f2326" stroke-width="1.6"/></svg>'+D.ui.leg_a+'</span>';
+  if(o.u)leg+='<span><svg width="22" height="14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" fill="#e3e6e9" stroke="#4a5057" stroke-dasharray="4 3"/></svg>'+D.ui.leg_band+'</span>';
+  return '<figure><svg class="zl" viewBox="0 0 '+W+' 84" role="img" aria-label="'+esc(D.ui.leistealt)+'">'+h+'</svg><div class="legende">'+leg+'</div></figure>';
+}
+
+/* ---------- Bausteine ---------- */
+function hilfenHtml(id,liste){
+  var h='<div class="hilfen" data-h="'+id+'">';
+  liste.forEach(function(t,i){h+='<button type="button" class="hb" data-n="'+(i+1)+'" aria-expanded="false">'+D.ui.hilfe+' '+(i+1)+'</button>';});
+  liste.forEach(function(t,i){h+='<div class="hilfe" data-n="'+(i+1)+'" hidden><b>H'+(i+1)+':</b> '+t+'</div>';});
+  return h+'</div>';
+}
+function hilfenAn(root){
+  $$('.hilfen',root).forEach(function(box){
+    var id=box.dataset.h;
+    function zeig(){var n=S.h[id]||0;$$('.hb',box).forEach(function(b){var k=+b.dataset.n;b.disabled=k>n+1;b.setAttribute('aria-expanded',k<=n?'true':'false');});$$('.hilfe',box).forEach(function(d){d.hidden=+d.dataset.n>n;});}
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.hb');if(!b||b.disabled)return;var k=+b.dataset.n;if(k>(S.h[id]||0)){S.h[id]=k;save();}zeig();});
+    zeig();
+  });
+}
+function heftLsg(id,html){return '<p><i>'+D.ui.heft+'</i></p><p><button type="button" class="mini" data-lsgb="'+id+'">'+D.ui.lsgzeigen+'</button></p><div class="lsg" data-lsg="'+id+'" hidden>'+html+'</div>';}
+function lsgAn(root){
+  $$('[data-lsgb]',root).forEach(function(b){var id=b.dataset.lsgb,l=$('[data-lsg="'+id+'"]',root);
+    function zeig(){l.hidden=!S.ls[id];b.textContent=S.ls[id]?D.ui.lsgzu:D.ui.lsgzeigen;}
+    b.addEventListener('click',function(){S.ls[id]=S.ls[id]?0:1;save();zeig();});zeig();});
+}
+function feld(art,id,wert,einheit,label){
+  /* art: 'u' Ueberschlag, 'c' Berichtigung, 'e' freie Eingabe */
+  return '<div class="eing"><label>'+(label?'<span>'+label+'</span> ':'')+'<input class="lf" inputmode="decimal" autocomplete="off" data-'+art+'="'+id+'" value="'+esc(wert||'')+'" aria-label="'+esc(label||einheit||'')+'">'+(einheit?' <span>'+einheit+'</span>':'')+'</label><button type="button" class="mini pr" data-p'+art+'="'+id+'">'+D.ui.pruefen+'</button></div>';
+}
+function urt(gut,t){return '<div class="urt '+(gut?'gut':'schlecht')+'" role="status">'+t+'</div>';}
+function schritte(liste){return '<ol class="so">'+liste.map(function(s){return '<li><b>'+s[0]+':</b> '+s[1]+'</li>';}).join('')+'</ol>';}
+var leerId=null;                      /* Feld, das gerade ohne Zahl geprueft wurde */
+
+/* ---------- Start ---------- */
+function belegStand(b){
+  var alle=b.zeilen.every(function(zl,i){return zst(b,i).fertig;}),e=S.ent[b.nr],eok=alle&&e===(b.ok?'ok':'zurueck');
+  return {alle:alle,eok:eok,fertig:eok&&!!S.heft['b'+b.nr]};
+}
+function fertigZeigen(){
+  var nA=D.A.auftraege.filter(function(a){return aStand(a).ok;}).length,nB=D.B.belege.filter(function(b){return belegStand(b).fertig;}).length,nC=D.C.aufgaben.filter(function(p){return cStand(p).fertig;}).length;
+  [['A',nA,D.A.auftraege.length],['B',nB,D.B.belege.length],['C',nC,D.C.aufgaben.length]].forEach(function(t){var e=$('[data-fertig="'+t[0]+'"]');if(e)e.textContent=t[1]?t[1]+' '+D.ui.von+' '+t[2]+' ✓':'';});
+}
+function bauStart(){
+  var s=$('#start'),h='<h1>'+D.ui.titel+'</h1><p class="st">'+D.ui.unter+'</p><div class="nachricht"><p>'+D.ui.start+'</p></div><div class="weg3">';
+  [['teil-a','A',D.A.marke,D.A.name,'★★'],['teil-b','B',D.B.marke,D.B.name,'★★★'],['teil-c','C',D.C.marke,D.C.name,'★★★']].forEach(function(t){
+    h+='<a class="wk" href="#'+t[0]+'"><span><b>'+D.ui.teil+' '+t[1]+': '+t[3]+'</b><span><span class="zmarke">'+t[2]+'</span> <span class="st">'+t[4]+'</span></span></span><i data-fertig="'+t[1]+'"></i></a>';});
+  h+='</div><div class="merk"><p><b>'+D.ui.regel_t+':</b> '+D.regel+'</p></div>';
+  h+='<h3>'+D.ui.mit_t+'</h3><ul>'+D.schluss.mit.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  h+='<h3>'+D.ui.kann_t+'</h3><ul class="kl">'+D.schluss.kann.map(function(t,i){return '<li><label><input type="checkbox" data-k="'+i+'"'+(S.k[i]?' checked':'')+'><span>'+t+'</span></label></li>';}).join('')+'</ul>';
+  h+='<h3>'+D.ui.wort_t+'</h3><dl class="wliste">'+D.schluss.wort.map(function(w){return '<div><dt>'+w[0]+'</dt><dd>'+w[1]+'</dd></div>';}).join('')+'</dl>';
+  h+='<div class="rs"><p>'+D.ui.speicher+'</p><button type="button" class="rsb">'+D.ui.reset+'</button><div class="rsf" hidden><p>'+D.ui.resetfrage+'</p><button type="button" class="knopf rsja">'+D.ui.resetja+'</button><button type="button" class="knopf rsnein">'+D.ui.resetnein+'</button></div></div>';
+  s.innerHTML=h;
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.k!==undefined){S.k[c.dataset.k]=c.checked?1:0;save();}});
+  $('.rsb',s).addEventListener('click',function(){$('.rsf',s).hidden=false;});
+  $('.rsnein',s).addEventListener('click',function(){$('.rsf',s).hidden=true;});
+  $('.rsja',s).addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.hash='#start';location.reload();});
+  fertigZeigen();
+}
+
+/* ---------- Teil A: Ueberschlag-Baukasten ---------- */
+function aRechne(a,w){
+  if(a.form==='a*b')return w[0]*w[1];
+  if(a.form==='a/b')return w[0]/w[1];
+  if(a.form==='a*b*c')return w[0]*w[1]*w[2];
+  return w[0]+w[1]*w[2];
+}
+function aStand(a){
+  var st=S.a[a.nr]||{},r=st.r||[],voll=a.zahlen.every(function(q,i){return r[i]!==undefined&&r[i]!==null;});
+  var w=voll?a.zahlen.map(function(q,i){return q.w[r[i]];}):null,u=voll?aRechne(a,w):null;
+  var rund=voll&&a.zahlen.every(function(q,i){return r[i]===q.r;}),k=st.k,kand=(k===undefined||k===null)?null:a.kand[k];
+  return {r:r,voll:voll,w:w,u:u,rund:rund,k:k,kand:kand,ok:!!(rund&&kand&&kand.ok)};
+}
+function aHtml(a){
+  var st=aStand(a),zc={'a*b':['·'],'a/b':[':'],'a*b*c':['·','·'],'a+b*c':['+','·']}[a.form],h='';
+  h+='<p class="rech">'+a.rechnung+'</p><p>'+D.A.auftrag+(a.hinweis?' '+a.hinweis:'')+'</p>';
+  a.zahlen.forEach(function(q,i){
+    h+='<p class="rl">'+q.t+' '+D.ui.wird+'</p><div class="wahl">'+q.ws.map(function(t,j){return '<button type="button" data-ar="'+a.nr+'" data-i="'+i+'" data-j="'+j+'" class="'+(st.r[i]===j?'an':'')+'">'+t+'</button>';}).join('')+'</div>';});
+  if(st.voll){
+    var t=fz(st.w[0]);for(var i=1;i<st.w.length;i++)t+=' '+zc[i-1]+NB+fz(st.w[i]);
+    h+='<p class="rech"><span>'+D.ui.ihr_ueb+'</span> <b>'+t+' ='+NB+fz(st.u)+'</b></p>';
+    h+=leiste({u:st.u,p:a.kand.map(function(k,i){return {v:k.v,typ:'k',b:'ABC'[i]};})});
+  }
+  h+='<p class="rl">'+D.ui.welches+'</p><div class="wahl">'+a.kand.map(function(k,i){
+    var cl=st.k===i?(st.ok?'richtig':(st.voll?'falsch':'an')):'';
+    return '<button type="button" data-ak="'+a.nr+'" data-i="'+i+'" class="'+cl+'">'+'ABC'[i]+': '+k.s+'</button>';}).join('')+'</div>';
+  if(st.kand){
+    if(!st.voll)h+=urt(false,D.ui.erst);
+    else if(!st.rund)h+=urt(false,D.A.t.rund);
+    else if(st.kand.ok)h+=urt(true,D.A.t.ok)+'<div class="weg">'+D.ui.genau+' '+a.genau+'</div>';
+    else h+=urt(false,st.kand.v>st.u?D.A.t.gross:D.A.t.klein);
+  }
+  return h;
+}
+function bauA(){
+  var s=$('#teil-a'),h='<h2><span class="zmarke">'+D.A.marke+'</span> '+D.ui.teil+' A: '+D.A.name+' <span class="st">★★</span></h2><p>'+D.A.intro+'</p>';
+  h+='<div class="merk"><p>'+D.leiste+'</p><p><b>'+D.ui.regel_t+':</b> '+D.regel+'</p></div>';
+  D.A.auftraege.forEach(function(a){h+='<article class="karte" id="a'+a.nr+'"><header>'+D.ui.auftrag+' '+a.nr+': '+a.name+'</header><div class="text" data-a="'+a.nr+'"></div></article>';});
+  h+='<article class="karte" id="a5"><header>'+D.ui.auftrag+' 5</header><div class="text"><p>'+D.A.a5+'</p>'+heftLsg('A5','<p>'+D.A.a5lsg+'</p>')+'</div></article>';
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('A',D.A.hilfen);
+  s.innerHTML=h;
+  function mal(nr){var a=D.A.auftraege[nr-1];$('[data-a="'+nr+'"]',s).innerHTML=aHtml(a);}
+  D.A.auftraege.forEach(function(a){mal(a.nr);});
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.ar){var nr=+b.dataset.ar,st=S.a[nr]||(S.a[nr]={r:[]});if(!st.r)st.r=[];st.r[+b.dataset.i]=+b.dataset.j;save();mal(nr);}
+    else if(b.dataset.ak){var n2=+b.dataset.ak,s2=S.a[n2]||(S.a[n2]={r:[]});s2.k=+b.dataset.i;save();mal(n2);}
+  });
+  hilfenAn(s);lsgAn(s);
+}
+
+/* ---------- Teil B: Belege pruefen ---------- */
+function zid(b,i){return 'b'+b.nr+'z'+(i+1);}
+function zst(b,i){
+  var zl=b.zeilen[i],id=zid(b,i),hatU=S.u[id]!==undefined,u=zahl(S.u[id]),uok=uebOk(u,zl.E),j=uok?(S.j[id]||''):'';
+  var jok=j===(zl.stimmt?'ja':'nein'),hatC=S.c[id]!==undefined,c=zahl(S.c[id]),cok=!zl.stimmt&&jok&&nahe(c,zl.E);
+  return {id:id,hatU:hatU,u:u,uok:uok,j:j,jok:jok,hatC:hatC,c:c,cok:cok,fertig:jok&&(zl.stimmt||cok)};
+}
+function zeileHtml(b,i){
+  var zl=b.zeilen[i],st=zst(b,i),h='<div class="bz'+(st.fertig?' fertig':'')+'" data-z="'+st.id+'"><h4>'+D.ui.zeile+' '+(i+1)+': '+zl.name+'</h4>';
+  h+='<p class="rech">'+zl.rechnung+' ='+NB+(st.cok?'<s>'+zl.Ps+'</s> <span class="neu">'+zl.Es+'</span>':'<b>'+zl.Ps+'</b>')+'</p>';
+  h+=feld('u',st.id,S.u[st.id],'',D.ui.s_ueb);
+  if(leerId==='u'+st.id)h+=urt(false,D.ui.leer);
+  else if(st.hatU)h+=urt(st.uok,st.uok?D.B.t.ueb_ok:D.B.t.ueb_weit);
+  if(st.uok){
+    h+='<div class="wahl">'+[['ja',D.ui.ja],['nein',D.ui.nein]].map(function(o){
+      var cl=st.j===o[0]?(st.jok?'richtig':'falsch'):'';return '<button type="button" data-j="'+st.id+'" data-v="'+o[0]+'" class="'+cl+'">'+o[1]+'</button>';}).join('')+'</div>';
+    if(st.j){
+      h+=urt(st.jok,st.jok?(zl.stimmt?D.B.t.ja_ok:D.B.t.nein_ok):(st.j==='ja'?D.B.t.ja_falsch:D.B.t.nein_falsch));
+      h+=leiste({u:st.u,p:[{v:zl.P,typ:'p'}]});
+    }
+    if(st.jok&&!zl.stimmt){
+      h+=feld('c',st.id,S.c[st.id],zl.einheit,D.ui.s_ber);
+      if(leerId==='c'+st.id)h+=urt(false,D.ui.leer);
+      else if(st.hatC){
+        if(st.cok)h+=urt(true,D.ui.richtig)+'<div class="weg">'+zl.fehler+' '+zl.folge+'</div>';
+        else{var t=null;zl.fehl.forEach(function(f){if(nahe(st.c,f.w))t=f.t;});if(!t&&nahe(st.c,zl.P))t=D.B.t.ber_beleg;h+=urt(false,t||D.B.t.ber_falsch);}
+      }
+    }
+  }
+  return h+'</div>';
+}
+var entHinweis=false;
+function belegHtml(b){
+  var bs=belegStand(b),e=S.ent[b.nr],h='<div class="beleg"><header><b>'+b.titel+'</b><span>'+b.kopf+'</span></header>';
+  b.zeilen.forEach(function(zl,i){h+=zeileHtml(b,i);});
+  h+='</div><h4>'+D.ui.ent+'</h4><div class="wahl">'+[['ok',D.ui.ent_ok],['zurueck',D.ui.ent_zurueck]].map(function(o){
+    var cl=bs.alle&&e===o[0]?(bs.eok?'richtig':'falsch'):'';return '<button type="button" data-ent="'+o[0]+'" class="'+cl+'">'+o[1]+'</button>';}).join('')+'</div>';
+  if(entHinweis&&!bs.alle)h+=urt(false,D.ui.ent_erst);
+  else if(bs.alle&&e){
+    if(bs.eok){
+      h+='<div class="rueck gut"><p>'+(b.ok?D.B.t.bericht_ok:D.B.t.bericht_zurueck)+'</p>';
+      if(!b.ok){h+='<ul>';b.zeilen.forEach(function(zl,i){if(!zl.stimmt)h+='<li>'+D.ui.zeile+' '+(i+1)+': '+zl.Ps+' '+D.ui.pb_zeile+' '+zl.Es+'. '+zl.folge+'</li>';});h+='</ul>';}
+      if(b.bericht)h+='<p>'+b.bericht+'</p>';
+      h+='</div>';
+    }else h+=urt(false,b.ok?D.B.t.ent_falsch_ok:D.B.t.ent_falsch_zurueck);
+  }
+  h+='<h4>'+D.ui.melden+'</h4><p>'+(b.ok?D.B.heft_ok:D.B.heft_zurueck)+' <i>'+D.ui.heft+'</i></p>';
+  h+='<label class="heft"><input type="checkbox" data-heft="b'+b.nr+'"'+(S.heft['b'+b.nr]?' checked':'')+'><span>'+D.ui.heftsteht+'</span></label>';
+  if(S.heft['b'+b.nr]){h+=bs.eok?'<div class="lsg"><p><b>'+D.ui.beispiel+':</b> '+b.beispiel+'</p></div>':'<p class="klein">'+D.ui.fehlt+'</p>';}
+  return h;
+}
+function bauB(){
+  var s=$('#teil-b'),h='<h2><span class="zmarke">'+D.B.marke+'</span> '+D.ui.teil+' B: '+D.B.name+' <span class="st">★★★</span></h2><p>'+D.B.situation+'</p>';
+  h+=schritte(D.B.schritte)+'<p>'+D.B.geschafft+'</p><div class="merk"><p><b>'+D.ui.regel_t+':</b> '+D.regel+'</p><p>'+D.B.friedrich+'</p></div>';
+  h+='<div class="fallwahl">'+D.B.belege.map(function(b){return '<button type="button" data-beleg="'+b.nr+'"><b>'+D.ui.beleg+' '+b.nr+'</b><small></small></button>';}).join('')+'</div>';
+  h+='<div id="belegfeld"></div><h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('B',D.B.hilfen);
+  s.innerHTML=h;
+  var bf=$('#belegfeld',s);
+  function akt(){return D.B.belege[(S.beleg||1)-1]||D.B.belege[0];}
+  function mal(){
+    var b=akt();bf.innerHTML=belegHtml(b);
+    $$('.fallwahl button',s).forEach(function(k){var bb=D.B.belege[+k.dataset.beleg-1],f=belegStand(bb).fertig;k.classList.toggle('an',bb===b);k.classList.toggle('fertig',f);$('small',k).textContent=bb.titel+(f?' ✓':'');});
+    leerId=null;entHinweis=false;
+  }
+  function pruef(art,id){
+    var inp=$('[data-'+art+'="'+id+'"]',bf),v=inp.value;
+    if(zahl(v)===null){leerId=art+id;}
+    else if(art==='u'){S.u[id]=v;}else{S.c[id]=v;}
+    save();mal();
+  }
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.beleg){S.beleg=+b.dataset.beleg;save();mal();}
+    else if(b.dataset.pu){pruef('u',b.dataset.pu);}
+    else if(b.dataset.pc){pruef('c',b.dataset.pc);}
+    else if(b.dataset.j){S.j[b.dataset.j]=b.dataset.v;save();mal();}
+    else if(b.dataset.ent){if(belegStand(akt()).alle){S.ent[akt().nr]=b.dataset.ent;save();}else entHinweis=true;mal();}
+  });
+  s.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var i=ev.target;if(i.dataset&&i.dataset.u){ev.preventDefault();pruef('u',i.dataset.u);}else if(i.dataset&&i.dataset.c){ev.preventDefault();pruef('c',i.dataset.c);}});
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.heft){S.heft[c.dataset.heft]=c.checked?1:0;save();mal();}});
+  mal();hilfenAn(s);
+}
+
+/* ---------- Teil C: Erst streichen, dann rechnen ---------- */
+function cStand(p){
+  var hatU=S.cu[p.nr]!==undefined,u=zahl(S.cu[p.nr]),uok=uebOk(u,p.E),weg=S.cs[p.nr]||[],cok=uok&&!!S.cok[p.nr],a=cok?S.ca[p.nr]:undefined;
+  var gew=(a===undefined||a===null)?null:p.antworten[a];
+  return {hatU:hatU,u:u,uok:uok,weg:weg,cok:cok,a:a,gew:gew,fertig:!!(gew&&gew.art==='r')};
+}
+var strHinweis=null;
+function cHtml(p){
+  var st=cStand(p),h='<p>'+p.frage+'</p>';
+  h+=feld('cu',p.nr,S.cu[p.nr],'',D.ui.s_ueb);
+  if(leerId==='cu'+p.nr)h+=urt(false,D.ui.leer);
+  else if(st.hatU)h+=urt(st.uok,st.uok?D.B.t.ueb_ok:D.B.t.ueb_weit);
+  h+='<div class="ant">'+p.antworten.map(function(x,i){
+    var cl='',dis='';
+    if(st.cok){if(x.art==='w'){cl='weg';dis=' disabled';}else if(st.a===i)cl=x.art==='r'?'richtig':'falsch';}
+    else if(st.weg.indexOf(i)>=0)cl='weg';
+    return '<button type="button" data-ca="'+p.nr+'" data-i="'+i+'" class="'+cl+'"'+dis+' aria-pressed="'+(cl==='weg'?'true':'false')+'">'+x.s+'</button>';}).join('')+'</div>';
+  if(!st.cok){
+    h+='<p><button type="button" class="mini" data-str="'+p.nr+'">'+D.ui.streichen+'</button></p>';
+    if(strHinweis===p.nr)h+=urt(false,D.ui.str_erst);
+    else if(st.uok&&S.cm[p.nr])h+=urt(false,S.cm[p.nr]==='z'?D.C.t.zuviel:D.C.t.teil.replace('{n}',S.cm[p.nr]));
+  }else{
+    h+=urt(true,D.C.t.alle)+'<div class="weg"><b>'+D.ui.gestrichen+'</b><ul>'+p.antworten.filter(function(x){return x.art==='w';}).map(function(x){return '<li>'+x.s+': '+x.t+'</li>';}).join('')+'</ul></div>';
+    h+=leiste({u:st.u,p:p.antworten.map(function(x){return {v:x.v,typ:'a'};})});
+    if(!st.fertig)h+='<p>'+D.ui.waehlen+'</p>';
+    if(st.gew){h+=st.gew.art==='r'?urt(true,D.C.t.ok)+'<div class="weg">'+D.ui.genau+' '+p.erkl+'</div><p>'+D.C.t.bilanz+'</p>':urt(false,st.gew.t);}
+  }
+  return h;
+}
+function bauC(){
+  var s=$('#teil-c'),Z=D.C.schnell,h='<h2><span class="zmarke">'+D.C.marke+'</span> '+D.ui.teil+' C: '+D.C.name+' <span class="st">★★★</span></h2><p>'+D.C.intro+'</p>'+schritte(D.C.schritte);
+  h+='<div class="merk"><p><b>'+D.ui.regel_t+':</b> '+D.regel+'</p></div>';
+  D.C.aufgaben.forEach(function(p){h+='<article class="karte" id="c'+p.nr+'"><header>'+D.ui.aufgabe+' '+p.nr+'</header><div class="text" data-c="'+p.nr+'"></div></article>';});
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('C',D.C.hilfen);
+  h+='<article class="karte schnell" id="cs"><header>'+D.ui.schnell+': '+Z.titel+' <span class="st">★★★ +</span></header><div class="text"><p>'+Z.kopf+'</p><p>'+Z.intro+'</p><ol class="teile" id="sz"></ol><p>'+Z.heft+'</p>'+heftLsg('CS','<p><b>'+D.ui.beispiel+':</b> '+Z.beispiel+'</p>')+'<h4>'+D.ui.hilfen+'</h4>'+hilfenHtml('CS',Z.hilfen)+'</div></article>';
+  s.innerHTML=h;
+  function mal(nr){var p=D.C.aufgaben[nr-1];$('[data-c="'+nr+'"]',s).innerHTML=cHtml(p);leerId=null;strHinweis=null;}
+  function malS(){
+    $('#sz',s).innerHTML=Z.zeilen.map(function(x){
+      var id='s'+x.k,hat=S.e[id]!==undefined,v=zahl(S.e[id]),ok=nahe(v,x.E),t='';
+      if(leerId==='e'+id)t=urt(false,D.ui.leer);
+      else if(hat){if(ok)t=urt(true,D.ui.richtig)+'<div class="weg">'+x.weg+'</div>';else{var m=null;x.fehl.forEach(function(f){if(nahe(v,f.w))m=f.t;});t=urt(false,m||D.ui.falsch);}}
+      return '<li><b>'+x.k+')</b><div><p class="rech">'+x.zeile+'</p>'+feld('e',id,S.e[id],x.einheit,D.ui.s_ber)+t+'</div></li>';}).join('');
+    leerId=null;
+  }
+  D.C.aufgaben.forEach(function(p){mal(p.nr);});malS();
+  function pruefU(nr){var v=$('[data-cu="'+nr+'"]',s).value;if(zahl(v)===null)leerId='cu'+nr;else S.cu[nr]=v;save();mal(nr);}
+  function pruefS(id){var v=$('[data-e="'+id+'"]',s).value;if(zahl(v)===null)leerId='e'+id;else S.e[id]=v;save();malS();}
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.pcu){pruefU(+b.dataset.pcu);}
+    else if(b.dataset.pe){pruefS(b.dataset.pe);}
+    else if(b.dataset.ca){
+      var nr=+b.dataset.ca,p=D.C.aufgaben[nr-1],st=cStand(p),i=+b.dataset.i;
+      if(!st.uok){strHinweis=nr;mal(nr);return;}
+      if(st.cok){S.ca[nr]=i;}
+      else{var w=(S.cs[nr]||[]).slice(),k=w.indexOf(i);if(k>=0)w.splice(k,1);else w.push(i);S.cs[nr]=w;delete S.cm[nr];}
+      save();mal(nr);
+    }
+    else if(b.dataset.str){
+      var n2=+b.dataset.str,p2=D.C.aufgaben[n2-1],s2=cStand(p2);
+      if(!s2.uok){strHinweis=n2;mal(n2);return;}
+      var zuviel=s2.weg.some(function(i){return p2.antworten[i].art!=='w';}),n=s2.weg.filter(function(i){return p2.antworten[i].art==='w';}).length;
+      if(zuviel)S.cm[n2]='z';else if(n===3){S.cok[n2]=1;delete S.cm[n2];}else S.cm[n2]=String(n);
+      save();mal(n2);
+    }
+  });
+  s.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var i=ev.target;if(i.dataset&&i.dataset.cu){ev.preventDefault();pruefU(+i.dataset.cu);}else if(i.dataset&&i.dataset.e){ev.preventDefault();pruefS(i.dataset.e);}});
+  hilfenAn(s);lsgAn(s);
+}
+
+/* ---------- Bereiche umschalten ---------- */
+var gebaut={};
+function zeig(){
+  var id=(location.hash||'#start').slice(1);if(['start','teil-a','teil-b','teil-c'].indexOf(id)<0)id='start';
+  $$('main>section').forEach(function(x){x.hidden=x.id!==id;});
+  $$('.tabs a').forEach(function(a){a.classList.toggle('an',a.dataset.t===id);});
+  if(!gebaut[id]){gebaut[id]=1;({start:bauStart,'teil-a':bauA,'teil-b':bauB,'teil-c':bauC})[id]();}
+  if(id==='start')fertigZeigen();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',zeig);
+window.SPIEL={D:D,stand:function(){return S;},uebOk:uebOk,fz:fz,aStand:aStand,zst:zst,belegStand:belegStand,cStand:cStand};
+zeig();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="stand" content="07.12.2026">
+<meta name="author" content="Tolga Guerdal">
+<meta name="robots" content="noindex">
+<title>Anhänger beladen</title>
+<style>
+:root{--a:#1f2326;--o:#f29100;--g:#eef0f2;--l:#d3d8dc;--r:#b3261e;--t:#4a5057;--gr:#1b6b2c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--a);background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 5.6rem}
+.kopf{background:var(--a);padding:.7rem 1rem;position:sticky;top:0;z-index:5}
+.kopf a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:46rem;margin:0 auto;padding:1rem}
+main>section{scroll-margin-top:6rem}
+h1{font-size:1.5rem;line-height:1.2;margin:.3rem 0 .6rem}
+h2{font-size:1.35rem;line-height:1.25;margin:.4rem 0 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+h3{font-size:1rem;letter-spacing:.06em;margin:1.6rem 0 .6rem;color:var(--t);text-transform:uppercase}
+h4{margin:.9rem 0 .4rem;font-size:1.05rem}
+p{margin:.5rem 0}
+.zmarke{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .5rem;font-size:.95rem;letter-spacing:.05em;font-weight:700}
+.st{color:var(--o);letter-spacing:.1em;font-weight:700;font-size:1rem}
+.leit{font-weight:700;font-size:1.1rem}
+.nachricht{border-left:6px solid var(--o);background:var(--g);border-radius:0 .8rem .8rem 0;padding:.6rem .9rem;margin:0 0 1rem}
+.karte{border:1px solid var(--l);border-radius:.8rem;margin:0 0 .9rem;overflow:hidden;background:#fff;scroll-margin-top:4rem}
+.karte>header{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--g);flex-wrap:wrap;font-weight:700}
+.karte.schnell{border:2px solid var(--o)}
+.karte.schnell>header{background:#fff3dc}
+.text{padding:.6rem .8rem .7rem}
+button{font:inherit;cursor:pointer;color:var(--a)}
+.knopf,.hb,.wahl button,.mini{border:1px solid var(--a);background:#fff;color:var(--a);border-radius:.6rem;padding:.55rem .8rem;min-height:2.75rem}
+.knopf{font-weight:700;text-decoration:none;display:inline-block}
+.knopf.dunkel{background:var(--a);color:#fff}
+.knopf.gross{background:var(--o);border-color:var(--o)}
+.knopf[disabled],.hb[disabled],.mini[disabled],.wahl button[disabled]{opacity:.4;cursor:default}
+.hb[aria-expanded=true]{background:var(--a);color:#fff}
+.hilfen{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.hilfe{flex-basis:100%;background:var(--g);border-radius:.6rem;padding:.6rem .8rem}
+.lsg{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--r);color:var(--r)}
+.lsg p{margin:.3rem 0}
+.angaben{border:2px solid var(--a);border-radius:.8rem;margin:.6rem 0 .9rem;padding:.5rem .8rem .6rem;background:#fff}
+.angaben>b{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .45rem;font-size:.95rem;letter-spacing:.05em;margin-bottom:.3rem}
+.angaben ul{list-style:none;margin:0;padding:0}
+.angaben li{border-top:1px solid var(--l);padding:.25rem 0}
+.merk{border:1px solid var(--l);border-radius:.8rem;background:var(--g);margin:1rem 0;padding:.2rem .9rem}
+.merk summary{font-weight:700;padding:.6rem 0;cursor:pointer;letter-spacing:.04em}
+.merk ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.wahl button{min-height:2.6rem;padding:.35rem .7rem}
+.wahl button.an{background:var(--a);color:#fff}
+.wahl button.richtig{background:#e3f1e5;border-color:var(--gr);color:var(--gr);font-weight:700}
+.wahl button.falsch{background:#fbe9e7;border-color:var(--r);color:var(--r)}
+.rl{font-weight:600;margin:.5rem 0 .1rem}
+.teile{list-style:none;margin:.4rem 0;padding-left:0}
+.teile>li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);margin:.8rem 0}
+.teile>li>b{font-weight:700}
+.eing{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:.35rem 0}
+.eing label{display:inline-flex;align-items:center;gap:.35rem}
+.lf{font:inherit;border:1px solid var(--a);border-radius:.5rem;padding:.35rem .4rem;min-height:2.6rem;width:5.4rem;background:#fff;color:var(--a)}
+.lf.gut{border-color:var(--gr);background:#e3f1e5}
+.lf.schlecht{border-color:var(--r);background:#fbe9e7}
+.urt{flex-basis:100%;font-size:.97rem;min-height:1.2rem}
+.urt.gut{color:var(--gr);font-weight:700}
+.urt.schlecht{color:var(--r);font-weight:600}
+.weg{flex-basis:100%;font-size:.95rem;color:var(--t)}
+.mini{min-height:2.6rem;padding:.3rem .8rem}
+.feld{border:2px solid var(--a);border-radius:.8rem;padding:.7rem .8rem;margin:.8rem 0 1rem}
+.feld h4:first-child{margin-top:.1rem}
+.stepper{display:flex;align-items:center;gap:.6rem;margin:.3rem 0 .6rem}
+.stepper output{font-size:1.5rem;font-weight:700;min-width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .mini{min-width:2.9rem;font-size:1.3rem;font-weight:700}
+.leiste{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+figure{margin:.6rem 0}
+.planrahmen{display:flex;border:1px solid var(--l);border-radius:.6rem;background:#fff;overflow:hidden}
+.planl{flex:none;border-right:1px solid var(--l)}
+.rollen{overflow-x:auto;flex:1 1 auto;min-width:0}
+svg{display:block}
+svg.strecke,svg.lade{width:100%;height:auto;max-width:40rem;margin-inline:auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:var(--a)}
+.legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;color:var(--t);margin:.4rem 0}
+.legende span{display:inline-flex;align-items:center;gap:.35rem}
+.zaehler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.zaehler div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.zaehler b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+@media(min-width:36rem){.zaehler{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rueck{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;background:var(--g)}
+.rueck.gut>p:first-child{color:var(--gr);font-weight:700}
+.rueck.schlecht>p:first-child{color:var(--r);font-weight:700}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--l);padding:.4rem .4rem;text-align:left;vertical-align:top}
+th{background:var(--g)}
+td.leer{color:var(--t)}
+.anz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.anz div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.anz b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.heft{display:flex;gap:.6rem;align-items:flex-start;margin:.5rem 0;cursor:pointer}
+input[type=checkbox]{width:1.5rem;height:1.5rem;accent-color:var(--gr);flex:none;margin:.1rem 0 0}
+.fallwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0 1rem}
+.fallwahl button{text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .7rem;min-height:3.2rem;line-height:1.25}
+.fallwahl button.an{background:var(--a);color:#fff}
+.fallwahl button.fertig{border-color:var(--gr);border-width:2px}
+.fallwahl button small{display:block;font-size:.9rem}
+.weg3{display:grid;gap:.5rem;margin:.8rem 0}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem;background:var(--g);border-radius:.7rem;padding:.6rem .8rem;text-decoration:none;color:var(--a);min-height:3.4rem}
+.wk b{display:block}
+.wk span{font-size:.95rem}
+.wk i{font-style:normal;font-size:.95rem;color:var(--gr);font-weight:700;white-space:nowrap}
+.kl{list-style:none;padding:0;margin:.4rem 0 .8rem}
+.kl li{border-top:1px solid var(--l);padding:.55rem 0}
+.kl label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+.wliste>div{padding:.5rem 0;border-bottom:1px solid var(--l)}
+.wliste dt{font-weight:700}
+.wliste dd{margin:0}
+.rs{margin:1.6rem 0 .4rem;font-size:.92rem;color:var(--t)}
+.rsb{background:none;border:0;padding:.4rem 0;min-height:2.3rem;font:inherit;color:var(--t);text-decoration:underline;cursor:pointer}
+.rsf{border:2px solid var(--r);border-radius:.6rem;padding:.6rem .8rem;background:#fff;color:var(--a)}
+.rsf .knopf{margin:0 .5rem .3rem 0}
+.rsf .rsja{border-color:var(--r);color:var(--r)}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;background:#fff;border-top:1px solid var(--l);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;place-items:center;text-align:center;padding:.6rem .1rem;text-decoration:none;color:var(--t);font-weight:600;font-size:.95rem;line-height:1.15;border-top:4px solid transparent}
+.tabs a.an{color:var(--a);border-top-color:var(--o)}
+@media (max-width:30rem){.tabs a{font-size:.85rem}}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media print{.tabs,.kopf{display:none}main>section{display:block!important}}
+.klein{font-size:.92rem;color:var(--t)}
+.merk{padding:.4rem .9rem}
+.schildr{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.schild{border:2px solid var(--a);border-radius:.5rem;padding:.4rem .7rem .5rem;background:#f6f7f8;flex:1 1 14rem;max-width:24rem}
+.schild>b{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--a);margin-bottom:.25rem;padding-bottom:.15rem}
+.schild div{display:flex;justify-content:space-between;gap:.8rem;font-variant-numeric:tabular-nums}
+.schild div span:last-child{font-weight:700;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.4rem;margin:.3rem 0 .6rem}
+.chip{display:grid;grid-template-columns:auto minmax(0,1fr) 1.1rem;align-items:center;gap:.5rem;text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.4rem .6rem;min-height:3rem;line-height:1.25}
+.chip.an{border-width:3px;padding:calc(.4rem - 2px) calc(.6rem - 2px);background:#e3f1e5;border-color:var(--gr)}
+.chip small{display:block;color:var(--t);font-size:.85rem}
+.chip i{font-style:normal;color:var(--gr);font-weight:700}
+.chip span{font-variant-numeric:tabular-nums}
+svg.waage{width:100%;height:auto;max-width:32rem;margin-inline:auto}
+.anz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.5rem 0}
+.anz3 div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.anz3 b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.anz3 .rot{background:#fbe9e7;color:var(--r)}
+.stepper{flex-wrap:wrap}
+.stepper span{display:inline-flex;gap:.4rem;align-items:center}
+.fallwahl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ol.so{padding-left:1.4rem;margin:.5rem 0}
+ol.so li{margin:.25rem 0}
+.urt{margin:.2rem 0 .4rem}
+.wahl button{min-width:2.75rem}
+.eing label span:first-child{font-weight:600}
+.fahrten{font-size:.9rem}
+.fahrten td,.fahrten th{padding:.3rem .35rem}
+.fahrten .ok{color:var(--gr);font-weight:700}
+.fahrten .nein{color:var(--r);font-weight:700}
+.leit{margin:.2rem 0 .6rem}
+@media (max-width:34rem){.fahrten thead{display:none}.fahrten tr{display:grid;grid-template-columns:1.8rem minmax(0,1fr) minmax(0,1.2fr);border-top:1px solid var(--l);padding:.25rem 0}.fahrten td{border:0;padding:.1rem .3rem}.fahrten td:nth-child(1){grid-row:1/4;font-weight:700}.fahrten td:nth-child(2),.fahrten td:nth-child(5){grid-column:2/4}}
+</style>
+</head>
+<body>
+<header class="kopf"><a href="#start">Anhänger beladen</a></header>
+<main>
+<section id="start"></section>
+<section id="teil-a" hidden></section>
+<section id="teil-b" hidden></section>
+<section id="teil-c" hidden></section>
+</main>
+<nav class="tabs" aria-label="Bereiche"><a href="#start" data-t="start">Start</a><a href="#teil-a" data-t="teil-a">Teil A</a><a href="#teil-b" data-t="teil-b">Teil B</a><a href="#teil-c" data-t="teil-c">Teil C</a></nav>
+<script>
+(function(){
+'use strict';
+var D={"stand":"07.12.2026","ui":{"titel":"Anhänger beladen","unter":"Mathematik BGF, Block 4: Zeit und Masse","start":"Auf dem Typenschild steht die Grenze. In den Datenblättern stehen die Massen, mal in kg, mal in t. <b>Rechnen Sie<\/b> zuerst. Die Waage zeigt, ob Sie recht haben.","merk_t":"Was darf auf den Anhänger?","speicher":"Die Seite merkt sich Ihren Stand nur in diesem Browser. Sie speichert keine Namen und sendet nichts.","reset":"Alles zurücksetzen","resetfrage":"Wirklich alles zurücksetzen? Ihre Eingaben auf diesem Gerät werden gelöscht.","resetja":"Ja, zurücksetzen","resetnein":"Abbrechen","teil":"Teil","von":"von","schnell":"Für Schnelle","hilfe":"Hilfe","hilfen":"Hilfen","pruefen":"Prüfen","leer":"Bitte tragen Sie eine Zahl ein.","richtig":"Richtig.","falsch":"Das stimmt noch nicht. <b>Prüfen Sie<\/b> Ihre Rechnung.","heft":"Antwort im Heft","lsgzeigen":"Lösung zeigen","lsgzu":"Lösung schließen","beispiel":"Beispielantwort","auftrag":"Auftrag","schild":"Typenschild","anh":"Anhänger","zugfz":"Zugfahrzeug","zgm":"zulässige Gesamtmasse","leerm":"Leermasse","anhlast":"Anhängelast","daten":"Datenblätter: Tippen Sie an, was mitfährt.","muss":"muss mit","kannmit":"kann mit","sack":"Säcke Zement, je","sack1":"Sack Zement","sackn":"Säcke Zement","oder":"oder","weniger":"ein Sack weniger","mehr":"ein Sack mehr","abladen":"Alles abladen","waage":"Die Waage","waagealt":"Anhänger auf der Waage. Die Ladung liegt als Blöcke auf der Ladefläche.","verdeckt":"Die Waage ist verdeckt. Erst rechnen und entscheiden.","w_ende":"Nutzlast","w_zuviel":"zu viel","w_zug":"Grenze Zugfahrzeug","anzeige":"Anzeige zeigen","anzeige_zu":"Anzeige verdecken","a_ladung":"Ladung","a_grenze":"Grenze","a_frei":"frei","a_zuviel":"zu viel","s_nutz":"Nutzlast","s_grenze":"höchste Ladung","s_masse":"Masse der Ladung","geladen":"Auf dem Anhänger:","b_frei":"Fahrt freigeben","b_um":"Umladen","fall":"Fall","fahrten":"Meine Fahrten","f_nr":"Nr.","f_lad":"Ladung","f_m":"Masse","f_r":"Reserve oder zu viel","f_e":"Entscheidung","r_res":"Reserve","e_frei":"freigegeben","e_um":"umladen","u_ok":"richtig","u_falsch":"falsch","heftsteht":"Mein Satz steht im Heft.","fehlt":"Für diesen Fall fehlt noch: die Nutzlast berechnen und eine volle Fahrt freigeben.","zusatz":"Zusatzfrage","wort_t":"Wörter","mit_t":"Das nehmen Sie mit","kann_t":"Bin ich fertig?"},"leit":"Darf die Fahrt los?","merk":["Erst alles in eine Einheit umrechnen, dann addieren: 1 t = 1 000 kg.","Nutzlast = zulässige Gesamtmasse − Leermasse.","Die Ladung darf nicht schwerer sein als die Nutzlast. Bei einer Obergrenze runden Sie ab."],"A":{"marke":"AUSPROBIEREN","name":"Die Waage","intro":"Der Anhänger steht auf der Waage. Sie tippen ein Teil an, und es liegt auf dem Anhänger. In der Zeichnung ist die Ladefläche so lang wie die Nutzlast. Jedes Teil ist so breit wie seine Masse. Die Zeichnung zeigt also Massen, keine Längen. Was über das Ende der Ladefläche ragt, ist zu viel.","regel":"<b>Rechnen Sie<\/b> zuerst. Die Anzeige der Waage ist zum Prüfen da.","fall":{"nr":0,"titel":"Die Waage","lage":"","einheit":"kg","zgm":"3 500 kg","leerm":"0,86 t","anhlast":"","nutz":2640.0,"grenze":2640.0,"zug":0,"feld1":"nutz","frage1":"","E1":2640.0,"weg1":"","fehl1":[],"teile":[{"k":"bagger","name":"Minibagger","druck":"2,15 t","kg":2150.0,"zahl":2.15,"pflicht":false,"m":0},{"k":"tl","name":"Tieflöffel","druck":"58 kg","kg":58.0,"zahl":58.0,"pflicht":false,"m":1},{"k":"grl","name":"Grabenräumlöffel","druck":"0,104 t","kg":104.0,"zahl":0.104,"pflicht":false,"m":2},{"k":"hammer","name":"Hydraulikhammer","druck":"185 kg","kg":185.0,"zahl":185.0,"pflicht":false,"m":3},{"k":"kiste","name":"Zubehörkiste","druck":"36,5 kg","kg":36.5,"zahl":36.5,"pflicht":false,"m":4},{"k":"platte","name":"Rüttelplatte","druck":"0,13 t","kg":130.0,"zahl":0.13,"pflicht":false,"m":5}],"sack":{"kg":25.0,"max":15,"druck":"25 kg"},"heft":"","beispiel":""},"auftraege":[{"nr":1,"text":"Die Ladefläche ist noch leer. <b>Berechnen Sie<\/b> die Nutzlast des Anhängers in kg.","label":"Nutzlast","einheit":"kg","E":2640.0,"weg":"<b>2 640 kg<\/b>; 0,86 t = 860 kg; 3 500 kg − 860 kg = 2 640 kg","fehl":[{"w":4360.0,"t":"Nutzlast ist zulässige Gesamtmasse <b>minus<\/b> Leermasse."},{"w":3499.14,"t":"0,86 t sind 860 kg. <b>Rechnen Sie<\/b> zuerst <b>um<\/b>."},{"w":2.64,"t":"Das sind t. Gefragt sind kg."}]},{"nr":2,"text":"<b>Laden Sie<\/b> nur den Minibagger <b>auf<\/b>. <b>Berechnen Sie<\/b>, wie viel kg noch frei sind.","label":"noch frei","einheit":"kg","E":490.0,"weg":"<b>490 kg<\/b>; 2,15 t = 2 150 kg; 2 640 kg − 2 150 kg = 490 kg","fehl":[{"w":2637.85,"t":"Sie haben 2,15 abgezogen. Das sind t. <b>Rechnen Sie<\/b> zuerst in kg <b>um<\/b>."},{"w":2150.0,"t":"Das ist die Masse des Minibaggers. Gefragt ist, was noch frei ist."}]},{"nr":3,"text":"<b>Laden Sie<\/b> den Tieflöffel und den Grabenräumlöffel dazu. <b>Berechnen Sie<\/b> die Masse der Ladung in kg.","label":"Masse der Ladung","einheit":"kg","E":2312.0,"weg":"<b>2 312 kg<\/b>; 0,104 t = 104 kg; 2 150 kg + 58 kg + 104 kg = 2 312 kg","fehl":[{"w":60.254,"t":"Sie haben t und kg gemischt addiert. <b>Rechnen Sie<\/b> zuerst alles in kg <b>um<\/b>."},{"w":2208.104,"t":"0,104 t sind 104 kg."}]},{"nr":4,"text":"Der Polier will noch Zement mitgeben. Ein Sack hat 25 kg. <b>Berechnen Sie<\/b>, wie viele Säcke höchstens noch dazu passen. <b>Prüfen Sie<\/b> mit der Waage.","label":"Anzahl","einheit":"Säcke","E":13.0,"weg":"<b>13 Säcke<\/b>; 2 640 kg − 2 312 kg = 328 kg; 328 kg : 25 kg = 13,12; abgerundet 13 Säcke (325 kg)","fehl":[{"w":14.0,"t":"14 Säcke haben 350 kg. Das sind 22 kg zu viel. Bei einer Obergrenze runden Sie <b>ab<\/b>."},{"w":13.12,"t":"Säcke gibt es nur ganz. Bei einer Obergrenze runden Sie <b>ab<\/b>."}]}],"a5":"<b>Nehmen Sie<\/b> die Säcke wieder herunter. <b>Laden Sie<\/b> alle sechs Teile <b>auf<\/b>. <b>Beschreiben Sie<\/b> in einem Satz, was die Waage zeigt.","a5lsg":"Die Ladung hat 2 663,5 kg. Das sind 23,5 kg mehr als die Nutzlast. Der Anhänger ist überladen und darf so nicht fahren.","hilfen":["1 t = 1 000 kg. Rechnen Sie alle Massen in kg um: 0,86 t sind 860 kg; 2,15 t sind 2 150 kg.","Nutzlast = zulässige Gesamtmasse − Leermasse. Was noch frei ist: Nutzlast minus Ladung.","Zu Auftrag 4: Teilen Sie, was noch frei ist, durch 25 kg. Säcke gibt es nur ganz. Runden Sie ab."]},"B":{"marke":"SPIELEN","name":"Fahrt freigeben?","situation":"Sie fahren mit dem Gespann zur Baustelle. Der Polier hat aufgeschrieben, was mit muss und was mit kann. Sie entscheiden, ob die Fahrt losgeht. Die Waage bleibt verdeckt, bis Sie entschieden haben.","schritte":[["Rechnen","<b>Berechnen Sie<\/b> die Nutzlast."],["Laden","<b>Tippen Sie<\/b> die Teile <b>an<\/b>, die mitfahren sollen."],["Vorhersagen","<b>Berechnen Sie<\/b> die Masse Ihrer Ladung. Achten Sie auf kg und t."],["Entscheiden","Fahrt freigeben oder umladen?"],["Prüfen","Die Waage zeigt, ob Ihre Entscheidung stimmt."],["Noch einmal","<b>Laden Sie<\/b> um, bis alles drauf ist, was mit muss, und nichts mehr dazu passt."],["Melden","<b>Schreiben Sie<\/b> dem Polier einen Satz ins Heft."]],"geschafft":"Ein Fall ist geschafft, wenn Ihre Nutzlast stimmt, eine volle Fahrt freigegeben ist und Ihr Satz im Heft steht. Voll heißt: Alles, was mit muss, ist drauf, und kein weiteres Teil passt dazu.","friedrich":"Die Einheiten der Masse stehen im Friedrich auf S. 1-7 in der Tabelle „Größen und Einheiten“: 1 t = 1 000 kg.","masse":"<b>Berechnen Sie<\/b> die Masse Ihrer Ladung in {einheit}.","hilfen":["Rechnen Sie zuerst alles in eine Einheit um: 1 t = 1 000 kg. 0,86 t sind 860 kg.","Nutzlast = zulässige Gesamtmasse − Leermasse. Die Ladung darf nicht schwerer sein als die Nutzlast.","Addieren Sie zuerst alles, was mit muss. Ziehen Sie die Summe von der Nutzlast ab. So sehen Sie, wie viel noch frei ist."],"t":{"masse_ok":"Richtig gerechnet. <b>Entscheiden Sie<\/b> jetzt.","masse_misch":"Sie haben t und kg gemischt addiert. <b>Rechnen Sie<\/b> zuerst alles in {einheit} <b>um<\/b>.","masse_falsch":"Das stimmt noch nicht. <b>Addieren Sie<\/b> die Massen aller Teile auf dem Anhänger.","leer_ladung":"<b>Laden Sie<\/b> zuerst mindestens ein Teil <b>auf<\/b>.","frei_voll":"Richtig. Die Waage zeigt {m}. Bis zur Grenze bleiben {r} Reserve. Mehr passt nicht dazu. Die Fahrt darf los.","frei_platz":"Richtig, die Fahrt darf los. Die Waage zeigt {m}. Bis zur Grenze bleiben {r} Reserve. Es passt noch dazu: {teil}.","frei_sack":"Richtig, die Fahrt darf los. Die Waage zeigt {m}. Bis zur Grenze bleiben {r} Reserve. Es passt noch mindestens ein Sack dazu.","halt_ueber":"Halt. Die Waage zeigt {m}. Das sind {u} zu viel. Der Anhänger ist überladen und darf so nicht fahren.","halt_zug":"Halt. Die Waage zeigt {m}. Für den Anhänger reicht das, für das Zugfahrzeug nicht: Es sind {u} zu viel. Es gilt die kleinere Grenze.","halt_fehlt":"Halt. Die Ladung ist nicht zu schwer. Aber es fehlt: {teil}. Das muss laut Liste mit.","um_ok_ueber":"Richtig entschieden. Die Waage zeigt {m}. Das sind {u} zu viel. <b>Laden Sie<\/b> um.","um_ok_zug":"Richtig entschieden. Die Waage zeigt {m}. Für das Zugfahrzeug sind das {u} zu viel. <b>Laden Sie<\/b> um.","um_ok_fehlt":"Richtig entschieden. Die Ladung ist nicht zu schwer, aber es fehlt: {teil}. <b>Laden Sie<\/b> um.","um_falsch":"Die Waage zeigt {m}. Bis zur Grenze bleiben {r} Reserve, und nichts fehlt. Diese Fahrt dürfen Sie freigeben."},"faelle":[{"nr":1,"titel":"Beton aufbrechen","lage":"Auf einem Hof wird eine alte Betonplatte aufgebrochen. Der Minibagger fährt auf dem Anhänger zur Baustelle. Der Polier schreibt: Minibagger, Hydraulikhammer, Tieflöffel und Zubehörkiste müssen mit. Rüttelplatte und Grabenräumlöffel können mit, wenn die Nutzlast reicht.","einheit":"kg","zgm":"3 500 kg","leerm":"0,86 t","anhlast":"","nutz":2640.0,"grenze":2640.0,"zug":0,"feld1":"nutz","frage1":"<b>Berechnen Sie<\/b> die Nutzlast des Anhängers in kg.","E1":2640.0,"weg1":"<b>2 640 kg<\/b>; 0,86 t = 860 kg; 3 500 kg − 860 kg = 2 640 kg","fehl1":[{"w":4360.0,"t":"Nutzlast ist zulässige Gesamtmasse <b>minus<\/b> Leermasse."},{"w":3499.14,"t":"0,86 t sind 860 kg. <b>Rechnen Sie<\/b> zuerst <b>um<\/b>."},{"w":2.64,"t":"Das sind t. Gefragt sind kg."}],"teile":[{"k":"bagger","name":"Minibagger","druck":"2,15 t","kg":2150.0,"zahl":2.15,"pflicht":true,"m":0},{"k":"hammer","name":"Hydraulikhammer","druck":"185 kg","kg":185.0,"zahl":185.0,"pflicht":true,"m":3},{"k":"tl","name":"Tieflöffel","druck":"58 kg","kg":58.0,"zahl":58.0,"pflicht":true,"m":1},{"k":"kiste","name":"Zubehörkiste","druck":"36,5 kg","kg":36.5,"zahl":36.5,"pflicht":true,"m":4},{"k":"platte","name":"Rüttelplatte","druck":"0,13 t","kg":130.0,"zahl":0.13,"pflicht":false,"m":5},{"k":"grl","name":"Grabenräumlöffel","druck":"0,104 t","kg":104.0,"zahl":0.104,"pflicht":false,"m":2}],"sack":null,"heft":"Zwei volle Ladungen sind möglich. <b>Entscheiden Sie<\/b>, was mitfährt. <b>Begründen Sie<\/b> in einem Satz für den Polier.","beispiel":"„Die Rüttelplatte fährt mit, der Grabenräumlöffel bleibt im Lager. Beides zusammen wären 23,5 kg zu viel. Die Rüttelplatte brauchen wir, um nach dem Aufbruch zu verdichten.“"},{"nr":2,"titel":"Pflaster ausbessern","lage":"In einer Einfahrt wird das Pflaster ausgebessert. Heute fährt der kleine Anhänger. Minibagger, Tieflöffel und Stampfer müssen mit. Dazu sollen so viele Säcke Zement mit wie möglich. Ein Sack hat 25 kg.","einheit":"kg","zgm":"2,7 t","leerm":"640 kg","anhlast":"","nutz":2060.0,"grenze":2060.0,"zug":0,"feld1":"nutz","frage1":"<b>Berechnen Sie<\/b> die Nutzlast des Anhängers in kg.","E1":2060.0,"weg1":"<b>2 060 kg<\/b>; 2,7 t = 2 700 kg; 2 700 kg − 640 kg = 2 060 kg","fehl1":[{"w":3340.0,"t":"Nutzlast ist zulässige Gesamtmasse <b>minus<\/b> Leermasse."},{"w":-637.3,"t":"2,7 t sind 2 700 kg. <b>Rechnen Sie<\/b> zuerst <b>um<\/b>."},{"w":2.06,"t":"Das sind t. Gefragt sind kg."}],"teile":[{"k":"bagger","name":"Minibagger","druck":"1,85 t","kg":1850.0,"zahl":1.85,"pflicht":true,"m":0},{"k":"tl","name":"Tieflöffel","druck":"46 kg","kg":46.0,"zahl":46.0,"pflicht":true,"m":1},{"k":"stampfer","name":"Stampfer","druck":"0,068 t","kg":68.0,"zahl":0.068,"pflicht":true,"m":2}],"sack":{"kg":25.0,"max":6,"druck":"25 kg"},"heft":"<b>Schreiben Sie<\/b> dem Polier, wie viele Säcke mitfahren und warum es nicht mehr sind.","beispiel":"„Es fahren 3 Säcke Zement mit. Mit dem vierten Sack wären es 4 kg zu viel.“"},{"nr":3,"titel":"Zwei Grenzen","lage":"Der Anhänger aus Fall 1 hängt heute an einem anderen Zugfahrzeug. In dessen Papieren steht: Anhängelast 3,0 t. So schwer darf der Anhänger mit Ladung höchstens sein. Jetzt gibt es zwei Grenzen: die zulässige Gesamtmasse des Anhängers und die Anhängelast des Zugfahrzeugs. Es gilt die kleinere Grenze. Minibagger und Hydraulikhammer müssen mit. Tieflöffel, Zubehörkiste und Rüttelplatte können mit.","einheit":"kg","zgm":"3 500 kg","leerm":"0,86 t","anhlast":"3,0 t","nutz":2640.0,"grenze":2140.0,"zug":2140.0,"feld1":"grenze","frage1":"<b>Berechnen Sie<\/b>, wie viel kg Ladung höchstens mitfahren dürfen.","E1":2140.0,"weg1":"<b>2 140 kg<\/b>; Anhänger: 3 500 kg − 860 kg = 2 640 kg; Zugfahrzeug: 3,0 t = 3 000 kg; 3 000 kg − 860 kg = 2 140 kg; es gilt die kleinere Grenze: 2 140 kg","fehl1":[{"w":2640.0,"t":"Das ist die Nutzlast des Anhängers. Das Zugfahrzeug darf aber nur 3,0 t ziehen. Es gilt die kleinere Grenze."},{"w":3000.0,"t":"So schwer darf der Anhänger mit Ladung sein. <b>Ziehen Sie<\/b> die Leermasse <b>ab<\/b>."},{"w":500.0,"t":"Sie haben die beiden Grenzen voneinander abgezogen. <b>Rechnen Sie<\/b>: Anhängelast minus Leermasse."}],"teile":[{"k":"bagger","name":"Minibagger","druck":"1,85 t","kg":1850.0,"zahl":1.85,"pflicht":true,"m":0},{"k":"hammer","name":"Hydraulikhammer","druck":"185 kg","kg":185.0,"zahl":185.0,"pflicht":true,"m":3},{"k":"tl","name":"Tieflöffel","druck":"46 kg","kg":46.0,"zahl":46.0,"pflicht":false,"m":1},{"k":"kiste","name":"Zubehörkiste","druck":"36,5 kg","kg":36.5,"zahl":36.5,"pflicht":false,"m":4},{"k":"platte","name":"Rüttelplatte","druck":"0,13 t","kg":130.0,"zahl":0.13,"pflicht":false,"m":5}],"sack":null,"heft":"<b>Schreiben Sie<\/b> dem Polier, was mitfährt, was im Lager bleibt und welche Grenze entscheidet.","beispiel":"„Tieflöffel und Zubehörkiste fahren mit, die Rüttelplatte bleibt im Lager. Es entscheidet die Anhängelast des Zugfahrzeugs: Mit der Rüttelplatte wären es 25 kg zu viel.“"}]},"C":{"marke":"SPIELEN","name":"In Tonnen","intro":"Große Geräte stehen in Tonnen im Datenblatt. Hier rechnen Sie alles in t. Der Ablauf ist derselbe wie in Teil B: rechnen, laden, vorhersagen, entscheiden.","hilfen":["1 000 kg = 1 t. Von kg nach t rückt das Komma drei Stellen nach links: 310 kg sind 0,31 t.","Nutzlast = zulässige Gesamtmasse − Leermasse. Rechnen Sie die Leermasse zuerst in t um.","Von t nach kg rückt das Komma drei Stellen nach rechts: 0,02 t sind 20 kg."],"faelle":[{"nr":4,"titel":"In Tonnen","lage":"Ein Mobilbagger zieht um. Er fährt auf einem Tieflader-Anhänger. Auf dieser Baustelle wird in Tonnen gerechnet. Mobilbagger und Tieflöffel müssen mit. Greifer und Grabenräumlöffel können mit.","einheit":"t","zgm":"11,9 t","leerm":"3 150 kg","anhlast":"","nutz":8750.0,"grenze":8750.0,"zug":0,"feld1":"nutz","frage1":"<b>Berechnen Sie<\/b> die Nutzlast des Anhängers in t.","E1":8.75,"weg1":"<b>8,75 t<\/b>; 3 150 kg = 3,15 t; 11,9 t − 3,15 t = 8,75 t","fehl1":[{"w":8750.0,"t":"Das sind kg. Gefragt sind t."},{"w":15.05,"t":"Nutzlast ist zulässige Gesamtmasse <b>minus<\/b> Leermasse."},{"w":-3138.1,"t":"3 150 kg sind 3,15 t. <b>Rechnen Sie<\/b> zuerst <b>um<\/b>."}],"teile":[{"k":"bagger","name":"Mobilbagger","druck":"8,2 t","kg":8200.0,"zahl":8.2,"pflicht":true,"m":0},{"k":"tl","name":"Tieflöffel","druck":"0,29 t","kg":290.0,"zahl":0.29,"pflicht":true,"m":1},{"k":"greifer","name":"Greifer","druck":"310 kg","kg":310.0,"zahl":310.0,"pflicht":false,"m":3},{"k":"grl","name":"Grabenräumlöffel","druck":"0,24 t","kg":240.0,"zahl":0.24,"pflicht":false,"m":2}],"sack":null,"heft":"<b>Schreiben Sie<\/b> dem Polier, welches Anbaugerät mitfährt und welches nicht.","beispiel":"„Der Grabenräumlöffel fährt mit, der Greifer nicht. Mit dem Greifer wären es 0,05 t zu viel.“"}],"zusatz":{"nr":0,"text":"Mit dem Greifer ist der Anhänger überladen. <b>Geben Sie<\/b> in kg <b>an<\/b>, wie viel zu viel ist.","label":"zu viel","einheit":"kg","E":50.0,"weg":"<b>50 kg<\/b>; 8,2 t + 0,29 t + 0,31 t = 8,8 t; 8,8 t − 8,75 t = 0,05 t = 50 kg","fehl":[{"w":0.05,"t":"Das sind t. Gefragt sind kg."}]}},"schluss":{"mit":["Erst alles in eine Einheit umrechnen, dann addieren: 1 t = 1 000 kg.","Nutzlast = zulässige Gesamtmasse − Leermasse.","Die Ladung darf nicht schwerer sein als die Nutzlast. Bei einer Obergrenze runden Sie ab.","Bei zwei Grenzen gilt die kleinere.","Ein überladener Anhänger darf nicht fahren. Dann wird umgeladen."],"kann":["Ich kann die Nutzlast aus zulässiger Gesamtmasse und Leermasse berechnen. (Nachweis: Teil B, Rechnen)","Ich kann Massen in kg und t zu einer Ladung addieren. (Nachweis: Teil B, Vorhersagen)","Ich kann entscheiden, ob eine Fahrt freigegeben wird, und meine Entscheidung begründen. (Nachweis: Teil B, Melden)"],"wort":[["zulässige Gesamtmasse","So schwer darf das Fahrzeug mit Ladung höchstens sein. Sie steht auf dem Typenschild."],["Leermasse","So schwer ist das Fahrzeug ohne Ladung."],["Nutzlast","So viel darf ein Fahrzeug laden. Zulässige Gesamtmasse minus Leermasse."],["Anhängelast","So schwer darf ein Anhänger mit Ladung höchstens sein, damit das Zugfahrzeug ihn ziehen darf."],["Typenschild","Ein Schild am Fahrzeug oder am Gerät mit den wichtigsten Daten."],["Reserve","Was bis zur Grenze noch frei ist."],["überladen","Die Ladung ist schwerer als erlaubt."],["Gespann","Zugfahrzeug und Anhänger zusammen."]]}};
+var KEY='bgf-mathe-spiel-anhaenger-v1', NB='\u00a0';
+var S={n:{},lad:{},m:{},ent:{},log:{},heft:{},h:{},ls:{},k:{},e:{},fall:1,az:0};
+try{var roh=localStorage.getItem(KEY);if(roh){var alt=JSON.parse(roh);for(var x in alt)S[x]=alt[x];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function zahl(t){t=String(t==null?'':t).replace(/[\s ]/g,'').replace(',','.').replace('−','-');if(t===''||isNaN(t))return null;return parseFloat(t);}
+function fz(x){                       /* Zahl mit Komma, hoechstens vier Stellen nach dem Komma, Tausender mit geschuetztem Leerzeichen */
+  var r=Math.round(parseFloat(x.toPrecision(9))*1e4)/1e4,neg=r<0,s=String(Math.abs(r)),p=s.split('.');
+  var g=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+  return (neg?'-':'')+g+(p[1]?','+p[1]:'');
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function nahe(v,E){return v!==null&&Math.abs(v-E)<=0.0051;}
+var FALL={};[D.A.fall].concat(D.B.faelle,D.C.faelle).forEach(function(f){FALL[f.nr]=f;});
+var SN=D.B.schritte.map(function(s){return s[0];});
+
+/* ---------- Rechnen mit der Ladung ---------- */
+function lad(f){var l=S.lad[f.nr];if(!l||!l.t){l=S.lad[f.nr]={t:[],n:0};}return l;}
+function hat(l,k){return l.t.indexOf(k)>=0;}
+function masse(f,l){var m=0;f.teile.forEach(function(p){if(hat(l,p.k))m+=p.kg;});return m+(f.sack?(l.n||0)*f.sack.kg:0);}
+function misch(f,l){var m=0;f.teile.forEach(function(p){if(hat(l,p.k))m+=p.zahl;});return m+(f.sack?(l.n||0)*f.sack.kg:0);}
+function sig(f,l){return f.teile.filter(function(p){return hat(l,p.k);}).map(function(p){return p.k;}).join('+')+'#'+(l.n||0);}
+function fak(f){return f.einheit==='t'?1000:1;}
+function tol(f){return f.einheit==='t'?0.00051:0.051;}
+function me(f,kg){return fz(kg/fak(f))+NB+f.einheit;}
+function urteil(f,l){
+  var m=masse(f,l),E=1e-6,n=l.n||0,fehlt=f.teile.filter(function(p){return p.pflicht&&!hat(l,p.k);}),art;
+  if(m>f.grenze+E)art=(f.zug&&m<=f.nutz+E)?'zug':'ueber';else art=fehlt.length?'fehlt':'frei';
+  var passt=f.teile.filter(function(p){return !hat(l,p.k)&&m+p.kg<=f.grenze+E;});
+  var sp=!!f.sack&&n<f.sack.max&&m+f.sack.kg<=f.grenze+E;
+  return {m:m,art:art,fehlt:fehlt,passt:passt,sp:sp,voll:art==='frei'&&!passt.length&&!sp,diff:Math.abs(f.grenze-m)};
+}
+function ladName(f,l){
+  var a=f.teile.filter(function(p){return hat(l,p.k);}).map(function(p){return p.name;}),n=l.n||0;
+  if(n)a.push(n+NB+(n===1?D.ui.sack1:D.ui.sackn));
+  return a.join('; ');
+}
+
+/* ---------- Zeichnungen (eigene) ---------- */
+var FARBE=['#4a5057','#fff','#fff','#f29100','#fff','#c3c9ce','#fff'];
+function block(x,y,w,h,m){
+  var s='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+h+'" fill="'+FARBE[m]+'" stroke="#1f2326" stroke-width="1.2"/>',i;
+  if(m===2||m===6)for(i=x+3;i<x+w-0.6;i+=4)s+='<line x1="'+i.toFixed(1)+'" y1="'+y+'" x2="'+i.toFixed(1)+'" y2="'+(y+h)+'" stroke="#1f2326" stroke-width="1"/>';
+  if(m===4||m===6)for(i=y+4;i<y+h-0.6;i+=5)s+='<line x1="'+x.toFixed(1)+'" y1="'+i+'" x2="'+(x+w).toFixed(1)+'" y2="'+i+'" stroke="#1f2326" stroke-width="1"/>';
+  return s;
+}
+function probe(m){return '<svg width="22" height="18" aria-hidden="true">'+block(1,1,20,16,m)+'</svg>';}
+function waage(f,l,offen){
+  var W=340,x0=26,BL=232,xe=x0+BL,xr=334,yt=44,yb=80,sc=BL/f.nutz,h='',i;
+  h+='<rect x="0" y="0" width="'+W+'" height="122" fill="#fff"/>';
+  /* Bereich hinter dem Ende der Ladeflaeche */
+  h+='<rect x="'+xe+'" y="'+(yt-8)+'" width="'+(xr-xe)+'" height="'+(yb-yt+8)+'" fill="#fbe9e7"/>';
+  for(i=xe+7;i<xr;i+=7)h+='<line x1="'+i+'" y1="'+(yt-8)+'" x2="'+i+'" y2="'+yb+'" stroke="#b3261e" stroke-width="1"/>';
+  h+='<text x="'+((xe+xr)/2)+'" y="'+(yt-14)+'" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b3261e">'+D.ui.w_zuviel+'</text>';
+  if(f.zug){var xz=x0+f.zug*sc;h+='<rect x="'+xz.toFixed(1)+'" y="'+(yt-8)+'" width="'+(xe-xz).toFixed(1)+'" height="'+(yb-yt+8)+'" fill="#fff3dc"/>';}
+  /* Ladung */
+  if(offen){
+    var x=x0+1;
+    f.teile.forEach(function(p){if(!hat(l,p.k))return;var w=Math.max(0,Math.min(p.kg*sc,xr-2-x));if(w>0.2)h+=block(x,yt,w,yb-yt,p.m);x+=w;});
+    if(f.sack&&l.n){var ws=Math.max(0,Math.min(l.n*f.sack.kg*sc,xr-2-x));if(ws>0.2)h+=block(x,yt,ws,yb-yt,6);}
+  }else{
+    h+='<path d="M'+(x0+2)+','+yb+' V'+(yt+6)+' q0,-12 14,-12 H'+(xr-18)+' q14,0 14,12 V'+yb+' z" fill="#d3d8dc" stroke="#1f2326" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    h+='<text x="'+((x0+xr)/2)+'" y="'+(yb-11)+'" text-anchor="middle" font-size="22" font-weight="700">?</text>';
+  }
+  /* Anhaenger und Waage */
+  h+='<path d="M'+x0+','+(yb+4)+' H7 v7" fill="none" stroke="#1f2326" stroke-width="3"/><circle cx="7" cy="'+(yb+13)+'" r="3" fill="#1f2326"/>';
+  h+='<rect x="'+x0+'" y="'+yb+'" width="'+BL+'" height="8" fill="#1f2326"/>';
+  [x0+BL*0.5,x0+BL*0.5+25].forEach(function(cx){h+='<circle cx="'+cx+'" cy="'+(yb+19)+'" r="10" fill="#fff" stroke="#1f2326" stroke-width="3.5"/><circle cx="'+cx+'" cy="'+(yb+19)+'" r="2.5" fill="#1f2326"/>';});
+  h+='<rect x="2" y="'+(yb+30)+'" width="'+(W-4)+'" height="7" fill="#d3d8dc" stroke="#1f2326" stroke-width="1.2"/>';
+  /* Grenzen */
+  h+='<line x1="'+xe+'" y1="'+(f.zug?4:yt-10)+'" x2="'+xe+'" y2="'+(yb+8)+'" stroke="#1f2326" stroke-width="2.6"/>';
+  h+='<text x="'+(xe-5)+'" y="'+(f.zug?14:yt-14)+'" text-anchor="end" font-size="12" font-weight="700">'+D.ui.w_ende+'</text>';
+  if(f.zug){
+    h+='<line x1="'+xz.toFixed(1)+'" y1="'+(yt-24)+'" x2="'+xz.toFixed(1)+'" y2="'+(yb+8)+'" stroke="#1f2326" stroke-width="2.2" stroke-dasharray="6 4"/>';
+    h+='<text x="'+(xz-5).toFixed(1)+'" y="'+(yt-14)+'" text-anchor="end" font-size="12" font-weight="700">'+D.ui.w_zug+'</text>';
+  }
+  return '<figure><svg class="waage'+(offen?'':' zu')+'" viewBox="0 0 '+W+' 122" role="img" aria-label="'+esc(D.ui.waagealt)+'">'+h+'</svg></figure>';
+}
+function anzeige(f,l){
+  var u=urteil(f,l),ueber=u.m>f.grenze+1e-6;
+  return '<div class="anz3" data-anz="'+f.nr+'"><div>'+D.ui.a_ladung+'<b>'+me(f,u.m)+'</b></div><div>'+D.ui.a_grenze+'<b>'+me(f,f.grenze)+'</b></div><div class="'+(ueber?'rot':'')+'">'+(ueber?D.ui.a_zuviel:D.ui.a_frei)+'<b>'+me(f,u.diff)+'</b></div></div>';
+}
+function schildHtml(f){
+  var h='<div class="schildr"><div class="schild"><b>'+D.ui.schild+' '+D.ui.anh+'</b><div><span>'+D.ui.zgm+'</span><span>'+f.zgm+'</span></div><div><span>'+D.ui.leerm+'</span><span>'+f.leerm+'</span></div></div>';
+  if(f.anhlast)h+='<div class="schild"><b>'+D.ui.schild+' '+D.ui.zugfz+'</b><div><span>'+D.ui.anhlast+'</span><span>'+f.anhlast+'</span></div></div>';
+  return h+'</div>';
+}
+function chips(f,l){
+  var h='<p class="rl">'+D.ui.daten+'</p><div class="chips">';
+  f.teile.forEach(function(p){
+    var an=hat(l,p.k);
+    h+='<button type="button" class="chip'+(an?' an':'')+'" data-chip="'+f.nr+':'+p.k+'" aria-pressed="'+(an?'true':'false')+'">'+probe(p.m)+'<span><b>'+p.name+'</b> '+p.druck+(f.nr?'<small>'+(p.pflicht?D.ui.muss:D.ui.kannmit)+'</small>':'')+'</span><i aria-hidden="true">'+(an?'✓':'')+'</i></button>';
+  });
+  h+='</div>';
+  if(f.sack)h+='<div class="stepper"><span>'+probe(6)+D.ui.sack+' '+f.sack.druck+'</span><button type="button" class="mini" data-sack="'+f.nr+':-1" aria-label="'+esc(D.ui.weniger)+'"'+(l.n>0?'':' disabled')+'>−</button><output>'+(l.n||0)+'</output><button type="button" class="mini" data-sack="'+f.nr+':1" aria-label="'+esc(D.ui.mehr)+'"'+(l.n<f.sack.max?'':' disabled')+'>+</button></div>';
+  return h+'<p><button type="button" class="mini" data-ab="'+f.nr+'">'+D.ui.abladen+'</button></p>';
+}
+
+/* ---------- Bausteine ---------- */
+function hilfenHtml(id,liste){
+  var h='<div class="hilfen" data-h="'+id+'">';
+  liste.forEach(function(t,i){h+='<button type="button" class="hb" data-n="'+(i+1)+'" aria-expanded="false">'+D.ui.hilfe+' '+(i+1)+'</button>';});
+  liste.forEach(function(t,i){h+='<div class="hilfe" data-n="'+(i+1)+'" hidden><b>H'+(i+1)+':</b> '+t+'</div>';});
+  return h+'</div>';
+}
+function hilfenAn(root){
+  $$('.hilfen',root).forEach(function(box){
+    var id=box.dataset.h;
+    function zeig(){var n=S.h[id]||0;$$('.hb',box).forEach(function(b){var k=+b.dataset.n;b.disabled=k>n+1;b.setAttribute('aria-expanded',k<=n?'true':'false');});$$('.hilfe',box).forEach(function(d){d.hidden=+d.dataset.n>n;});}
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.hb');if(!b||b.disabled)return;var k=+b.dataset.n;if(k>(S.h[id]||0)){S.h[id]=k;save();}zeig();});
+    zeig();
+  });
+}
+function heftLsg(id,html){return '<p><i>'+D.ui.heft+'</i></p><p><button type="button" class="mini" data-lsgb="'+id+'">'+D.ui.lsgzeigen+'</button></p><div class="lsg" data-lsg="'+id+'" hidden>'+html+'</div>';}
+function lsgAn(root){
+  $$('[data-lsgb]',root).forEach(function(b){var id=b.dataset.lsgb,l=$('[data-lsg="'+id+'"]',root);
+    function zeig(){l.hidden=!S.ls[id];b.textContent=S.ls[id]?D.ui.lsgzu:D.ui.lsgzeigen;}
+    b.addEventListener('click',function(){S.ls[id]=S.ls[id]?0:1;save();zeig();});zeig();});
+}
+function feld(art,id,wert,einheit,label){
+  return '<div class="eing"><label>'+(label?'<span>'+label+'</span> ':'')+'<input class="lf" inputmode="decimal" autocomplete="off" data-'+art+'="'+id+'" value="'+esc(wert||'')+'" aria-label="'+esc(label||einheit||'')+'">'+(einheit?' <span>'+einheit+'</span>':'')+'</label><button type="button" class="mini pr" data-p'+art+'="'+id+'">'+D.ui.pruefen+'</button></div>';
+}
+function urt(gut,t){return '<div class="urt '+(gut?'gut':'schlecht')+'" role="status">'+t+'</div>';}
+function schritte(liste){return '<ol class="so">'+liste.map(function(s){return '<li><b>'+s[0]+':</b> '+s[1]+'</li>';}).join('')+'</ol>';}
+var leerId=null,leerLad=null;         /* Feld ohne Zahl geprueft; Masse ohne Ladung geprueft */
+
+/* freie Eingabe mit Rechenweg und Fehlwegen (Teil A, Zusatzfrage) */
+function eOk(id,a){return nahe(zahl(S.e[id]),a.E);}
+function eHtml(id,a){
+  var h='<p>'+a.text+'</p>'+feld('e',id,S.e[id],a.einheit,a.label),v=zahl(S.e[id]);
+  if(leerId==='e'+id)h+=urt(false,D.ui.leer);
+  else if(S.e[id]!==undefined){
+    if(nahe(v,a.E))h+=urt(true,D.ui.richtig)+'<div class="weg">'+a.weg+'</div>';
+    else{var t=null;a.fehl.forEach(function(x){if(nahe(v,x.w))t=x.t;});h+=urt(false,t||D.ui.falsch);}
+  }
+  return h;
+}
+
+/* ---------- Stand je Fall ---------- */
+function nStand(f){var da=S.n[f.nr]!==undefined,v=zahl(S.n[f.nr]);return {hat:da,v:v,ok:v!==null&&Math.abs(v-f.E1)<=tol(f)};}
+function mStand(f){
+  var l=lad(f),s=sig(f,l),m=S.m[f.nr],da=!!m&&m.s===s,v=da?zahl(m.v):null,soll=masse(f,l)/fak(f);
+  var ok=v!==null&&Math.abs(v-soll)<=tol(f);
+  return {hat:da,v:v,ok:ok,misch:!ok&&nahe(v,misch(f,l)),s:s,leer:!l.t.length&&!l.n};
+}
+function eStand(f){var ms=mStand(f),e=S.ent[f.nr];return (ms.ok&&e&&e.s===ms.s)?e.e:'';}
+function fallStand(f){
+  var n=nStand(f).ok,voll=n&&(S.log[f.nr]||[]).some(function(r){return r.e==='frei'&&urteil(f,r).voll;});
+  return {n:n,voll:voll,fertig:voll&&!!S.heft['f'+f.nr]};
+}
+function fuell(t,f,u){
+  var teile=(u.art==='fehlt'?u.fehlt:u.passt).map(function(p){return p.name;}).join(u.art==='fehlt'?'; ':' '+D.ui.oder+' ');
+  return t.replace('{m}',me(f,u.m)).replace('{r}',me(f,u.diff)).replace('{u}',me(f,u.diff)).replace('{teil}',teile).replace('{einheit}',f.einheit);
+}
+function entText(f,u,e){
+  var T=D.B.t;
+  if(e==='frei'){
+    if(u.art==='frei')return [true,fuell(u.voll?T.frei_voll:(u.passt.length?T.frei_platz:T.frei_sack),f,u)];
+    return [false,fuell(T['halt_'+u.art],f,u)];
+  }
+  if(u.art==='frei')return [false,fuell(T.um_falsch,f,u)];
+  return [true,fuell(T['um_ok_'+u.art],f,u)];
+}
+function fahrten(f){
+  var log=S.log[f.nr]||[];if(!log.length)return '';
+  var h='<h4>'+D.ui.fahrten+'</h4><div class="tab"><table class="fahrten"><thead><tr><th>'+D.ui.f_nr+'</th><th>'+D.ui.f_lad+'</th><th>'+D.ui.f_m+'</th><th>'+D.ui.f_r+'</th><th>'+D.ui.f_e+'</th></tr></thead><tbody>';
+  log.forEach(function(r,i){
+    var u=urteil(f,r),ok=(r.e==='frei')===(u.art==='frei'),ueber=u.art==='ueber'||u.art==='zug';
+    h+='<tr><td>'+(i+1)+'</td><td>'+ladName(f,r)+'</td><td>'+me(f,u.m)+'</td><td>'+me(f,u.diff)+' '+(ueber?D.ui.a_zuviel:D.ui.r_res)+'</td><td>'+(r.e==='frei'?D.ui.e_frei:D.ui.e_um)+'; <span class="'+(ok?'ok':'nein')+'">'+(ok?D.ui.u_ok:D.ui.u_falsch)+'</span></td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function fallHtml(f){
+  var ns=nStand(f),l=lad(f),h='<p>'+f.lage+'</p>'+schildHtml(f);
+  h+='<h4>'+SN[0]+'</h4><p>'+f.frage1+'</p>'+feld('fn',f.nr,S.n[f.nr],f.einheit,f.feld1==='grenze'?D.ui.s_grenze:D.ui.s_nutz);
+  if(leerId==='fn'+f.nr)h+=urt(false,D.ui.leer);
+  else if(ns.hat){
+    if(ns.ok)h+=urt(true,D.ui.richtig)+'<div class="weg">'+f.weg1+'</div>';
+    else{var t=null;f.fehl1.forEach(function(x){if(nahe(ns.v,x.w))t=x.t;});h+=urt(false,t||D.ui.falsch);}
+  }
+  if(!ns.ok)return h;
+  var ms=mStand(f),e=eStand(f),u=urteil(f,l),name=ladName(f,l);
+  h+='<h4>'+SN[1]+'</h4>'+chips(f,l);
+  h+='<h4>'+SN[2]+'</h4><p>'+D.B.masse.replace('{einheit}',f.einheit)+'</p>';
+  if(name)h+='<p class="klein">'+D.ui.geladen+' '+name+'</p>';
+  h+=feld('fm',f.nr,ms.hat?S.m[f.nr].v:'',f.einheit,D.ui.s_masse);
+  if(leerLad===f.nr)h+=urt(false,D.B.t.leer_ladung);
+  else if(leerId==='fm'+f.nr)h+=urt(false,D.ui.leer);
+  else if(ms.hat)h+=urt(ms.ok,ms.ok?D.B.t.masse_ok:(ms.misch?D.B.t.masse_misch.replace('{einheit}',f.einheit):D.B.t.masse_falsch));
+  if(ms.ok){
+    var et=e?entText(f,u,e):null;
+    h+='<h4>'+SN[3]+'</h4><div class="wahl">'+[['frei',D.ui.b_frei],['um',D.ui.b_um]].map(function(o){
+      var cl=e===o[0]?(et[0]?'richtig':'falsch'):'';return '<button type="button" data-ent="'+f.nr+':'+o[0]+'" class="'+cl+'">'+o[1]+'</button>';}).join('')+'</div>';
+  }
+  h+='<h4>'+SN[4]+': '+D.ui.waage+'</h4>'+waage(f,l,!!e);
+  if(e)h+=anzeige(f,l)+'<div class="rueck '+(et[0]?'gut':'schlecht')+'" data-rueck="'+f.nr+'"><p>'+et[1]+'</p></div>';
+  else h+='<p class="klein">'+D.ui.verdeckt+'</p>';
+  h+=fahrten(f);
+  var fs=fallStand(f);
+  h+='<h4>'+SN[6]+'</h4><p>'+f.heft+' <i>'+D.ui.heft+'</i></p>';
+  h+='<label class="heft"><input type="checkbox" data-heft="f'+f.nr+'"'+(S.heft['f'+f.nr]?' checked':'')+'><span>'+D.ui.heftsteht+'</span></label>';
+  if(S.heft['f'+f.nr])h+=fs.voll?'<div class="lsg"><p><b>'+D.ui.beispiel+':</b> '+f.beispiel+'</p></div>':'<p class="klein">'+D.ui.fehlt+'</p>';
+  return h;
+}
+/* Bedienung eines Falls; mal(nr) zeichnet neu. Gibt true zurueck, wenn der Klick verarbeitet ist. */
+function fallKlick(b,mal){
+  var p,f,l;
+  if(b.dataset.chip){p=b.dataset.chip.split(':');f=FALL[+p[0]];l=lad(f);var i=l.t.indexOf(p[1]);if(i>=0)l.t.splice(i,1);else l.t.push(p[1]);save();mal(f.nr);return true;}
+  if(b.dataset.sack){p=b.dataset.sack.split(':');f=FALL[+p[0]];l=lad(f);l.n=Math.max(0,Math.min(f.sack.max,(l.n||0)+(+p[1])));save();mal(f.nr);return true;}
+  if(b.dataset.ab){f=FALL[+b.dataset.ab];S.lad[f.nr]={t:[],n:0};save();mal(f.nr);return true;}
+  if(b.dataset.pfn){fallPruef('fn',+b.dataset.pfn,mal);return true;}
+  if(b.dataset.pfm){fallPruef('fm',+b.dataset.pfm,mal);return true;}
+  if(b.dataset.ent){
+    p=b.dataset.ent.split(':');f=FALL[+p[0]];l=lad(f);var ms=mStand(f);if(!ms.ok)return true;
+    S.ent[f.nr]={e:p[1],s:ms.s};
+    var log=S.log[f.nr]||(S.log[f.nr]=[]),letzt=log[log.length-1];
+    if(!letzt||sig(f,letzt)!==ms.s||letzt.e!==p[1]){
+      log.push({t:l.t.slice(),n:l.n||0,e:p[1]});
+      if(log.length>40){for(var k=0;k<log.length;k++){if(!(log[k].e==='frei'&&urteil(f,log[k]).voll)){log.splice(k,1);break;}}}
+    }
+    save();mal(f.nr);return true;
+  }
+  return false;
+}
+function fallPruef(art,nr,mal){
+  var f=FALL[nr],inp=$('[data-'+art+'="'+nr+'"]'),v=inp?inp.value:'';
+  if(art==='fm'&&mStand(f).leer){leerLad=nr;}
+  else if(zahl(v)===null){leerId=art+nr;}
+  else if(art==='fn'){S.n[nr]=v;}
+  else{S.m[nr]={v:v,s:sig(f,lad(f))};}
+  save();mal(nr);
+}
+function fallTaste(ev,mal){
+  if(ev.key!=='Enter')return;var i=ev.target;if(!i.dataset)return;
+  if(i.dataset.fn){ev.preventDefault();fallPruef('fn',+i.dataset.fn,mal);}
+  else if(i.dataset.fm){ev.preventDefault();fallPruef('fm',+i.dataset.fm,mal);}
+}
+
+/* ---------- Start ---------- */
+function fertigZeigen(){
+  var nA=D.A.auftraege.filter(function(a){return eOk('a'+a.nr,a);}).length,nB=D.B.faelle.filter(function(f){return fallStand(f).fertig;}).length;
+  var nC=D.C.faelle.filter(function(f){return fallStand(f).fertig;}).length+(eOk('z',D.C.zusatz)?1:0);
+  [['A',nA,D.A.auftraege.length],['B',nB,D.B.faelle.length],['C',nC,D.C.faelle.length+1]].forEach(function(t){var e=$('[data-fertig="'+t[0]+'"]');if(e)e.textContent=t[1]?t[1]+' '+D.ui.von+' '+t[2]+' ✓':'';});
+}
+function bauStart(){
+  var s=$('#start'),h='<h1>'+D.ui.titel+'</h1><p class="st">'+D.ui.unter+'</p><div class="nachricht"><p class="leit">'+D.leit+'</p><p>'+D.ui.start+'</p></div><div class="weg3">';
+  [['teil-a','A',D.A.marke,D.A.name,'★★'],['teil-b','B',D.B.marke,D.B.name,'★★★'],['teil-c','C',D.C.marke+'; '+D.ui.schnell,D.C.name,'★★★ +']].forEach(function(t){
+    h+='<a class="wk" href="#'+t[0]+'"><span><b>'+D.ui.teil+' '+t[1]+': '+t[3]+'</b><span><span class="zmarke">'+t[2]+'</span> <span class="st">'+t[4]+'</span></span></span><i data-fertig="'+t[1]+'"></i></a>';});
+  h+='</div><div class="merk"><p><b>'+D.ui.merk_t+'</b></p><ul>'+D.merk.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  h+='<h3>'+D.ui.mit_t+'</h3><ul>'+D.schluss.mit.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  h+='<h3>'+D.ui.kann_t+'</h3><ul class="kl">'+D.schluss.kann.map(function(t,i){return '<li><label><input type="checkbox" data-k="'+i+'"'+(S.k[i]?' checked':'')+'><span>'+t+'</span></label></li>';}).join('')+'</ul>';
+  h+='<h3>'+D.ui.wort_t+'</h3><dl class="wliste">'+D.schluss.wort.map(function(w){return '<div><dt>'+w[0]+'</dt><dd>'+w[1]+'</dd></div>';}).join('')+'</dl>';
+  h+='<div class="rs"><p>'+D.ui.speicher+'</p><button type="button" class="rsb">'+D.ui.reset+'</button><div class="rsf" hidden><p>'+D.ui.resetfrage+'</p><button type="button" class="knopf rsja">'+D.ui.resetja+'</button><button type="button" class="knopf rsnein">'+D.ui.resetnein+'</button></div></div>';
+  s.innerHTML=h;
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.k!==undefined){S.k[c.dataset.k]=c.checked?1:0;save();}});
+  $('.rsb',s).addEventListener('click',function(){$('.rsf',s).hidden=false;});
+  $('.rsnein',s).addEventListener('click',function(){$('.rsf',s).hidden=true;});
+  $('.rsja',s).addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.hash='#start';location.reload();});
+  fertigZeigen();
+}
+
+/* ---------- Teil A: Die Waage ---------- */
+function bauA(){
+  var s=$('#teil-a'),f=D.A.fall,h='<h2><span class="zmarke">'+D.A.marke+'</span> '+D.ui.teil+' A: '+D.A.name+' <span class="st">★★</span></h2><p>'+D.A.intro+'</p><p>'+D.A.regel+'</p>';
+  h+='<div class="feld"><div id="afeld"></div></div>';
+  D.A.auftraege.forEach(function(a){h+='<article class="karte" id="a'+a.nr+'"><header>'+D.ui.auftrag+' '+a.nr+'</header><div class="text" data-a="'+a.nr+'"></div></article>';});
+  h+='<article class="karte" id="a5"><header>'+D.ui.auftrag+' 5</header><div class="text"><p>'+D.A.a5+'</p>'+heftLsg('A5','<p>'+D.A.a5lsg+'</p>')+'</div></article>';
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('A',D.A.hilfen);
+  s.innerHTML=h;
+  function malW(){
+    var l=lad(f),w=schildHtml(f)+chips(f,l)+'<h4>'+D.ui.waage+'</h4>'+waage(f,l,true);
+    w+='<p><button type="button" class="mini" data-az="1" aria-expanded="'+(S.az?'true':'false')+'">'+(S.az?D.ui.anzeige_zu:D.ui.anzeige)+'</button></p>'+(S.az?anzeige(f,l):'');
+    $('#afeld',s).innerHTML=w;
+  }
+  function malE(nr){$('[data-a="'+nr+'"]',s).innerHTML=eHtml('a'+nr,D.A.auftraege[nr-1]);leerId=null;}
+  function pruefE(id){var v=$('[data-e="'+id+'"]',s).value;if(zahl(v)===null)leerId='e'+id;else S.e[id]=v;save();malE(+id.slice(1));}
+  malW();D.A.auftraege.forEach(function(a){malE(a.nr);});
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.az){S.az=S.az?0:1;save();malW();}
+    else if(b.dataset.pe){pruefE(b.dataset.pe);}
+    else fallKlick(b,malW);
+  });
+  s.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var i=ev.target;if(i.dataset&&i.dataset.e){ev.preventDefault();pruefE(i.dataset.e);}});
+  hilfenAn(s);lsgAn(s);
+}
+
+/* ---------- Teil B: Fahrt freigeben? ---------- */
+function bauB(){
+  var s=$('#teil-b'),h='<h2><span class="zmarke">'+D.B.marke+'</span> '+D.ui.teil+' B: '+D.B.name+' <span class="st">★★★</span></h2><p>'+D.B.situation+'</p>';
+  h+=schritte(D.B.schritte)+'<p>'+D.B.geschafft+'</p><div class="merk"><p>'+D.B.friedrich+'</p></div>';
+  h+='<div class="fallwahl">'+D.B.faelle.map(function(f){return '<button type="button" data-fall="'+f.nr+'"><b>'+D.ui.fall+' '+f.nr+'</b><small></small></button>';}).join('')+'</div>';
+  h+='<div id="fallfeld"></div><h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('B',D.B.hilfen);
+  s.innerHTML=h;
+  var ff=$('#fallfeld',s);
+  function akt(){return FALL[S.fall]&&S.fall>=1&&S.fall<=D.B.faelle.length?FALL[S.fall]:D.B.faelle[0];}
+  function mal(){
+    var f=akt();ff.innerHTML='<h3>'+D.ui.fall+' '+f.nr+': '+f.titel+'</h3>'+fallHtml(f);
+    $$('.fallwahl button',s).forEach(function(k){var g=FALL[+k.dataset.fall],fe=fallStand(g).fertig;k.classList.toggle('an',g===f);k.classList.toggle('fertig',fe);$('small',k).textContent=g.titel+(fe?' ✓':'');});
+    leerId=null;leerLad=null;
+  }
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.fall){S.fall=+b.dataset.fall;save();mal();}
+    else fallKlick(b,mal);
+  });
+  s.addEventListener('keydown',function(ev){fallTaste(ev,mal);});
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.heft){S.heft[c.dataset.heft]=c.checked?1:0;save();mal();}});
+  mal();hilfenAn(s);
+}
+
+/* ---------- Teil C: In Tonnen ---------- */
+function bauC(){
+  var s=$('#teil-c'),f=D.C.faelle[0],h='<h2><span class="zmarke">'+D.C.marke+'</span> '+D.ui.teil+' C: '+D.C.name+' <span class="st">★★★ +</span></h2><p><b>'+D.ui.schnell+'.</b> '+D.C.intro+'</p>';
+  h+='<div id="cfeld"></div>';
+  h+='<article class="karte schnell" id="cz"><header>'+D.ui.zusatz+'</header><div class="text" id="cztext"></div></article>';
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('C',D.C.hilfen);
+  s.innerHTML=h;
+  function mal(){$('#cfeld',s).innerHTML='<h3>'+D.ui.fall+' '+f.nr+': '+f.titel+'</h3>'+fallHtml(f);leerId=null;leerLad=null;}
+  function malZ(){$('#cztext',s).innerHTML=eHtml('z',D.C.zusatz);leerId=null;}
+  function pruefZ(){var v=$('[data-e="z"]',s).value;if(zahl(v)===null)leerId='ez';else S.e.z=v;save();malZ();}
+  mal();malZ();
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.pe){pruefZ();}
+    else fallKlick(b,mal);
+  });
+  s.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.e){ev.preventDefault();pruefZ();}else fallTaste(ev,mal);});
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.heft){S.heft[c.dataset.heft]=c.checked?1:0;save();mal();}});
+  hilfenAn(s);
+}
+
+/* ---------- Bereiche umschalten ---------- */
+var gebaut={};
+function zeig(){
+  var id=(location.hash||'#start').slice(1);if(['start','teil-a','teil-b','teil-c'].indexOf(id)<0)id='start';
+  $$('main>section').forEach(function(x){x.hidden=x.id!==id;});
+  $$('.tabs a').forEach(function(a){a.classList.toggle('an',a.dataset.t===id);});
+  if(!gebaut[id]){gebaut[id]=1;({start:bauStart,'teil-a':bauA,'teil-b':bauB,'teil-c':bauC})[id]();}
+  if(id==='start')fertigZeigen();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',zeig);
+window.SPIEL={D:D,stand:function(){return S;},FALL:FALL,urteil:urteil,fallStand:fallStand,masse:masse,lad:lad};
+zeig();
+})();
+</script>
+</body>
+</html>

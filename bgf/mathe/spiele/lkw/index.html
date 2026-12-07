@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="stand" content="07.12.2026">
+<meta name="author" content="Tolga Guerdal">
+<meta name="robots" content="noindex">
+<title>Fünf oder sechs Lkw?</title>
+<style>
+:root{--a:#1f2326;--o:#f29100;--g:#eef0f2;--l:#d3d8dc;--r:#b3261e;--t:#4a5057;--gr:#1b6b2c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--a);background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 5.6rem}
+.kopf{background:var(--a);padding:.7rem 1rem;position:sticky;top:0;z-index:5}
+.kopf a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:46rem;margin:0 auto;padding:1rem}
+main>section{scroll-margin-top:6rem}
+h1{font-size:1.5rem;line-height:1.2;margin:.3rem 0 .6rem}
+h2{font-size:1.35rem;line-height:1.25;margin:.4rem 0 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+h3{font-size:1rem;letter-spacing:.06em;margin:1.6rem 0 .6rem;color:var(--t);text-transform:uppercase}
+h4{margin:.9rem 0 .4rem;font-size:1.05rem}
+p{margin:.5rem 0}
+.zmarke{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .5rem;font-size:.95rem;letter-spacing:.05em;font-weight:700}
+.st{color:var(--o);letter-spacing:.1em;font-weight:700;font-size:1rem}
+.leit{font-weight:700;font-size:1.1rem}
+.nachricht{border-left:6px solid var(--o);background:var(--g);border-radius:0 .8rem .8rem 0;padding:.6rem .9rem;margin:0 0 1rem}
+.karte{border:1px solid var(--l);border-radius:.8rem;margin:0 0 .9rem;overflow:hidden;background:#fff;scroll-margin-top:4rem}
+.karte>header{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--g);flex-wrap:wrap;font-weight:700}
+.karte.schnell{border:2px solid var(--o)}
+.karte.schnell>header{background:#fff3dc}
+.text{padding:.6rem .8rem .7rem}
+button{font:inherit;cursor:pointer;color:var(--a)}
+.knopf,.hb,.wahl button,.mini{border:1px solid var(--a);background:#fff;color:var(--a);border-radius:.6rem;padding:.55rem .8rem;min-height:2.75rem}
+.knopf{font-weight:700;text-decoration:none;display:inline-block}
+.knopf.dunkel{background:var(--a);color:#fff}
+.knopf.gross{background:var(--o);border-color:var(--o)}
+.knopf[disabled],.hb[disabled],.mini[disabled],.wahl button[disabled]{opacity:.4;cursor:default}
+.hb[aria-expanded=true]{background:var(--a);color:#fff}
+.hilfen{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.hilfe{flex-basis:100%;background:var(--g);border-radius:.6rem;padding:.6rem .8rem}
+.lsg{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--r);color:var(--r)}
+.lsg p{margin:.3rem 0}
+.angaben{border:2px solid var(--a);border-radius:.8rem;margin:.6rem 0 .9rem;padding:.5rem .8rem .6rem;background:#fff}
+.angaben>b{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .45rem;font-size:.95rem;letter-spacing:.05em;margin-bottom:.3rem}
+.angaben ul{list-style:none;margin:0;padding:0}
+.angaben li{border-top:1px solid var(--l);padding:.25rem 0}
+.merk{border:1px solid var(--l);border-radius:.8rem;background:var(--g);margin:1rem 0;padding:.2rem .9rem}
+.merk summary{font-weight:700;padding:.6rem 0;cursor:pointer;letter-spacing:.04em}
+.merk ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.wahl button{min-height:2.6rem;padding:.35rem .7rem}
+.wahl button.an{background:var(--a);color:#fff}
+.wahl button.richtig{background:#e3f1e5;border-color:var(--gr);color:var(--gr);font-weight:700}
+.wahl button.falsch{background:#fbe9e7;border-color:var(--r);color:var(--r)}
+.rl{font-weight:600;margin:.5rem 0 .1rem}
+.teile{list-style:none;margin:.4rem 0;padding-left:0}
+.teile>li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);margin:.8rem 0}
+.teile>li>b{font-weight:700}
+.eing{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:.35rem 0}
+.eing label{display:inline-flex;align-items:center;gap:.35rem}
+.lf{font:inherit;border:1px solid var(--a);border-radius:.5rem;padding:.35rem .4rem;min-height:2.6rem;width:5.4rem;background:#fff;color:var(--a)}
+.lf.gut{border-color:var(--gr);background:#e3f1e5}
+.lf.schlecht{border-color:var(--r);background:#fbe9e7}
+.urt{flex-basis:100%;font-size:.97rem;min-height:1.2rem}
+.urt.gut{color:var(--gr);font-weight:700}
+.urt.schlecht{color:var(--r);font-weight:600}
+.weg{flex-basis:100%;font-size:.95rem;color:var(--t)}
+.mini{min-height:2.6rem;padding:.3rem .8rem}
+.feld{border:2px solid var(--a);border-radius:.8rem;padding:.7rem .8rem;margin:.8rem 0 1rem}
+.feld h4:first-child{margin-top:.1rem}
+.stepper{display:flex;align-items:center;gap:.6rem;margin:.3rem 0 .6rem}
+.stepper output{font-size:1.5rem;font-weight:700;min-width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .mini{min-width:2.9rem;font-size:1.3rem;font-weight:700}
+.leiste{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+figure{margin:.6rem 0}
+.planrahmen{display:flex;border:1px solid var(--l);border-radius:.6rem;background:#fff;overflow:hidden}
+.planl{flex:none;border-right:1px solid var(--l)}
+.rollen{overflow-x:auto;flex:1 1 auto;min-width:0}
+svg{display:block}
+svg.strecke,svg.lade{width:100%;height:auto;max-width:40rem;margin-inline:auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:var(--a)}
+.legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;color:var(--t);margin:.4rem 0}
+.legende span{display:inline-flex;align-items:center;gap:.35rem}
+.zaehler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.zaehler div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.zaehler b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+@media(min-width:36rem){.zaehler{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rueck{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;background:var(--g)}
+.rueck.gut>p:first-child{color:var(--gr);font-weight:700}
+.rueck.schlecht>p:first-child{color:var(--r);font-weight:700}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--l);padding:.4rem .4rem;text-align:left;vertical-align:top}
+th{background:var(--g)}
+td.leer{color:var(--t)}
+.anz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+.anz div{background:var(--g);border-radius:.6rem;padding:.35rem .6rem;font-size:.92rem;line-height:1.3}
+.anz b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.heft{display:flex;gap:.6rem;align-items:flex-start;margin:.5rem 0;cursor:pointer}
+input[type=checkbox]{width:1.5rem;height:1.5rem;accent-color:var(--gr);flex:none;margin:.1rem 0 0}
+.fallwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0 1rem}
+.fallwahl button{text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .7rem;min-height:3.2rem;line-height:1.25}
+.fallwahl button.an{background:var(--a);color:#fff}
+.fallwahl button.fertig{border-color:var(--gr);border-width:2px}
+.fallwahl button small{display:block;font-size:.9rem}
+.weg3{display:grid;gap:.5rem;margin:.8rem 0}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem;background:var(--g);border-radius:.7rem;padding:.6rem .8rem;text-decoration:none;color:var(--a);min-height:3.4rem}
+.wk b{display:block}
+.wk span{font-size:.95rem}
+.wk i{font-style:normal;font-size:.95rem;color:var(--gr);font-weight:700;white-space:nowrap}
+.kl{list-style:none;padding:0;margin:.4rem 0 .8rem}
+.kl li{border-top:1px solid var(--l);padding:.55rem 0}
+.kl label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+.wliste>div{padding:.5rem 0;border-bottom:1px solid var(--l)}
+.wliste dt{font-weight:700}
+.wliste dd{margin:0}
+.rs{margin:1.6rem 0 .4rem;font-size:.92rem;color:var(--t)}
+.rsb{background:none;border:0;padding:.4rem 0;min-height:2.3rem;font:inherit;color:var(--t);text-decoration:underline;cursor:pointer}
+.rsf{border:2px solid var(--r);border-radius:.6rem;padding:.6rem .8rem;background:#fff;color:var(--a)}
+.rsf .knopf{margin:0 .5rem .3rem 0}
+.rsf .rsja{border-color:var(--r);color:var(--r)}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;background:#fff;border-top:1px solid var(--l);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;place-items:center;text-align:center;padding:.6rem .1rem;text-decoration:none;color:var(--t);font-weight:600;font-size:.95rem;line-height:1.15;border-top:4px solid transparent}
+.tabs a.an{color:var(--a);border-top-color:var(--o)}
+@media (max-width:30rem){.tabs a{font-size:.85rem}}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media print{.tabs,.kopf{display:none}main>section{display:block!important}}
+</style>
+</head>
+<body>
+<header class="kopf"><a href="#start">Fünf oder sechs Lkw?</a></header>
+<main>
+<section id="start"></section>
+<section id="teil-a" hidden></section>
+<section id="teil-b" hidden></section>
+<section id="teil-c" hidden></section>
+</main>
+<nav class="tabs" aria-label="Bereiche"><a href="#start" data-t="start">Start</a><a href="#teil-a" data-t="teil-a">Teil A</a><a href="#teil-b" data-t="teil-b">Teil B</a><a href="#teil-c" data-t="teil-c">Teil C</a></nav>
+<script>
+(function(){
+'use strict';
+var D={"stand":"07.12.2026","ui":{"titel":"Fünf oder sechs Lkw?","unter":"Mathematik BGF, Block 6: Geräteleistung, Lkw-Umlauf, Geschwindigkeit","leit":"Fünf oder sechs Lkw: Was bestellen Sie für Ihren Bagger?","teil":"Teil","schnell":"Für Schnelle","formeln":"Formeln","speicher":"Die Seite merkt sich Ihren Stand nur in diesem Browser. Sie speichert keine Namen und sendet nichts.","reset":"Alles zurücksetzen","resetfrage":"Wirklich alles zurücksetzen? Ihre Eingaben und Bestellungen auf diesem Gerät werden gelöscht.","resetja":"Ja, zurücksetzen","resetnein":"Abbrechen","von":"von","hilfe":"Hilfe","hilfen":"Hilfen","pruefen":"Prüfen","richtig":"Richtig.","falsch":"Das stimmt noch nicht. <b>Prüfen Sie<\/b> Ihre Rechnung.","leer":"Bitte füllen Sie alle Felder aus.","lsgzeigen":"Lösung zeigen","lsgzu":"Lösung schließen","beispiel":"Beispielantwort","heft":"Antwort im Heft","auftrag":"Auftrag","laden":"Laden","ladespiel":"Ladespiel","ladealt":"Ein Bagger belädt einen Lkw. Die Mulde füllt sich.","a_sp":"Ladespiele je Stunde","a_q":"Ladeleistung","a_n":"Ladespiele für einen Lkw","a_zeit":"Ladezeit","gef1":"Eine Einstellung gefunden. <b>Finden Sie<\/b> noch eine.","gef2":"Sie haben zwei Einstellungen gefunden.","fall":"Fall","angaben":"Angaben","s1":"Schritt 1: Rechnen","s26":"Schritt 2 bis 6: Bestellen, vorhersagen, fahren","s7":"Schritt 7: Entscheiden","heftsteht":"Meine Entscheidung steht im Heft.","fehlt":"Für diesen Fall fehlt noch:","fehlt_r":"die Rechnung in Schritt 1","fehlt_b2":"zwei gefahrene Bestellungen","fehlt_b1":"eine zweite gefahrene Bestellung","bestellen":"Bestellen: Wie viele?","weniger":"einen weniger","mehr":"einen mehr","vorhersage":"Vorhersagen: Wer wird warten?","naechster":"Nächster","umlauf":"Umlauf zu Ende","bericht":"Einsatzbericht","neu":"Neue Bestellung","meine":"Meine Bestellungen","hin_b":"Erst vorhersagen, dann fahren.","hin_f":"Schraffierte Balken sind Wartezeit.","streckealt":"Strecke vom Ladegerät zur Kippe mit den Fahrzeugen","planalt":"Balkenplan: eine Zeile für das Ladegerät, eine Zeile je Fahrzeug","z_zeit":"Zeit seit Beginn","z_gel":"geladene","z_menge":"geladene Menge","z_wl":"Wartezeit","z_wf":"Wartezeit","berichttitel":"Einsatzbericht:","t_einst":"Einstellung","t_wer":"Wer wartet?","t_wart":"Wartezeit je Umlauf","t_leist":"Leistung der Kette","t_zeit":"Einsatzzeit","t_kosten":"Kosten","t_leer":"Noch keine Bestellung gefahren.","leg_l":"Laden","leg_v":"Fahrt beladen","leg_r":"Fahrt leer","leg_w":"wartet","leg_s":"steht bereit (Beginn)","stoerung":"Störung","cspiel":"Das Spiel zu Teil C","zum":"Zum Spiel","kuerzer":"kürzer","laenger":"länger"},"formeln":["v = (s) : (t)     s = v · t     t = (s) : (v)","Leistung = (Menge) : (Zeit)     Einsatzzeit = (Menge) : (Leistung)","Taktzeit = (Zeit) : (Anzahl)     Anzahl je Stunde = (3 600 s) : (Taktzeit in s)","Umlaufzeit = Laden + Hinfahrt + Kippen + Rückfahrt","Anzahl Lkw = (Umlaufzeit) : (Ladezeit)","Soll der Bagger nie warten, <b>runden Sie<\/b> immer <b>auf<\/b>. Bei weniger Lkw wartet der Bagger. Dann bestimmen die Lkw das Tempo."],"A":{"marke":"AUSPROBIEREN","name":"Ein Lkw wird voll","intro":"Ein Bagger belädt einen Lkw. Sie stellen drei Größen ein: den Löffelinhalt, die Taktzeit für ein Ladespiel und die Ladung des Lkw. <b>Beobachten Sie<\/b>, wie sich Ladeleistung und Ladezeit ändern.","anzeige":"Tippen Sie auf „Laden“. Der Bagger lädt Löffel für Löffel. Die Seite zählt die Ladespiele und zeigt: Ladespiele je Stunde, Ladeleistung in m³/h, Ladespiele für einen Lkw, Ladezeit in Sekunden und in Minuten.","regler":["Löffelinhalt","Taktzeit für ein Ladespiel","Ladung des Lkw"],"loeffel":[[1,1],[5,4],[3,2],[2,1],[5,2]],"takt":[20,24,30,36,40,45],"mulde":[10,12,15,18,20],"auftraege":[{"nr":1,"text":"<b>Stellen Sie ein<\/b>: Löffel 1 m³; Taktzeit 45 s; Ladung 10 m³. <b>Berechnen Sie<\/b> zuerst im Heft. <b>Tragen Sie<\/b> Ihre Ergebnisse <b>ein<\/b>. Tippen Sie dann auf „Laden“ und <b>vergleichen Sie<\/b>.","lsg":"<b>80 Ladespiele je Stunde; 80 m³/h; 7,5 min<\/b>; (3 600 s) : (45 s) = 80; 80 · 1 m³ = 80 m³/h; (10 m³) : (1 m³) = 10 Ladespiele; 10 · 45 s = 450 s = 7,5 min. Das ist der Bagger aus der Situation des Blocks.","felder":[{"e":"Ladespiele je Stunde","s":[80,1]},{"e":"m³/h","s":[80,1]},{"e":"min Ladezeit","s":[15,2]}],"fehl":[{"w":[null,null,[450,1]],"t":"Das sind Sekunden. <b>Rechnen Sie<\/b> durch 60.","tol":null},{"w":[null,null,[9,2]],"t":"450 s sind 7,5 min, nicht 4,5 min. <b>Rechnen Sie<\/b> durch 60.","tol":null}]},{"nr":2,"text":"Der Bagger bekommt einen größeren Löffel mit 1,25 m³. Taktzeit und Ladung bleiben gleich. <b>Sagen Sie voraus<\/b>: Wie viele Ladespiele braucht ein Lkw jetzt? Wie lange dauert das Laden? <b>Prüfen Sie<\/b> mit „Laden“.","lsg":"<b>8 Ladespiele; 6 min<\/b>; (10 m³) : (1,25 m³) = 8 Ladespiele; 8 · 45 s = 360 s = 6 min; Ladeleistung: 80 · 1,25 m³ = 100 m³/h","felder":[{"e":"Ladespiele","s":[8,1]},{"e":"min","s":[6,1]}],"fehl":[{"w":[[25,2],null],"t":"Die Zahl der Ladespiele ist Ladung durch Löffelinhalt, nicht Ladung mal Löffelinhalt.","tol":null}]},{"nr":3,"text":"Zurück zum Löffel mit 1 m³. Eine geübte Geräteführerin schafft das Ladespiel in 36 s statt in 45 s. <b>Sagen Sie voraus<\/b>: Wie groß ist die Ladeleistung? Wie lange dauert das Laden? <b>Prüfen Sie<\/b> mit „Laden“.","lsg":"<b>100 m³/h; 6 min<\/b>; (3 600 s) : (36 s) = 100 Ladespiele je Stunde; 100 · 1 m³ = 100 m³/h; 10 · 36 s = 360 s = 6 min","felder":[{"e":"m³/h","s":[100,1]},{"e":"min","s":[6,1]}],"fehl":[{"w":[[64,1],null],"t":"Eine kürzere Taktzeit bringt mehr Ladespiele je Stunde, nicht weniger. <b>Rechnen Sie<\/b> 3 600 s durch 36 s.","tol":null}]},{"nr":4,"text":"<b>Vergleichen Sie<\/b> Auftrag 2 und Auftrag 3. <b>Beschreiben Sie<\/b> in einem Satz, was Ihnen auffällt.","lsg":"Beide Wege führen zum selben Ergebnis: 100 m³/h und 6 min Ladezeit. Ein Löffel mit einem Viertel mehr Inhalt bringt so viel wie eine Taktzeit, die um ein Fünftel kürzer ist. Beispielsatz: „Der größere Löffel und das schnellere Ladespiel bringen beide 100 m³/h.“"},{"nr":5,"text":"<b>Stellen Sie ein<\/b>: Löffel 2 m³; Taktzeit 30 s; Ladung 15 m³. <b>Berechnen Sie<\/b> zuerst im Heft, wie viele Ladespiele der Lkw braucht. Tippen Sie dann auf „Laden“. <b>Erklären Sie<\/b> den Unterschied zwischen Ihrer Rechnung und der Anzeige.","lsg":"<b>8 Ladespiele; 4 min<\/b>; (15 m³) : (2 m³) = 7,5; es gibt nur ganze Ladespiele, also 8; der letzte Löffel ist nur halb voll; 8 · 30 s = 240 s = 4 min","felder":[{"e":"Ladespiele","s":[8,1]},{"e":"min Ladezeit","s":[4,1]}],"fehl":[{"w":[[15,2],null],"t":"Es gibt nur ganze Ladespiele. Für den Rest braucht der Bagger noch ein Ladespiel.","tol":null},{"w":[[7,1],null],"t":"Nach 7 Ladespielen sind erst 14 m³ geladen. Es fehlt 1 m³.","tol":null}]}],"schnell":{"text":"Ein Lkw mit 20 m³ soll in höchstens 4 min voll sein. <b>Finden Sie<\/b> zwei Einstellungen, die das schaffen.","lsg":"Es gibt 5 Einstellungen: 2 m³ und 20 s (10 Ladespiele, 200 s); 2 m³ und 24 s (10 Ladespiele, 240 s); 2,5 m³ und 20 s (8 Ladespiele, 160 s); 2,5 m³ und 24 s (8 Ladespiele, 192 s); 2,5 m³ und 30 s (8 Ladespiele, 240 s). Die Seite prüft die Einstellung mit „Laden“."},"hilfen":["Eine Stunde hat 3 600 s. Ladespiele je Stunde = 3 600 s durch die Taktzeit.","Ladespiele für einen Lkw = Ladung durch Löffelinhalt. Es gibt nur ganze Ladespiele.","Ladezeit = Zahl der Ladespiele mal Taktzeit. Das Ergebnis ist in Sekunden. <b>Rechnen Sie<\/b> durch 60."]},"B":{"marke":"SPIELEN","name":"Fünf oder sechs Lkw?","so":"So geht ein Fall","intro":"Sie führen das Ladegerät. Sie bestellen die Lkw. Bestellen Sie zu wenige, stehen Sie mit dem Ladegerät und warten. Bestellen Sie zu viele, stehen die Lkw und kosten Geld. <b>Finden Sie<\/b> für jeden Fall die Bestellung, die Sie vertreten können.","schritte":["<b>Rechnen:<\/b> <b>Berechnen Sie<\/b> Ladezeit, Fahrzeiten, Umlaufzeit und die Zahl der Lkw. Die Seite prüft jede Eingabe.","<b>Bestellen:<\/b> <b>Wählen Sie<\/b> mit „−“ und „+“ eine Zahl von Lkw. Sie dürfen jede Zahl von 1 bis 10 bestellen.","<b>Vorhersagen:<\/b> Wer wird warten? Tippen Sie an, zum Beispiel: „Der Bagger wartet.“; „Die Lkw warten.“; „Niemand wartet.“","<b>Fahren:<\/b> Tippen Sie auf „Nächster Lkw“. Die Lkw fahren los. <b>Beobachten Sie<\/b> den Balkenplan: Schraffierte Balken sind Wartezeit. Mit „Umlauf zu Ende“ geht es schneller.","<b>Einsatzbericht lesen:<\/b> Die Seite zeigt, wer wie lange wartet, die Leistung der Kette, die Einsatzzeit und die Kosten. <b>Vergleichen Sie<\/b> mit Ihrer Vorhersage.","<b>Noch einmal bestellen:<\/b> <b>Bestellen Sie<\/b> eine andere Zahl und <b>fahren Sie<\/b> wieder. Die Tabelle „Meine Bestellungen“ sammelt Ihre Fahrten.","<b>Entscheiden:<\/b> <b>Entscheiden Sie<\/b>, welche Bestellung Sie dem Disponenten durchgeben. <b>Begründen Sie<\/b> im Heft mit Einsatzzeit und Kosten."],"geschafft":"Ein Fall ist geschafft, wenn Ihre Rechnung stimmt, Sie mindestens zwei Bestellungen gefahren haben und Ihre Entscheidung im Heft steht. Dann zeigt die Seite eine Beispielantwort.","formeln":"<b>Die Formeln stehen im Merkkasten des Blocks.<\/b> Die Formel für die Geschwindigkeit finden Sie auch im Friedrich auf S. 4-5.","hilfen":["Zum Umlauf gehören vier Zeiten: Laden, Hinfahrt, Kippen, Rückfahrt. Fahrzeit = Weg durch Geschwindigkeit. Das Ergebnis ist in Stunden. <b>Rechnen Sie<\/b> mal 60. *(mit Skizze: der Umlauf als Kreis mit vier Abschnitten)*","Zahl der Lkw = Umlaufzeit durch Ladezeit. So viele Lkw kann das Ladegerät in einem Umlauf laden.","Zur Vorhersage: <b>Rechnen Sie<\/b> Zahl der Lkw mal Ladezeit. Ist das Ergebnis kleiner als die Umlaufzeit, ist das Ladegerät fertig, bevor der erste Lkw zurück ist. Dann wartet das Ladegerät. Ist das Ergebnis größer, wartet der erste Lkw."],"faelle":[{"nr":1,"titel":"Baugrube","sit":"Das ist die Situation aus dem Block. Sie führen den Kettenbagger an einer Baugrube. 960 m³ aufgelockerter Boden müssen auf die Kippe. Der Disponent kann fünf oder sechs Lkw schicken. <b>Prüfen Sie<\/b> hier Ihre Ergebnisse aus Aufgabe 3.","angaben":["Boden, aufgelockert: 960 m³","Ladeleistung des Baggers: 80 m³/h","Ladung je Lkw: 10 m³","Weg zur Kippe: 9 km; beladen im Mittel 36 km/h, leer zurück im Mittel 45 km/h","Kippen und Rangieren: 5 min","Kosten mit Fahrer: Lkw 75,00 EUR je Stunde, Bagger 110,00 EUR je Stunde"],"geg":"","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die Ladezeit für einen Lkw in Minuten.","felder":[{"e":"min","s":[15,2]}],"fehl":[{"w":[[8,1]],"t":"Das ist der Kehrwert: 80 : 10. Gefragt ist Menge durch Leistung.","tol":null},{"w":[[1,8]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]},{"w":[[25,2]],"t":"0,125 h sind nicht 12,5 min. <b>Rechnen Sie<\/b> mal 60.","tol":[1,2]}],"lsg":"<b>7,5 min<\/b>; (10 m³) : (80 m³/h) = 0,125 h; 0,125 h · 60 = 7,5 min"},{"k":"b","text":"<b>Berechnen Sie<\/b> die Fahrzeit zur Kippe (beladen) und die Fahrzeit zurück (leer) in Minuten.","felder":[{"e":"min hin","s":[15,1]},{"e":"min zurück","s":[12,1]}],"fehl":[{"w":[[1,4],[1,5]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]},{"w":[[25,1],[20,1]],"t":"0,25 h sind 15 min, nicht 25 min. <b>Rechnen Sie<\/b> mal 60.","tol":[1,2]},{"w":[[12,1],[15,1]],"t":"Beladen fährt der Lkw langsamer. Die Hinfahrt dauert länger.","tol":null}],"lsg":"<b>15 min hin; 12 min zurück<\/b>; hin: (9 km) : (36 km/h) = 0,25 h = 15 min; zurück: (9 km) : (45 km/h) = 0,2 h = 12 min"},{"k":"c","text":"<b>Berechnen Sie<\/b> die Umlaufzeit eines Lkw in Minuten.","felder":[{"e":"min","s":[79,2]}],"fehl":[{"w":[[32,1]],"t":"Es fehlt die Ladezeit. Auch das Laden gehört zum Umlauf.","tol":null},{"w":[[69,2]],"t":"Es fehlt: Kippen und Rangieren, 5 min.","tol":null},{"w":[[55,2]],"t":"Es fehlt die Rückfahrt.","tol":null}],"lsg":"<b>39,5 min<\/b>; 7,5 min + 15 min + 5 min + 12 min = 39,5 min"},{"k":"d","text":"<b>Berechnen Sie<\/b>, wie viele Lkw nötig sind, damit der Bagger nie wartet.","felder":[{"e":"Lkw","s":[6,1]}],"fehl":[{"w":[[5,1]],"t":"Mit 5 Lkw wartet der Bagger. 5,27 wird hier aufgerundet.","tol":null},{"w":[[79,15]],"t":"Es gibt nur ganze Lkw. Soll der Bagger nie warten, <b>runden Sie auf<\/b>.","tol":null}],"lsg":"<b>6 Lkw<\/b>; (39,5 min) : (7,5 min) = 5,27; aufgerundet 6 Lkw"}],"fahren":"<b>Bestellen Sie<\/b>, <b>sagen Sie voraus<\/b>, wer wartet, und <b>fahren Sie<\/b> den Einsatz. <b>Fahren Sie<\/b> mindestens zwei Bestellungen.","entscheid":"<b>Entscheiden Sie<\/b>: fünf oder sechs Lkw? <b>Begründen Sie<\/b> mit Einsatzzeit und Kosten aus Ihrer Tabelle. <b>Vergleichen Sie<\/b> mit Ihrer Antwort zu Aufgabe 3 g.","muster":"Sechs Lkw: 12 h, 6 720,00 EUR. Fünf Lkw: 12,64 h, 6 130,40 EUR. Fünf Lkw sparen 589,60 EUR und brauchen 38 min länger. Richtig ist jede Entscheidung, die beide Zahlen nennt und abwägt (wie in Aufgabe 3 g). Neu aus dem Spiel: Mit sechs Lkw wartet jeder Lkw in jedem Umlauf 5,5 min am Bagger. Diese Wartezeit wird bezahlt.","p":{"V":[10,1],"Q":[80,1],"s":[9,1],"vb":36,"vl":45,"tK":5,"menge":960,"cF":75,"cG":110,"geraet":"Bagger","fz":"Lkw","ziel":"Kippe","kipp":"Kippen und Rangieren"}},{"nr":2,"titel":"Leitungsgraben in der Stadt","sit":"Sie führen den Kettenbagger an einem Leitungsgraben in der Stadt. 1 200 m³ aufgelockerter Boden müssen auf die Kippe. Die Kippe ist nah, aber der Verkehr ist dicht. Der Disponent fragt: „Sechs oder sieben Lkw?“","angaben":["Boden, aufgelockert: 1 200 m³","Löffel des Baggers: 1,25 m³; Taktzeit für ein Ladespiel: 30 s","Ladung je Lkw: 10 m³","Weg zur Kippe: 4 km; beladen im Mittel 24 km/h, leer zurück im Mittel 30 km/h","Kippen und Rangieren: 5 min","Kosten mit Fahrer: Lkw 75,00 EUR je Stunde, Bagger 110,00 EUR je Stunde"],"geg":"Die Ladeleistung steht hier nicht in den Angaben. <b>Berechnen Sie<\/b> die Ladezeit über die Ladespiele.","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die Zahl der Ladespiele für einen Lkw und die Ladezeit in Minuten.","felder":[{"e":"Ladespiele","s":[8,1]},{"e":"min","s":[4,1]}],"fehl":[{"w":[[8,1],[240,1]],"t":"Das sind Sekunden. <b>Rechnen Sie<\/b> durch 60.","tol":null},{"w":[[8,1],[12,5]],"t":"240 s sind 4 min, nicht 2,4 min. <b>Rechnen Sie<\/b> durch 60.","tol":null},{"w":[[25,2],null],"t":"Die Zahl der Ladespiele ist Ladung durch Löffelinhalt, nicht Ladung mal Löffelinhalt.","tol":null}],"lsg":"<b>8 Ladespiele; 4 min<\/b>; (10 m³) : (1,25 m³) = 8 Ladespiele; 8 · 30 s = 240 s = 4 min"},{"k":"b","text":"<b>Berechnen Sie<\/b> die Fahrzeit zur Kippe (beladen) und die Fahrzeit zurück (leer) in Minuten.","felder":[{"e":"min hin","s":[10,1]},{"e":"min zurück","s":[8,1]}],"fehl":[{"w":[[1,6],[2,15]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]},{"w":[[50,3],[40,3]],"t":"0,1667 h sind 10 min, nicht 17 min. <b>Rechnen Sie<\/b> mal 60.","tol":[1,2]},{"w":[[8,1],[10,1]],"t":"Beladen fährt der Lkw langsamer. Die Hinfahrt dauert länger.","tol":null}],"lsg":"<b>10 min hin; 8 min zurück<\/b>; hin: (4 km) : (24 km/h) = 0,1667 h = 10 min; zurück: (4 km) : (30 km/h) = 0,1333 h = 8 min"},{"k":"c","text":"<b>Berechnen Sie<\/b> die Umlaufzeit eines Lkw in Minuten.","felder":[{"e":"min","s":[27,1]}],"fehl":[{"w":[[23,1]],"t":"Es fehlt die Ladezeit. Auch das Laden gehört zum Umlauf.","tol":null},{"w":[[22,1]],"t":"Es fehlt: Kippen und Rangieren, 5 min.","tol":null},{"w":[[19,1]],"t":"Es fehlt die Rückfahrt.","tol":null}],"lsg":"<b>27 min<\/b>; 4 min + 10 min + 5 min + 8 min = 27 min"},{"k":"d","text":"<b>Berechnen Sie<\/b>, wie viele Lkw nötig sind, damit der Bagger nie wartet.","felder":[{"e":"Lkw","s":[7,1]}],"fehl":[{"w":[[6,1]],"t":"Mit 6 Lkw wartet der Bagger. 6,75 wird hier aufgerundet.","tol":null},{"w":[[27,4]],"t":"Es gibt nur ganze Lkw. Soll der Bagger nie warten, <b>runden Sie auf<\/b>.","tol":null}],"lsg":"<b>7 Lkw<\/b>; (27 min) : (4 min) = 6,75; aufgerundet 7 Lkw"}],"fahren":"<b>Bestellen Sie<\/b>, <b>sagen Sie voraus<\/b>, wer wartet, und <b>fahren Sie<\/b> den Einsatz. <b>Fahren Sie<\/b> mindestens zwei Bestellungen.","entscheid":"<b>Entscheiden Sie<\/b>: sechs oder sieben Lkw? <b>Begründen Sie<\/b> mit Einsatzzeit und Kosten aus Ihrer Tabelle.","muster":"Sieben Lkw: 8 h, 5 080,00 EUR. Sechs Lkw: 9 h, 5 040,00 EUR. Sechs Lkw sparen nur 40,00 EUR, der Einsatz dauert aber 1 h länger. Beispiel: „Ich bestelle sieben Lkw. Für 40,00 EUR mehr sind wir eine Stunde früher fertig.“ Auch sechs Lkw sind vertretbar, wenn die Stunde keine Rolle spielt.","p":{"V":[10,1],"Q":[150,1],"s":[4,1],"vb":24,"vl":30,"tK":5,"menge":1200,"cF":75,"cG":110,"geraet":"Bagger","fz":"Lkw","ziel":"Kippe","kipp":"Kippen und Rangieren"}},{"nr":3,"titel":"Kieswerk","sit":"Sie führen den Radlader im Kieswerk. 1 800 m³ Kies gehen auf eine Baustelle. Sie beladen Sattelkipper. Der Disponent fragt: „Wie viele Sattelkipper brauchen Sie?“","angaben":["Kies: 1 800 m³","Schaufel des Radladers: 2,5 m³; Taktzeit für ein Ladespiel: 40 s","Ladung je Sattelkipper: 15 m³","Weg zur Baustelle: 6 km; beladen im Mittel 36 km/h, leer zurück im Mittel 45 km/h","Abladen und Rangieren: 6 min","Kosten mit Fahrer: Sattelkipper 85,00 EUR je Stunde, Radlader 95,00 EUR je Stunde"],"geg":"Die Ladeleistung steht hier nicht in den Angaben. <b>Berechnen Sie<\/b> die Ladezeit über die Ladespiele.","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die Zahl der Ladespiele für einen Sattelkipper und die Ladezeit in Minuten.","felder":[{"e":"Ladespiele","s":[6,1]},{"e":"min","s":[4,1]}],"fehl":[{"w":[[6,1],[240,1]],"t":"Das sind Sekunden. <b>Rechnen Sie<\/b> durch 60.","tol":null},{"w":[[6,1],[12,5]],"t":"240 s sind 4 min, nicht 2,4 min. <b>Rechnen Sie<\/b> durch 60.","tol":null},{"w":[[75,2],null],"t":"Die Zahl der Ladespiele ist Ladung durch Schaufelinhalt, nicht Ladung mal Schaufelinhalt.","tol":null}],"lsg":"<b>6 Ladespiele; 4 min<\/b>; (15 m³) : (2,5 m³) = 6 Ladespiele; 6 · 40 s = 240 s = 4 min"},{"k":"b","text":"<b>Berechnen Sie<\/b> die Fahrzeit zur Baustelle (beladen) und die Fahrzeit zurück (leer) in Minuten.","felder":[{"e":"min hin","s":[10,1]},{"e":"min zurück","s":[8,1]}],"fehl":[{"w":[[1,6],[2,15]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]},{"w":[[50,3],[40,3]],"t":"0,1667 h sind 10 min, nicht 17 min. <b>Rechnen Sie<\/b> mal 60.","tol":[1,2]},{"w":[[8,1],[10,1]],"t":"Beladen fährt der Sattelkipper langsamer. Die Hinfahrt dauert länger.","tol":null}],"lsg":"<b>10 min hin; 8 min zurück<\/b>; hin: (6 km) : (36 km/h) = 0,1667 h = 10 min; zurück: (6 km) : (45 km/h) = 0,1333 h = 8 min"},{"k":"c","text":"<b>Berechnen Sie<\/b> die Umlaufzeit eines Sattelkippers in Minuten.","felder":[{"e":"min","s":[28,1]}],"fehl":[{"w":[[24,1]],"t":"Es fehlt die Ladezeit. Auch das Laden gehört zum Umlauf.","tol":null},{"w":[[22,1]],"t":"Es fehlt: Abladen und Rangieren, 6 min.","tol":null},{"w":[[20,1]],"t":"Es fehlt die Rückfahrt.","tol":null}],"lsg":"<b>28 min<\/b>; 4 min + 10 min + 6 min + 8 min = 28 min"},{"k":"d","text":"<b>Berechnen Sie<\/b>, wie viele Sattelkipper nötig sind, damit der Radlader nie wartet.","felder":[{"e":"Sattelkipper","s":[7,1]}],"fehl":[{"w":[[8,1]],"t":"Die Rechnung geht genau auf: 28 : 4 = 7. Ein achter Sattelkipper würde nur warten.","tol":null},{"w":[[6,1]],"t":"Mit 6 Sattelkippern wartet der Radlader.","tol":null}],"lsg":"<b>7 Sattelkipper<\/b>; (28 min) : (4 min) = 7; die Rechnung geht genau auf"}],"fahren":"<b>Bestellen Sie<\/b>, <b>sagen Sie voraus<\/b>, wer wartet, und <b>fahren Sie<\/b> den Einsatz. <b>Fahren Sie<\/b> hier drei Bestellungen: eine genau bei Ihrem Ergebnis, eine darunter und eine darüber.","entscheid":"<b>Entscheiden Sie<\/b>: sechs, sieben oder acht Sattelkipper? <b>Begründen Sie<\/b> mit Einsatzzeit und Kosten aus Ihrer Tabelle.","muster":"Sieben Sattelkipper: 8 h, 5 520,00 EUR. Sechs: 9,33 h, 5 646,67 EUR. Acht: 8 h, 6 200,00 EUR. Sieben Sattelkipper sind am schnellsten und am billigsten. Die Kette läuft im Takt. Jede andere Zahl kostet mehr.","p":{"V":[15,1],"Q":[225,1],"s":[6,1],"vb":36,"vl":45,"tK":6,"menge":1800,"cF":85,"cG":95,"geraet":"Radlader","fz":"Sattelkipper","ziel":"Baustelle","kipp":"Abladen und Rangieren"}},{"nr":4,"titel":"Damm auf der Baustelle","sit":"Sie führen den Kettenbagger auf einer großen Baustelle. 960 m³ aufgelockerter Boden werden für einen Damm gebraucht. Dumper fahren den Boden über die Baustraße zur Einbaustelle. Der Polier fragt: „Drei oder vier Dumper?“","angaben":["Boden, aufgelockert: 960 m³","Ladeleistung des Baggers: 120 m³/h","Ladung je Dumper: 12 m³","Weg zur Einbaustelle: 2 km; beladen im Mittel 15 km/h, leer zurück im Mittel 24 km/h","Kippen und Rangieren: 4 min","Kosten mit Fahrer: Dumper 80,00 EUR je Stunde, Bagger 110,00 EUR je Stunde"],"geg":"","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die Ladezeit für einen Dumper in Minuten.","felder":[{"e":"min","s":[6,1]}],"fehl":[{"w":[[10,1]],"t":"Das ist der Kehrwert: 120 : 12. Gefragt ist Menge durch Leistung.","tol":null},{"w":[[1,10]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]}],"lsg":"<b>6 min<\/b>; (12 m³) : (120 m³/h) = 0,1 h; 0,1 h · 60 = 6 min"},{"k":"b","text":"<b>Berechnen Sie<\/b> die Fahrzeit zur Einbaustelle (beladen) und die Fahrzeit zurück (leer) in Minuten.","felder":[{"e":"min hin","s":[8,1]},{"e":"min zurück","s":[5,1]}],"fehl":[{"w":[[2,15],[1,12]],"t":"Richtig gerechnet, aber in Stunden. <b>Rechnen Sie<\/b> mal 60.","tol":[3,500]},{"w":[[40,3],[25,3]],"t":"0,1333 h sind 8 min, nicht 13 min. <b>Rechnen Sie<\/b> mal 60.","tol":[1,2]},{"w":[[5,1],[8,1]],"t":"Beladen fährt der Dumper langsamer. Die Hinfahrt dauert länger.","tol":null}],"lsg":"<b>8 min hin; 5 min zurück<\/b>; hin: (2 km) : (15 km/h) = 0,1333 h = 8 min; zurück: (2 km) : (24 km/h) = 0,0833 h = 5 min"},{"k":"c","text":"<b>Berechnen Sie<\/b> die Umlaufzeit eines Dumpers in Minuten.","felder":[{"e":"min","s":[23,1]}],"fehl":[{"w":[[17,1]],"t":"Es fehlt die Ladezeit. Auch das Laden gehört zum Umlauf.","tol":null},{"w":[[19,1]],"t":"Es fehlt: Kippen und Rangieren, 4 min.","tol":null},{"w":[[18,1]],"t":"Es fehlt die Rückfahrt.","tol":null}],"lsg":"<b>23 min<\/b>; 6 min + 8 min + 4 min + 5 min = 23 min"},{"k":"d","text":"<b>Berechnen Sie<\/b>, wie viele Dumper nötig sind, damit der Bagger nie wartet.","felder":[{"e":"Dumper","s":[4,1]}],"fehl":[{"w":[[3,1]],"t":"Mit 3 Dumpern wartet der Bagger. 3,83 wird hier aufgerundet.","tol":null},{"w":[[23,6]],"t":"Es gibt nur ganze Dumper. Soll der Bagger nie warten, <b>runden Sie auf<\/b>.","tol":null}],"lsg":"<b>4 Dumper<\/b>; (23 min) : (6 min) = 3,83; aufgerundet 4 Dumper"}],"fahren":"<b>Bestellen Sie<\/b>, <b>sagen Sie voraus<\/b>, wer wartet, und <b>fahren Sie<\/b> den Einsatz. <b>Fahren Sie<\/b> mindestens zwei Bestellungen.","entscheid":"<b>Entscheiden Sie<\/b>: drei oder vier Dumper? <b>Begründen Sie<\/b> mit Einsatzzeit und Kosten aus Ihrer Tabelle.","muster":"Vier Dumper: 8 h, 3 440,00 EUR. Drei Dumper: 10,22 h, 3 577,78 EUR. Vier Dumper sind schneller und billiger. Mit drei Dumpern wartet der Bagger in jedem Umlauf 5 min, und der Bagger ist das teuerste Gerät der Kette.","p":{"V":[12,1],"Q":[120,1],"s":[2,1],"vb":15,"vl":24,"tK":4,"menge":960,"cF":80,"cG":110,"geraet":"Bagger","fz":"Dumper","ziel":"Einbaustelle","kipp":"Kippen und Rangieren"}}],"rueck":{"ok":"Ihre Vorhersage stimmt.","B":"Ihre Vorhersage stimmt nicht. <b>Sehen Sie<\/b> auf die oberste Zeile im Balkenplan: Nach dem letzten Lkw ist kein Lkw da. Das Ladegerät wartet, bis der erste Lkw zurück ist.","L":"Ihre Vorhersage stimmt nicht. <b>Sehen Sie<\/b> auf die Zeile von Lkw 1: Er ist zurück, aber das Ladegerät lädt noch. Der Lkw wartet.","N":"Ihre Vorhersage stimmt nicht. Im Balkenplan gibt es keinen schraffierten Balken. Der erste Lkw kommt genau dann zurück, wenn der letzte voll ist."}},"C":{"marke":"SPIELEN","name":"Störung auf der Strecke","intro":"Sie sind wieder an der Baugrube aus Fall 1. Sie haben 6 Lkw bestellt. Dann ändert sich etwas. Im Spiel gibt es jetzt drei Regler: Geschwindigkeit beladen, Zeit für Kippen und Rangieren, Weg zur Kippe.","regler":["Geschwindigkeit beladen","Zeit für Kippen und Rangieren","Weg zur Kippe"],"vb":[18,27,36,45],"tK":[3,5,7,9,11],"smin":12,"smax":20,"start":{"vb":36,"tK":5,"s2":18},"p":{"V":[10,1],"Q":[80,1],"s":[9,1],"vb":36,"vl":45,"tK":5,"menge":960,"cF":75,"cG":110,"geraet":"Bagger","fz":"Lkw","ziel":"Kippe","kipp":"Kippen und Rangieren"},"st":[{"titel":"Baustelle auf der Strecke","sit":"Auf dem Weg zur Kippe ist eine Baustelle. Beladen fahren die Lkw im Mittel nur noch 27 km/h. Alles andere bleibt.","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die neue Umlaufzeit.","lsg":"<b>44,5 min<\/b>; Hinfahrt: (9 km) : (27 km/h) = 0,3333 h = 20 min; Umlaufzeit: 7,5 min + 20 min + 5 min + 12 min = 44,5 min","felder":[{"e":"min","s":[89,2]}],"fehl":[{"w":[[79,2]],"t":"Das ist die alte Umlaufzeit. Die Hinfahrt dauert jetzt länger.","tol":null},{"w":[[37,1]],"t":"Es fehlt die Ladezeit. Auch das Laden gehört zum Umlauf.","tol":null}]},{"k":"b","text":"<b>Sagen Sie voraus<\/b>: Reichen 6 Lkw noch, damit der Bagger nie wartet?","lsg":"(44,5 min) : (7,5 min) = 5,93; das ist noch weniger als 6","wahl":["ja","nein"],"richtig":"ja"},{"k":"c","text":"<b>Prüfen Sie<\/b> im Spiel: <b>Stellen Sie<\/b> den Regler auf 27 km/h und <b>fahren Sie<\/b> mit 6 Lkw.","lsg":"„Bestellt: 6 Lkw. Der Bagger wartet nie. Jeder Lkw wartet in jedem Umlauf 0,5 min am Bagger. Der Bagger bestimmt das Tempo. Leistung der Kette: 80 m³/h. Einsatzzeit für 960 m³: 12 h. Kosten: 12 h · 560,00 EUR je Stunde = 6 720,00 EUR. Das sind 7,00 EUR je m³.“ Vorher haben die Lkw 5,5 min gewartet. Der sechste Lkw war also die Reserve für diese Störung. Mit 5 Lkw würde der Bagger jetzt 7 min je Umlauf warten."}]},{"titel":"Die Kippe ist voll","sit":"An der Kippe stehen viele Lkw. Kippen und Rangieren dauern jetzt 11 min statt 5 min. Beladen fahren die Lkw wieder im Mittel 36 km/h.","teile":[{"k":"a","text":"<b>Berechnen Sie<\/b> die neue Umlaufzeit.","lsg":"<b>45,5 min<\/b>; 7,5 min + 15 min + 11 min + 12 min = 45,5 min","felder":[{"e":"min","s":[91,2]}],"fehl":[]},{"k":"b","text":"<b>Berechnen Sie<\/b>, wie lange der Bagger mit 6 Lkw in jedem Umlauf wartet.","lsg":"<b>0,5 min<\/b>; 6 · 7,5 min = 45 min; 45,5 min − 45 min = 0,5 min","felder":[{"e":"min","s":[1,2]}],"fehl":[{"w":[[6,1]],"t":"6 min länger dauert das Kippen. Gefragt ist die Wartezeit des Baggers: Umlaufzeit minus 6 mal Ladezeit.","tol":null}]},{"k":"c","text":"<b>Entscheiden Sie<\/b>: Bestellen Sie einen siebten Lkw nach? <b>Begründen Sie<\/b>. <b>Prüfen Sie<\/b> Ihre Entscheidung im Spiel.","lsg":"Nein. (45,5 min) : (7,5 min) = 6,07; rechnerisch wären es 7 Lkw. Der Bagger wartet aber nur 0,5 min je Umlauf, seine Leistung sinkt nur auf 79,1 m³/h. Mit 6 Lkw: 12,13 h, 6 794,67 EUR. Mit 7 Lkw: 12 h, 7 620,00 EUR; dann wartet jeder Lkw 7 min je Umlauf. Der siebte Lkw kostet 825,33 EUR mehr und spart 8 min. Hier gilt die Regel „immer aufrunden“ nur, wenn der Bagger wirklich nie warten darf.","heft":1}]},{"titel":"Wie weit darf die Kippe weg sein?","sit":"Der Disponent hat nur 5 Lkw. Er sucht eine Kippe, die näher liegt. Der Regler „Weg zur Kippe“ geht in Schritten von 0,5 km.","teile":[{"k":"a","text":"<b>Finden Sie<\/b> mit dem Regler: Bis zu welchem Weg reichen 5 Lkw, ohne dass der Bagger wartet?","lsg":"<b>8 km<\/b>; bei 8 km ist die Umlaufzeit 36,5 min, das ist weniger als 37,5 min; bei 8,5 km sind es 38 min, dann wartet der Bagger","felder":[{"e":"km","s":[8,1]}],"fehl":[]},{"k":"b","text":"<b>Begründen Sie<\/b> Ihr Ergebnis mit einer Rechnung.","lsg":"5 Lkw: 5 · 7,5 min = 37,5 min; für die Fahrt bleiben 37,5 min − 7,5 min − 5 min = 25 min; für 1 km braucht der Lkw beladen (1 km) : (36 km/h) = 0,0278 h = 1,67 min und leer (1 km) : (45 km/h) = 0,0222 h = 1,33 min, zusammen 3 min; (25 min) : (3 min je km) = 8,33 km. Die Kippe darf höchstens 8,33 km entfernt sein. Der Regler geht in Schritten von 0,5 km, darum zeigt er 8 km.","heft":1}]}],"hilfen":["Zu Störung 1 und 2: Nur eine Zeit im Umlauf ändert sich. <b>Rechnen Sie<\/b> diese Zeit neu und <b>addieren Sie<\/b> wieder alle vier Zeiten.","Zu Störung 2: 6 Lkw brauchen zusammen 6 · 7,5 min Ladezeit. <b>Vergleichen Sie<\/b> mit der neuen Umlaufzeit.","Zu Störung 3: 5 Lkw brauchen zusammen 5 · 7,5 min = 37,5 min Ladezeit. So lang darf der Umlauf höchstens sein. Wie viele Minuten bleiben für die Fahrt?"]},"schluss":{"mit_t":"Das nehmen Sie mit","mit":["Zu wenige Lkw: Das Ladegerät wartet. Die Lkw bestimmen das Tempo.","Zu viele Lkw: Die Lkw warten. Das Ladegerät bestimmt das Tempo.","Aufrunden heißt: Das Ladegerät wartet nie. Dafür warten die Lkw.","Welche Bestellung besser ist, zeigen erst Einsatzzeit und Kosten. <b>Rechnen Sie<\/b> beide Bestellungen durch."],"kann_t":"Bin ich fertig?","kann":["Ich kann vorhersagen, wer wartet: das Ladegerät oder die Lkw. (Nachweis: Teil B, Vorhersagen)","Ich kann zwei Bestellungen mit Einsatzzeit und Kosten vergleichen und meine Entscheidung begründen. (Nachweis: Teil B, Schritt 7)"],"wort_t":"Wörter","wort":[["Ladegerät","Das Gerät, das die Lkw belädt: ein Bagger oder ein Radlader."],["Umlauf","Der Weg eines Lkw vom Ladegerät zur Kippe und zurück, mit Laden und Kippen."],["Wartezeit","Zeit, in der ein Gerät steht und nichts tut. Sie kostet trotzdem Geld."],["im Takt","Die Kette läuft im Takt, wenn niemand wartet: Der nächste Lkw kommt genau dann, wenn das Ladegerät frei ist."],["Kette (Gerätekette)","Geräte, die zusammenarbeiten, zum Beispiel ein Bagger und sechs Lkw."],["Disponent","Die Person im Betrieb, die Lkw und Geräte einteilt."],["Einsatzbericht","Kurzer Bericht nach der Fahrt: Wer hat gewartet, wie lange hat der Einsatz gedauert, was hat er gekostet?"],["Dumper","Muldenkipper für die Baustelle. Er fährt auch abseits der Straße."],["Sattelkipper","Sattelzug mit Kippmulde für große Mengen."]]}};
+var KEY='bgf-mathe-spiel-lkw-v1', NB=' ', EPS=1e-6;
+var S={e:{},ok:{},h:{},ls:{},b:{},heft:{},k:{},fall:1,af:[]};
+try{var roh=localStorage.getItem(KEY);if(roh){var alt=JSON.parse(roh);for(var x in alt)S[x]=alt[x];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild;}
+var RUHIG=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Rechnen mit Bruechen ---------- */
+function ggt(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function Q(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}var g=ggt(n,d);return {n:n/g,d:d/g};}
+function qq(x){return typeof x==='number'?Q(x,1):(x instanceof Array?Q(x[0],x[1]):x);}
+function qa(a,b){a=qq(a);b=qq(b);return Q(a.n*b.d+b.n*a.d,a.d*b.d);}
+function qs(a,b){a=qq(a);b=qq(b);return Q(a.n*b.d-b.n*a.d,a.d*b.d);}
+function qm(a,b){a=qq(a);b=qq(b);return Q(a.n*b.n,a.d*b.d);}
+function qd(a,b){a=qq(a);b=qq(b);return Q(a.n*b.d,a.d*b.n);}
+function qc(a,b){a=qq(a);b=qq(b);return a.n*b.d-b.n*a.d;}
+function qv(a){a=qq(a);return a.n/a.d;}
+function z(q,nd,fest){               /* Zahl mit Komma, kaufmaennisch gerundet, Tausender mit geschuetztem Leerzeichen */
+  q=qq(q);if(nd===undefined)nd=2;var f=Math.pow(10,nd),neg=q.n<0,n=Math.abs(q.n);
+  var zi=Math.floor((2*n*f+q.d)/(2*q.d)),ganz=String(Math.floor(zi/f)),nach=nd?String(zi%f):'';
+  while(nach.length<nd)nach='0'+nach;
+  if(!fest)nach=nach.replace(/0+$/,'');
+  if(ganz.length>3)ganz=ganz.slice(0,-3)+NB+ganz.slice(-3);
+  return (neg&&zi?'-':'')+ganz+(nach?','+nach:'');
+}
+function eur(q){return z(q,2,true)+NB+'EUR';}
+function hmin(h){var m=Math.floor((2*qq(h).n*60+qq(h).d)/(2*qq(h).d));return Math.floor(m/60)+NB+'h'+(m%60?' '+(m%60)+NB+'min':'');}
+function dauer(h){h=qq(h);return h.d===1?z(h)+NB+'h':z(h)+NB+'h ('+hmin(h)+')';}
+function genau(q,nd){q=qq(q);return (q.n*Math.pow(10,nd))%q.d===0;}
+function zahl(t){t=String(t).replace(/[\s ]/g,'').replace(',','.');if(t===''||isNaN(t))return null;return parseFloat(t);}
+
+/* ---------- Fachmodell (wie in der Skizze MA.06.1) ---------- */
+function modell(p){
+  var m={};for(var k in p)m[k]=p[k];
+  m.V=qq(p.V);m.Q=qq(p.Q);m.s=qq(p.s);
+  m.tL=qm(qd(m.V,m.Q),60);m.hin=qm(qd(m.s,p.vb),60);m.zur=qm(qd(m.s,p.vl),60);
+  m.tU=qa(qa(m.tL,m.hin),qa(p.tK,m.zur));m.nerf=qd(m.tU,m.tL);
+  return m;
+}
+function lage(m,N){
+  var c=qc(qm(N,m.tL),m.tU);
+  if(c<0)return {art:'B',w:qs(m.tU,qm(N,m.tL)),L:qm(qd(qm(N,m.V),m.tU),60)};
+  if(c===0)return {art:'0',w:Q(0),L:m.Q};
+  return {art:'L',w:qs(qm(N,m.tL),m.tU),L:m.Q};
+}
+function einsatz(m,N){return qd(m.menge,lage(m,N).L);}
+function satz(m,N){return qa(qm(N,m.cF),m.cG);}
+function kosten(m,N){return qm(einsatz(m,N),satz(m,N));}
+function wer(m,N){var a=lage(m,N).art;return a==='B'?'der '+m.geraet+' wartet':a==='L'?'die '+m.fz+' warten':'niemand wartet';}
+function wart(m,N){var l=lage(m,N);return l.art==='0'?'0'+NB+'min':z(l.w,1)+NB+'min ('+(l.art==='B'?m.geraet:'jeder '+m.fz)+')';}
+function bericht(m,N){
+  var l=lage(m,N),e=einsatz(m,N),s1,k;
+  if(l.art==='B')s1='Der '+m.geraet+' wartet in jedem Umlauf '+z(l.w,1)+NB+'min. Die '+m.fz+' warten nicht. Die '+m.fz+' bestimmen das Tempo: In '+z(m.tU,1)+NB+'min werden '+N+NB+m.fz+' geladen.';
+  else if(l.art==='L')s1='Der '+m.geraet+' wartet nie. Jeder '+m.fz+' wartet in jedem Umlauf '+z(l.w,1)+NB+'min am '+m.geraet+'. Der '+m.geraet+' bestimmt das Tempo.';
+  else s1='Niemand wartet. Die Kette läuft im Takt: Der erste '+m.fz+' ist genau dann zurück, wenn der letzte voll ist.';
+  if(genau(e,2))k='Kosten: '+z(e)+NB+'h'+NB+'·'+NB+eur(satz(m,N))+' je Stunde = '+eur(kosten(m,N))+'.';
+  else k='Kosten bei '+eur(satz(m,N))+' je Stunde: '+eur(kosten(m,N))+' (gerechnet mit der ungerundeten Einsatzzeit).';
+  return 'Bestellt: '+N+NB+m.fz+'. '+s1+' Leistung der Kette: '+z(l.L,1)+NB+'m³/h. Einsatzzeit für '+z(m.menge)+NB+'m³: '+dauer(e)+'. '+k+' Das sind '+eur(qd(kosten(m,N),m.menge))+' je m³.';
+}
+function lade(VL,t,VM){VL=qq(VL);var sp=Q(3600,t),roh=qd(VM,VL),n=Math.ceil(qv(roh)-EPS);
+  return {sp:sp,Q:qm(sp,VL),n:n,roh:roh,sek:n*t,min:Q(n*t,60)};}
+
+/* ---------- Ablauf der ersten zwei Umlaeufe ---------- */
+function plan(m,N){
+  var tL=qv(m.tL),hin=qv(m.hin),tK=qv(m.tK),zur=qv(m.zur),tU=qv(m.tU);
+  var cyc=Math.max(tU,N*tL),H=2*cyc,frei=0,bereit=[],L=[],T=[],i,r,st;
+  for(i=0;i<N;i++){bereit.push(0);T.push([]);}
+  for(r=0;r<3;r++)for(i=0;i<N;i++){
+    st=Math.max(frei,bereit[i]);
+    if(r===0){if(st>EPS)T[i].push({t:'s',a:0,b:st});}
+    else{if(st-bereit[i]>EPS)T[i].push({t:'w',a:bereit[i],b:st});if(st-frei>EPS)L.push({t:'w',a:frei,b:st});}
+    T[i].push({t:'l',a:st,b:st+tL});L.push({t:'l',a:st,b:st+tL,n:i+1});
+    frei=st+tL;
+    T[i].push({t:'v',a:frei,b:frei+hin});T[i].push({t:'k',a:frei+hin,b:frei+hin+tK});T[i].push({t:'r',a:frei+hin+tK,b:frei+hin+tK+zur});
+    bereit[i]=frei+hin+tK+zur;
+  }
+  function kap(a){return a.filter(function(s){return s.a<H-EPS;}).map(function(s){var c={t:s.t,a:s.a,b:Math.min(s.b,H)};if(s.n)c.n=s.n;c.voll=s.b<=H+EPS;return c;});}
+  L=kap(L);T=T.map(kap);
+  var ev=[H];
+  L.forEach(function(s){if(s.t==='l'&&s.voll)ev.push(s.b);if(s.t==='w')ev.push(s.a);});
+  ev.sort(function(a,b){return a-b;});
+  ev=ev.filter(function(v,i){return v>EPS&&(i===0||v-ev[i-1]>EPS);});
+  return {H:H,cyc:cyc,L:L,T:T,ev:ev,N:N};
+}
+function ueber(a,t){var s=0;a.forEach(function(g){if(g.t==='w')s+=Math.max(0,Math.min(g.b,t)-g.a);});return s;}
+function stand(P,m,t){
+  var gel=P.L.filter(function(s){return s.t==='l'&&s.voll&&s.b<=t+EPS;}).length,wf=0;
+  P.T.forEach(function(a){wf+=ueber(a,t);});
+  return {gel:gel,menge:gel*qv(m.V),wl:ueber(P.L,t),wf:wf};
+}
+function segBei(a,t){var g=a[0];for(var i=0;i<a.length;i++){if(a[i].a<=t+EPS)g=a[i];}return g;}
+
+/* ---------- Zeichnungen (eigene SVG) ---------- */
+var MUSTER='<defs><pattern id="pw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2.4" height="6" fill="#b3261e"/></pattern>'+
+ '<pattern id="pk" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.2" fill="#1f2326"/></pattern></defs>';
+var FARBE={l:'#1f2326',v:'#6b7279',k:'url(#pk)',r:'#d3d8dc',w:'url(#pw)',s:'#fff'};
+function lkwZeichen(x,y,nr,voll,warte){
+  return '<g transform="translate('+x.toFixed(1)+','+y.toFixed(1)+')"><rect x="-12.5" y="-8.5" width="25" height="17" rx="3" fill="'+(voll?'#1f2326':'#fff')+'" stroke="'+(warte?'#b3261e':'#1f2326')+'" stroke-width="'+(warte?2.2:1.4)+'"/>'+
+   '<text x="0" y="4.3" text-anchor="middle" font-size="12" font-weight="700" style="fill:'+(voll?'#fff':'#1f2326')+'">'+nr+'</text></g>';
+}
+function geraetZeichen(x,y,zustand,radlader){
+  /* Kettenbagger oder Radlader als einfaches Zeichen; zustand: 'l' laedt, 'w' wartet, '' ruht */
+  var arm=zustand==='w'?'M'+(x+6)+','+(y-8)+' L'+(x+18)+','+(y-16)+' L'+(x+26)+','+(y+8):'M'+(x+6)+','+(y-8)+' L'+(x+20)+','+(y-24)+' L'+(x+31)+','+(y-10);
+  var loeffel=zustand==='w'?'<path d="M'+(x+22)+','+(y+6)+' h9 l-2,7 h-6 z" fill="#1f2326"/>':'<path d="M'+(x+27)+','+(y-12)+' h9 l-2,7 h-6 z" fill="#1f2326"/>';
+  var unten=radlader?'<circle cx="'+(x-9)+'" cy="'+(y+12)+'" r="6" fill="#1f2326"/><circle cx="'+(x+9)+'" cy="'+(y+12)+'" r="6" fill="#1f2326"/>':'<rect x="'+(x-17)+'" y="'+(y+7)+'" width="34" height="9" rx="4.5" fill="#1f2326"/>';
+  return '<g>'+unten+'<rect x="'+(x-13)+'" y="'+(y-8)+'" width="24" height="15" rx="2" fill="#f29100" stroke="#1f2326" stroke-width="1.4"/><rect x="'+(x-9)+'" y="'+(y-19)+'" width="12" height="11" fill="#fff" stroke="#1f2326" stroke-width="1.4"/>'+
+    '<path d="'+arm+'" fill="none" stroke="#1f2326" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+loeffel+'</g>';
+}
+function zeichneStrecke(svg,P,m,t){
+  var W=340,xa=110,xb=262,yo=46,yu=96,ym=71,h='';
+  h+='<rect x="0" y="0" width="'+W+'" height="164" fill="#fff"/>';
+  h+='<line x1="'+xa+'" y1="'+yo+'" x2="'+xb+'" y2="'+yo+'" stroke="#d3d8dc" stroke-width="17" stroke-linecap="round"/><line x1="'+xa+'" y1="'+yu+'" x2="'+xb+'" y2="'+yu+'" stroke="#d3d8dc" stroke-width="17" stroke-linecap="round"/>';
+  h+='<text x="'+((xa+xb)/2)+'" y="'+(yo-15)+'" text-anchor="middle" font-size="12.5">beladen, '+m.vb+NB+'km/h →</text>';
+  h+='<text x="'+((xa+xb)/2)+'" y="'+(yu+24)+'" text-anchor="middle" font-size="12.5">← leer, '+m.vl+NB+'km/h</text>';
+  h+='<text x="'+((xa+xb)/2)+'" y="'+(ym+5)+'" text-anchor="middle" font-size="13" font-weight="700">'+z(m.s)+NB+'km</text>';
+  var lz=segBei(P.L,t),zust=(lz&&lz.a<=t+EPS&&t<lz.b-EPS)?lz.t:(t>=P.H-EPS&&lz?lz.t:'');
+  if(t<EPS)zust='';
+  h+=geraetZeichen(34,ym,zust,m.geraet==='Radlader');
+  h+='<text x="4" y="'+(yo-15)+'" font-size="12.5" font-weight="700" style="fill:'+(zust==='w'?'#b3261e':'#1f2326')+'">'+m.geraet+(zust==='w'?' wartet':zust==='l'?' lädt':'')+'</text>';
+  h+='<path d="M296,'+(ym+12)+' l17,-23 l19,23 z" fill="#d3d8dc" stroke="#1f2326" stroke-width="1.4"/><text x="'+(W-4)+'" y="'+(yo-15)+'" text-anchor="end" font-size="12.5" font-weight="700">'+m.ziel+'</text>';
+  var warter=[];
+  P.T.forEach(function(a,i){var g=segBei(a,t);if(g.t==='s'||g.t==='w')warter.push({i:i,a:g.a,t:g.t});});
+  warter.sort(function(p,q){return p.a-q.a||p.i-q.i;});
+  var rot=warter.some(function(w){return w.t==='w';});
+  P.T.forEach(function(a,i){
+    var g=segBei(a,t),f=g.b>g.a?Math.min(1,Math.max(0,(t-g.a)/(g.b-g.a))):1,x,y,voll=false,wa=false;
+    if(g.t==='l'){x=86;y=ym;voll=f>0.5;}
+    else if(g.t==='v'){x=xa+(xb-xa)*f;y=yo;voll=true;}
+    else if(g.t==='k'){x=xb+17;y=ym;voll=f<0.5;}
+    else if(g.t==='r'){x=xb-(xb-xa)*f;y=yu;}
+    else{var k=0;warter.forEach(function(w,j){if(w.i===i)k=j;});x=102+k*26;y=146;wa=g.t==='w';}
+    h+=lkwZeichen(x,y,i+1,voll,wa);
+  });
+  if(warter.length)h+='<text x="4" y="150" font-size="12.5" style="fill:'+(rot?'#b3261e':'#4a5057')+'">'+(rot?'warten:':'stehen bereit:')+'</text>';
+  svg.innerHTML=h;
+}
+function zeichnePlan(svg,P,m,t,svgL){
+  var N=P.N,LB=6,eng=document.documentElement.clientWidth<560,ppm=Math.max(eng?6:7,Math.min(14,(eng?560:900)/P.H)),RH=28,W=LB+P.H*ppm+14,Hh=(N+1)*RH+30,h=MUSTER,i;
+  svg.setAttribute('width',W);svg.setAttribute('height',Hh);svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  h+='<rect x="0" y="0" width="'+W+'" height="'+Hh+'" fill="#fff"/>';
+  for(i=0;i<=N;i++){h+='<line x1="0" y1="'+((i+1)*RH)+'" x2="'+(W-14)+'" y2="'+((i+1)*RH)+'" stroke="#d3d8dc"/>';}
+  var schritt=P.H>120?10:5;
+  for(var q=0;q<=P.H+EPS;q+=schritt){var xx=LB+q*ppm;h+='<line x1="'+xx+'" y1="0" x2="'+xx+'" y2="'+((N+1)*RH+4)+'" stroke="#eef0f2"/><text x="'+xx+'" y="'+((N+1)*RH+19)+'" text-anchor="'+(q?'middle':'start')+'" font-size="12">'+q+'</text>';}
+  function balken(g,row){
+    if(g.a>=t-EPS)return '';
+    var b=Math.min(g.b,t),x=LB+g.a*ppm,w=Math.max(0.6,(b-g.a)*ppm),y=row*RH+4,s='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+(RH-8)+'" fill="'+FARBE[g.t]+'" stroke="'+(g.t==='w'?'#b3261e':'#1f2326')+'" stroke-width="'+(g.t==='w'?1.6:.8)+'"'+(g.t==='s'?' stroke-dasharray="3 2"':'')+'/>';
+    if(g.t==='w'&&w>50)s+='<rect x="'+(x+w/2-23).toFixed(1)+'" y="'+(y+2)+'" width="46" height="'+(RH-12)+'" fill="#fff"/><text x="'+(x+w/2).toFixed(1)+'" y="'+(y+RH-13.5)+'" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b3261e">wartet</text>';
+    if(g.t==='l'&&g.n&&w>13)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+RH-13.5)+'" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">'+g.n+'</text>';
+    return s;
+  }
+  P.L.forEach(function(g){h+=balken(g,0);});
+  P.T.forEach(function(a,i){a.forEach(function(g){h+=balken(g,i+1);});});
+  if(t>EPS)h+='<line x1="'+(LB+t*ppm)+'" y1="0" x2="'+(LB+t*ppm)+'" y2="'+((N+1)*RH+4)+'" stroke="#f29100" stroke-width="2"/>';
+  svg.innerHTML=h;
+  if(svgL){
+    /* feste Spalte links: Name des Ladegeraets, darunter je Fahrzeug eine Zeile; bleibt stehen, wenn der Plan seitlich geschoben wird */
+    var lang=!eng,BL=lang?Math.max(m.geraet.length*8.2,(m.fz.length+3)*7.2)+14:Math.max(46,m.geraet.length*7.4+10),g='<rect x="0" y="0" width="'+BL+'" height="'+Hh+'" fill="#fff"/>';
+    svgL.setAttribute('width',BL);svgL.setAttribute('height',Hh);svgL.setAttribute('viewBox','0 0 '+BL+' '+Hh);
+    g+='<text x="5" y="'+(RH-9)+'" font-size="'+(lang?13:12)+'" font-weight="700">'+m.geraet+'</text>';
+    for(i=1;i<=N;i++){
+      if(lang)g+='<text x="5" y="'+(i*RH+RH-9)+'" font-size="13">'+m.fz+' '+i+'</text>';
+      else g+=lkwZeichen(BL/2,i*RH+RH/2,i,false,false);
+    }
+    for(i=0;i<=N;i++)g+='<line x1="0" y1="'+((i+1)*RH)+'" x2="'+BL+'" y2="'+((i+1)*RH)+'" stroke="#d3d8dc"/>';
+    g+='<text x="5" y="'+((N+1)*RH+19)+'" font-size="12">min</text>';
+    svgL.innerHTML=g;
+  }
+  return {x:LB+t*ppm,W:W};
+}
+function legende(m){
+  function k(f,t,extra){return '<span><svg width="22" height="12" aria-hidden="true">'+MUSTER+'<rect x="1" y="1" width="20" height="10" fill="'+f+'" stroke="#1f2326" stroke-width=".8"'+(extra||'')+'/></svg>'+t+'</span>';}
+  return '<div class="legende">'+k(FARBE.l,D.ui.leg_l)+k(FARBE.v,D.ui.leg_v)+k(FARBE.k,m.kipp)+k(FARBE.r,D.ui.leg_r)+k(FARBE.w,D.ui.leg_w)+k(FARBE.s,D.ui.leg_s,' stroke-dasharray="3 2"')+'</div>';
+}
+
+/* ---------- Bausteine: Hilfen, Eingaben ---------- */
+function hilfenHtml(id,liste){
+  var h='<div class="hilfen" data-h="'+id+'">';
+  liste.forEach(function(t,i){h+='<button type="button" class="hb" data-n="'+(i+1)+'" aria-expanded="false">'+D.ui.hilfe+' '+(i+1)+'</button>';});
+  liste.forEach(function(t,i){h+='<div class="hilfe" data-n="'+(i+1)+'" hidden><b>H'+(i+1)+':</b> '+t+'</div>';});
+  return h+'</div>';
+}
+function hilfenAn(root){
+  $$('.hilfen',root).forEach(function(box){
+    var id=box.dataset.h;
+    function zeig(){var n=S.h[id]||0;$$('.hb',box).forEach(function(b){var k=+b.dataset.n;b.disabled=k>n+1;b.setAttribute('aria-expanded',k<=n?'true':'false');});$$('.hilfe',box).forEach(function(d){d.hidden=+d.dataset.n>n;});
+      var l=$('[data-lsgzu="'+id+'"]',root);if(l)l.hidden=n<3;}
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.hb');if(!b||b.disabled)return;var k=+b.dataset.n;if(k>(S.h[id]||0)){S.h[id]=k;save();}zeig();});
+    zeig();
+  });
+}
+function eingHtml(id,def){
+  var h='<div class="eing" data-e="'+id+'">';
+  def.felder.forEach(function(f,i){h+='<label><input class="lf" inputmode="decimal" autocomplete="off" data-i="'+i+'" aria-label="'+f.e+'"> <span>'+f.e+'</span></label>';});
+  return h+'<button type="button" class="mini pr">'+D.ui.pruefen+'</button><div class="urt" role="status"></div><div class="weg" hidden></div></div>';
+}
+var EING={};
+function eingAn(root,id,def,nach){
+  var box=$('.eing[data-e="'+id+'"]',root);if(!box)return;EING[id]=def;
+  var ins=$$('.lf',box),urt=$('.urt',box),weg=$('.weg',box);
+  function passt(x,soll,tol){return Math.abs(x-qv(soll))<=(tol?qv(tol):0.011);}
+  function pruef(still){
+    var w=ins.map(function(i){return zahl(i.value);});
+    S.e[id]=ins.map(function(i){return i.value;});
+    if(w.some(function(v){return v===null;})){if(!still){urt.className='urt schlecht';urt.innerHTML=D.ui.leer;}save();return;}
+    var gut=w.map(function(v,i){return passt(v,def.felder[i].s);});
+    ins.forEach(function(inp,i){inp.className='lf '+(gut[i]?'gut':'schlecht');});
+    if(gut.every(Boolean)){urt.className='urt gut';urt.innerHTML=D.ui.richtig;if(def.lsg){weg.hidden=false;weg.innerHTML=def.lsg;}S.ok[id]=1;}
+    else{
+      var t=null;
+      (def.fehl||[]).some(function(f){var ok=f.w.every(function(v,i){return v===null||passt(w[i],v,f.tol);});if(ok){t=f.t;}return ok;});
+      urt.className='urt schlecht';urt.innerHTML=t||D.ui.falsch;weg.hidden=true;delete S.ok[id];
+    }
+    save();if(nach)nach();
+  }
+  $('.pr',box).addEventListener('click',function(){pruef(false);});
+  ins.forEach(function(i){i.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();pruef(false);}});});
+  if(S.e[id]){S.e[id].forEach(function(v,i){if(ins[i])ins[i].value=v;});if(S.e[id].some(function(v){return v!=='';}))pruef(true);}
+}
+function loesungKnopf(id,html){return '<p data-lsgzu="'+id+'" hidden><button type="button" class="mini" data-lsgb="'+id+'">'+D.ui.lsgzeigen+'</button></p><div class="lsg" data-lsg="'+id+'" hidden>'+html+'</div>';}
+function loesungAn(root){
+  $$('[data-lsgb]',root).forEach(function(b){var id=b.dataset.lsgb,l=$('[data-lsg="'+id+'"]',root);
+    function zeig(){l.hidden=!S.ls[id];b.textContent=S.ls[id]?D.ui.lsgzu:(b.dataset.txt||D.ui.lsgzeigen);}
+    b.addEventListener('click',function(){S.ls[id]=S.ls[id]?0:1;save();zeig();});zeig();});
+}
+
+/* ---------- Spielfeld: bestellen, vorhersagen, fahren, Bericht ---------- */
+function spielfeld(root,holM,key,nach){
+  var st={N:null,vor:null,P:null,t:0,phase:'b',lauf:null};
+  root.innerHTML='<div class="feld"><h4>'+D.ui.bestellen+'</h4><div class="stepper"><button type="button" class="mini" data-d="-1" aria-label="'+D.ui.weniger+'">−</button><output aria-live="polite"></output><button type="button" class="mini" data-d="1" aria-label="'+D.ui.mehr+'">+</button><span class="fzn"></span></div>'+
+    '<h4>'+D.ui.vorhersage+'</h4><div class="wahl vor"></div>'+
+    '<figure><svg class="strecke" viewBox="0 0 340 164" role="img" aria-label="'+D.ui.streckealt+'"></svg></figure>'+
+    '<div class="leiste"><button type="button" class="knopf dunkel" data-f="n"></button><button type="button" class="knopf" data-f="u">'+D.ui.umlauf+'</button><button type="button" class="knopf" data-f="b">'+D.ui.bericht+'</button></div>'+
+    '<p class="klein hin"></p>'+
+    '<div class="planrahmen"><svg class="planl" aria-hidden="true"></svg><div class="rollen"><svg class="plan" role="img" aria-label="'+D.ui.planalt+'"></svg></div></div><div class="leg"></div>'+
+    '<div class="zaehler" aria-live="off"></div>'+
+    '<div class="erg" role="status"></div>'+
+    '<div class="leiste"><button type="button" class="knopf gross" data-f="neu" hidden>'+D.ui.neu+'</button></div>'+
+    '<h4>'+D.ui.meine+'</h4><div class="tab"><table><thead></thead><tbody></tbody></table></div></div>';
+  var out=$('output',root),vor=$('.vor',root),sv=$('.strecke',root),pl=$('.plan',root),pll=$('.planl',root),rollen=$('.rollen',root),zae=$('.zaehler',root),erg=$('.erg',root);
+  function m(){return holM();}
+  function start(){var M=m();if(st.N===null)st.N=Math.max(1,Math.min(10,M.start||Math.ceil(qv(M.nerf)-EPS)-1));st.P=plan(M,st.N);st.t=0;st.vor=null;st.phase='b';erg.innerHTML='';mal();}
+  function mal(){
+    var M=m(),N=st.N,z0=stand(st.P,M,st.t),fr=st.phase==='f';
+    out.textContent=N;$('.fzn',root).textContent=M.fz;$('[data-f="n"]',root).textContent=D.ui.naechster+' '+M.fz;
+    $$('.stepper .mini',root).forEach(function(b){b.disabled=st.phase!=='b'||(+b.dataset.d<0?N<=1:N>=10);});
+    vor.innerHTML=[['B','Der '+M.geraet+' wartet.'],['L','Die '+M.fz+' warten.'],['0','Niemand wartet.']].map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(st.vor===o[0]?'an':'')+'"'+(st.phase==='b'?'':' disabled')+'>'+o[1]+'</button>';}).join('');
+    $$('[data-f]',root).forEach(function(b){var f=b.dataset.f;if(f==='neu'){b.hidden=st.phase!=='e';}else{b.disabled=!fr||!!st.lauf||(f!=='b'&&st.t>=st.P.H-EPS);}});
+    $('.hin',root).innerHTML=st.phase==='b'?D.ui.hin_b:(fr?D.ui.hin_f:'');
+    zeichneStrecke(sv,st.P,M,st.t);
+    var g=zeichnePlan(pl,st.P,M,st.t,pll);
+    if(fr||st.phase==='e'){var ziel=g.x-rollen.clientWidth*0.7;if(ziel>rollen.scrollLeft||st.t<EPS)rollen.scrollLeft=Math.max(0,ziel);}else rollen.scrollLeft=0;
+    $('.leg',root).innerHTML=legende(M);
+    zae.innerHTML='<div>'+D.ui.z_zeit+'<b>'+z(Q(Math.round(st.t*10),10),1)+NB+'min</b></div><div>'+D.ui.z_gel+' '+M.fz+'<b>'+z0.gel+'</b></div><div>'+D.ui.z_menge+'<b>'+z(Q(Math.round(z0.menge*10),10),1)+NB+'m³</b></div><div>'+D.ui.z_wl+' '+M.geraet+'<b>'+z(Q(Math.round(z0.wl*10),10),1)+NB+'min</b></div><div>'+D.ui.z_wf+' '+M.fz+'<b>'+z(Q(Math.round(z0.wf*10),10),1)+NB+'min</b></div>';
+    tabelle();
+  }
+  function tabelle(){
+    var M=m(),zl=(S.b[key]||[]).slice(),h='';
+    $('thead',root).innerHTML='<tr>'+(M.einst?'<th>'+D.ui.t_einst+'</th>':'')+'<th>'+M.fz+'</th><th>'+D.ui.t_wer+'</th><th>'+D.ui.t_wart+'</th><th>'+D.ui.t_leist+'</th><th>'+D.ui.t_zeit+'</th><th>'+D.ui.t_kosten+'</th></tr>';
+    zl.sort(function(a,b){return (a.p||'').localeCompare(b.p||'')||a.N-b.N;});
+    zl.forEach(function(r){var Mx=r.p?holM(r.p):M;h+='<tr>'+(M.einst?'<td>'+Mx.einst+'</td>':'')+'<td>'+r.N+'</td><td>'+wer(Mx,r.N)+'</td><td>'+wart(Mx,r.N)+'</td><td>'+z(lage(Mx,r.N).L,1)+NB+'m³/h</td><td>'+dauer(einsatz(Mx,r.N))+'</td><td>'+eur(kosten(Mx,r.N))+'</td></tr>';});
+    $('tbody',root).innerHTML=h||'<tr><td class="leer" colspan="'+(M.einst?7:6)+'">'+D.ui.t_leer+'</td></tr>';
+  }
+  function geheZu(ziel,dann){
+    ziel=Math.min(ziel,st.P.H);var von=st.t,dt=ziel-von;
+    if(dt<=EPS){if(dann)dann();return;}
+    if(RUHIG||window.__ohneAnimation){st.t=ziel;mal();if(dann)dann();return;}
+    var dauerMs=Math.max(450,Math.min(1600,300+dt*45)),t0=null;
+    function tick(ts){if(t0===null)t0=ts;var f=Math.min(1,(ts-t0)/dauerMs);st.t=von+dt*f;st.lauf=f<1?1:null;
+      zeichneStrecke(sv,st.P,m(),st.t);
+      if(f<1){var g=zeichnePlan(pl,st.P,m(),st.t,pll),zl=g.x-rollen.clientWidth*0.7;if(zl>rollen.scrollLeft)rollen.scrollLeft=zl;st.lauf=requestAnimationFrame(tick);}
+      else{st.t=ziel;st.lauf=null;mal();if(dann)dann();}}
+    st.lauf=requestAnimationFrame(tick);mal();
+  }
+  function ende(){
+    var M=m(),N=st.N,art=lage(M,N).art,tr=st.vor===art,T=D.B.rueck,txt;
+    function fall(s){return s.replace(/Das Ladegerät/g,'Der '+M.geraet).replace(/das Ladegerät/g,'der '+M.geraet).replace(/Lkw/g,M.fz);}
+    txt=tr?T.ok:fall(art==='B'?T.B:art==='L'?T.L:T.N);
+    st.phase='e';
+    erg.innerHTML='<div class="rueck '+(tr?'gut':'schlecht')+'"><p>'+txt+'</p><p><b>'+D.ui.berichttitel+'</b> '+bericht(M,N)+'</p></div>';
+    var zl=S.b[key]||(S.b[key]=[]),p=M.pk||'';
+    if(!zl.some(function(r){return r.N===N&&(r.p||'')===p;})){var r={N:N};if(p)r.p=p;zl.push(r);}
+    save();mal();if(nach)nach();
+  }
+  root.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.d&&st.phase==='b'){st.N=Math.max(1,Math.min(10,st.N+ +b.dataset.d));st.P=plan(m(),st.N);mal();}
+    else if(b.dataset.v&&st.phase==='b'){st.vor=b.dataset.v;st.phase='f';mal();}
+    else if(b.dataset.f==='n'){var nx=st.P.ev.filter(function(v){return v>st.t+EPS;})[0];geheZu(nx);}
+    else if(b.dataset.f==='u'){geheZu((Math.floor(st.t/st.P.cyc+EPS)+1)*st.P.cyc);}
+    else if(b.dataset.f==='b'){geheZu(st.P.H,ende);}
+    else if(b.dataset.f==='neu'){start();}
+  });
+  window.addEventListener('resize',function(){if(!st.lauf&&root.offsetParent!==null)mal();});
+  start();
+  return {neu:function(){st.N=null;if(st.lauf){cancelAnimationFrame(st.lauf);st.lauf=null;}start();},tabelle:tabelle};
+}
+
+/* ---------- Start ---------- */
+function bauStart(){
+  var s=$('#start'),h='<h1>'+D.ui.titel+'</h1><p class="st">'+D.ui.unter+'</p><div class="nachricht"><p class="leit">'+D.ui.leit+'</p><p>'+D.B.intro+'</p></div><div class="weg3">';
+  [['teil-a','A',D.A.marke,D.A.name,'★★'],['teil-b','B',D.B.marke,D.B.name,'★★★'],['teil-c','C',D.C.marke,D.C.name,D.ui.schnell]].forEach(function(t){
+    h+='<a class="wk" href="#'+t[0]+'"><span><b>'+D.ui.teil+' '+t[1]+': '+t[3]+'</b><span><span class="zmarke">'+t[2]+'</span> <span class="st">'+t[4]+'</span></span></span><i data-fertig="'+t[1]+'"></i></a>';});
+  h+='</div><details class="merk"><summary>'+D.ui.formeln+'</summary><ul>'+D.formeln.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul><p>'+D.B.formeln+'</p></details>';
+  h+='<h3>'+D.schluss.mit_t+'</h3><ul>'+D.schluss.mit.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  h+='<h3>'+D.schluss.kann_t+'</h3><ul class="kl">'+D.schluss.kann.map(function(t,i){return '<li><label><input type="checkbox" data-k="'+i+'"'+(S.k[i]?' checked':'')+'><span>'+t+'</span></label></li>';}).join('')+'</ul>';
+  h+='<h3>'+D.schluss.wort_t+'</h3><dl class="wliste">'+D.schluss.wort.map(function(w){return '<div><dt>'+w[0]+'</dt><dd>'+w[1]+'</dd></div>';}).join('')+'</dl>';
+  h+='<div class="rs"><p>'+D.ui.speicher+'</p><button type="button" class="rsb">'+D.ui.reset+'</button><div class="rsf" hidden><p>'+D.ui.resetfrage+'</p><button type="button" class="knopf rsja">'+D.ui.resetja+'</button><button type="button" class="knopf rsnein">'+D.ui.resetnein+'</button></div></div>';
+  s.innerHTML=h;
+  s.addEventListener('change',function(ev){var c=ev.target;if(c.dataset&&c.dataset.k!==undefined){S.k[c.dataset.k]=c.checked?1:0;save();}});
+  $('.rsb',s).addEventListener('click',function(){$('.rsf',s).hidden=false;});
+  $('.rsnein',s).addEventListener('click',function(){$('.rsf',s).hidden=true;});
+  $('.rsja',s).addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.hash='#start';location.reload();});
+  fertigZeigen();
+}
+function fertigZeigen(){
+  var nB=D.B.faelle.filter(function(f){return fallFertig(f);}).length;
+  var e=$('[data-fertig="B"]');if(e)e.textContent=nB?nB+' '+D.ui.von+' '+D.B.faelle.length+' ✓':'';
+  var nA=D.A.auftraege.filter(function(a){return a.felder&&S.ok['A'+a.nr];}).length,gA=D.A.auftraege.filter(function(a){return a.felder;}).length;
+  e=$('[data-fertig="A"]');if(e)e.textContent=nA?nA+' '+D.ui.von+' '+gA+' ✓':'';
+  $$('.fallwahl button').forEach(function(b){var f=D.B.faelle[+b.dataset.fall-1];b.classList.toggle('fertig',fallFertig(f));$('small',b).textContent=f.titel+(fallFertig(f)?' ✓':'');});
+}
+
+/* ---------- Teil A ---------- */
+function bauA(){
+  var s=$('#teil-a'),A=D.A,st={VL:0,t:5,VM:0,lauf:null,n:0,fertig:false};
+  var h='<h2><span class="zmarke">'+A.marke+'</span> '+D.ui.teil+' A: '+A.name+' <span class="st">★★</span></h2><p>'+A.intro+'</p><div class="feld">';
+  h+='<p class="rl">'+A.regler[0]+'</p><div class="wahl" data-r="VL">'+A.loeffel.map(function(v,i){return '<button type="button" data-i="'+i+'">'+z(v)+NB+'m³</button>';}).join('')+'</div>';
+  h+='<p class="rl">'+A.regler[1]+'</p><div class="wahl" data-r="t">'+A.takt.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v+NB+'s</button>';}).join('')+'</div>';
+  h+='<p class="rl">'+A.regler[2]+'</p><div class="wahl" data-r="VM">'+A.mulde.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v+NB+'m³</button>';}).join('')+'</div>';
+  h+='<p>'+A.anzeige+'</p><div class="leiste"><button type="button" class="knopf gross" id="laden">'+D.ui.laden+'</button><span class="zs" aria-live="polite"></span></div>';
+  h+='<figure><svg class="lade" viewBox="0 0 360 130" role="img" aria-label="'+D.ui.ladealt+'"></svg></figure><div class="anz"></div><div class="erg" role="status"></div></div>';
+  A.auftraege.forEach(function(a){
+    h+='<div class="karte"><header>'+D.ui.auftrag+' '+a.nr+'</header><div class="text"><p>'+a.text+'</p>';
+    if(a.felder)h+=eingHtml('A'+a.nr,a);
+    else h+='<p><i>'+D.ui.heft+'</i></p><p><button type="button" class="mini" data-lsgb="A'+a.nr+'" data-txt="'+D.ui.beispiel+'">'+D.ui.beispiel+'</button></p><div class="lsg" data-lsg="A'+a.nr+'" hidden>'+a.lsg+'</div>';
+    h+='</div></div>';
+  });
+  h+='<div class="karte schnell"><header>'+D.ui.schnell+' <span class="st">★★★ +</span></header><div class="text"><p>'+A.schnell.text+'</p><p><i>'+D.ui.heft+'</i></p><p class="gef" role="status"></p><p><button type="button" class="mini" data-lsgb="AS" data-txt="'+D.ui.lsgzeigen+'">'+D.ui.lsgzeigen+'</button></p><div class="lsg" data-lsg="AS" hidden>'+A.schnell.lsg+'</div></div></div>';
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('A',A.hilfen);
+  s.innerHTML=h;
+  var svg=$('.lade',s),anz=$('.anz',s),zs=$('.zs',s);
+  function wert(){return lade(A.loeffel[st.VL],A.takt[st.t],A.mulde[st.VM]);}
+  function mal(){
+    var L=wert(),VM=A.mulde[st.VM],VLv=qv(A.loeffel[st.VL]),gel=Math.min(VM,st.n*VLv),f=gel/VM,hh='';
+    $$('.wahl',s).forEach(function(w){var r=w.dataset.r;$$('button',w).forEach(function(b){b.classList.toggle('an',+b.dataset.i===st[r]);b.disabled=!!st.lauf;});});
+    $('#laden',s).disabled=!!st.lauf;
+    hh+='<rect width="360" height="130" fill="#fff"/><line x1="0" y1="112" x2="360" y2="112" stroke="#1f2326" stroke-width="1.5"/>';
+    hh+=geraetZeichen(70,94,st.lauf?'l':'',false).replace(/<g>/,'<g transform="translate(-74,-99) scale(2.05)">');
+    /* Lkw von der Seite: Mulde fuellt sich */
+    hh+='<rect x="196" y="52" width="104" height="44" fill="#fff" stroke="#1f2326" stroke-width="2"/><rect x="197" y="'+(95-42*f).toFixed(1)+'" width="102" height="'+(42*f).toFixed(1)+'" fill="#6b7279"/>';
+    hh+='<rect x="304" y="62" width="34" height="34" rx="3" fill="#fff" stroke="#1f2326" stroke-width="2"/><rect x="312" y="67" width="20" height="12" fill="#d3d8dc" stroke="#1f2326"/><circle cx="222" cy="104" r="9" fill="#1f2326"/><circle cx="276" cy="104" r="9" fill="#1f2326"/><circle cx="322" cy="104" r="9" fill="#1f2326"/>';
+    hh+='<text x="248" y="44" text-anchor="middle" font-size="12" font-weight="700">'+z(Q(Math.round(gel*100),100))+NB+'m³ '+D.ui.von+' '+VM+NB+'m³</text>';
+    svg.innerHTML=hh;
+    zs.textContent=(st.lauf||st.fertig)?D.ui.ladespiel+' '+st.n+(st.fertig?'':' …'):'';
+    if(st.fertig){
+      anz.innerHTML='<div>'+D.ui.a_sp+'<b>'+z(L.sp)+'</b></div><div>'+D.ui.a_q+'<b>'+z(L.Q)+NB+'m³/h</b></div><div>'+D.ui.a_n+'<b>'+L.n+'</b></div><div>'+D.ui.a_zeit+'<b>'+z(Q(L.sek))+NB+'s = '+z(L.min,2)+NB+'min</b></div>';
+    }else anz.innerHTML='';
+  }
+  function fertig(){
+    st.fertig=true;st.lauf=null;var L=wert(),VM=A.mulde[st.VM];
+    if(VM===20&&L.sek<=240){var k=st.VL+'|'+st.t;if(S.af.indexOf(k)<0){S.af.push(k);save();}}
+    schnellZeigen();mal();
+  }
+  function schnellZeigen(){$('.gef',s).innerHTML=S.af.length?(S.af.length>=2?D.ui.gef2:D.ui.gef1):'';}
+  $('#laden',s).addEventListener('click',function(){
+    var L=wert();st.n=0;st.fertig=false;
+    if(RUHIG||window.__ohneAnimation){st.n=L.n;fertig();return;}
+    st.lauf=setInterval(function(){st.n++;if(st.n>=L.n){clearInterval(st.lauf);fertig();}else mal();},Math.max(140,Math.min(420,2600/L.n)));mal();
+  });
+  s.addEventListener('click',function(ev){var b=ev.target.closest('.wahl[data-r] button');if(!b||b.disabled)return;st[b.parentNode.dataset.r]=+b.dataset.i;st.n=0;st.fertig=false;mal();});
+  A.auftraege.forEach(function(a){if(a.felder)eingAn(s,'A'+a.nr,a,fertigZeigen);});
+  hilfenAn(s);loesungAn(s);schnellZeigen();mal();
+}
+
+/* ---------- Teil B ---------- */
+function fallFertig(f){var id='B'+f.nr;return f.teile.every(function(t){return S.ok[id+t.k];})&&(S.b[id]||[]).length>=2&&!!S.heft[id];}
+function bauB(){
+  var s=$('#teil-b'),B=D.B;
+  var h='<h2><span class="zmarke">'+B.marke+'</span> '+D.ui.teil+' B: '+B.name+' <span class="st">★★★</span></h2><p>'+B.intro+'</p>';
+  h+='<details class="merk"><summary>'+B.so+'</summary><ol>'+B.schritte.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol><p>'+B.geschafft+'</p><p>'+B.formeln+'</p></details>';
+  h+='<div class="fallwahl">'+B.faelle.map(function(f){return '<button type="button" data-fall="'+f.nr+'"><b>'+D.ui.fall+' '+f.nr+'</b><small></small></button>';}).join('')+'</div><div id="fall"></div>';
+  s.innerHTML=h;
+  s.addEventListener('click',function(ev){var b=ev.target.closest('.fallwahl button');if(!b)return;S.fall=+b.dataset.fall;save();zeigFall();});
+  zeigFall();
+}
+function zeigFall(){
+  var s=$('#teil-b'),f=D.B.faelle[(S.fall||1)-1]||D.B.faelle[0],id='B'+f.nr,M=modell(f.p),box=$('#fall',s);
+  $$('.fallwahl button',s).forEach(function(b){b.classList.toggle('an',+b.dataset.fall===f.nr);});
+  var h='<h3>'+D.ui.fall+' '+f.nr+': '+f.titel+'</h3><p>'+f.sit+'</p><div class="angaben"><b>'+D.ui.angaben+'</b><ul>'+f.angaben.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul></div>';
+  if(f.geg)h+='<p>'+f.geg+'</p>';
+  h+='<h4>'+D.ui.s1+'</h4><ol class="teile">'+f.teile.map(function(t){return '<li><b>'+t.k+')</b><div><p>'+t.text+'</p>'+eingHtml(id+t.k,t)+'</div></li>';}).join('')+'</ol>';
+  h+=hilfenHtml(id,D.B.hilfen)+loesungKnopf(id,f.teile.map(function(t){return '<p><b>'+t.k+')</b> '+t.lsg+'</p>';}).join(''));
+  h+='<h4>'+D.ui.s26+'</h4><p>'+f.fahren+'</p><div class="spiel"></div>';
+  h+='<h4>'+D.ui.s7+'</h4><p>'+f.entscheid+'</p><label class="heft"><input type="checkbox" class="hk"'+(S.heft[id]?' checked':'')+'><span>'+D.ui.heftsteht+'</span></label><div class="fehlt rueck" role="status" hidden></div><div class="lsg muster" hidden><p><b>'+D.ui.beispiel+':</b> '+f.muster+'</p></div>';
+  box.innerHTML=h;
+  function pruefFertig(){
+    var rech=f.teile.every(function(t){return S.ok[id+t.k];}),nb=(S.b[id]||[]).length,fe=$('.fehlt',box),mu=$('.muster',box),li=[];
+    if(S.heft[id]){if(!rech)li.push(D.ui.fehlt_r);if(nb<2)li.push(nb?D.ui.fehlt_b1:D.ui.fehlt_b2);}
+    fe.hidden=!li.length;fe.innerHTML=li.length?'<p>'+D.ui.fehlt+'</p><ul>'+li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'';
+    mu.hidden=!fallFertig(f);fertigZeigen();
+  }
+  f.teile.forEach(function(t){eingAn(box,id+t.k,t,pruefFertig);});
+  hilfenAn(box);loesungAn(box);
+  spielfeld($('.spiel',box),function(){return M;},id,pruefFertig);
+  $('.hk',box).addEventListener('change',function(ev){S.heft[id]=ev.target.checked?1:0;save();pruefFertig();});
+  pruefFertig();
+}
+
+/* ---------- Teil C ---------- */
+function bauC(){
+  var s=$('#teil-c'),C=D.C,st={vb:C.start.vb,tK:C.start.tK,s2:C.start.s2},feld=null;
+  function mC(pk){
+    var a=pk?pk.split('|').map(Number):[st.vb,st.tK,st.s2],p={};for(var k in C.p)p[k]=C.p[k];
+    p.vb=a[0];p.tK=a[1];p.s=[a[2],2];var M=modell(p);M.pk=a.join('|');M.start=6;
+    M.einst=a[0]+NB+'km/h; '+a[1]+NB+'min; '+z(Q(a[2],2))+NB+'km';return M;
+  }
+  var h='<h2><span class="zmarke">'+C.marke+'</span> '+D.ui.teil+' C: '+C.name+' <span class="st">★★★ +</span></h2><p>'+C.intro+'</p>';
+  C.st.forEach(function(x,i){
+    h+='<div class="karte schnell"><header>'+D.ui.stoerung+' '+(i+1)+': '+x.titel+'</header><div class="text"><p>'+x.sit+'</p><ol class="teile">';
+    x.teile.forEach(function(t){
+      var id='C'+(i+1)+t.k;
+      h+='<li><b>'+t.k+')</b><div><p>'+t.text+'</p>';
+      if(t.felder)h+=eingHtml(id,t);
+      else if(t.wahl)h+='<div class="wahl" data-w="'+id+'">'+t.wahl.map(function(o){return '<button type="button" data-o="'+o+'">'+o+'</button>';}).join('')+'</div><div class="urt" data-wu="'+id+'" role="status"></div>';
+      else if(t.heft)h+='<p><i>'+D.ui.heft+'</i></p><p><button type="button" class="mini" data-lsgb="'+id+'" data-txt="'+D.ui.beispiel+'">'+D.ui.beispiel+'</button></p><div class="lsg" data-lsg="'+id+'" hidden>'+t.lsg+'</div>';
+      else h+='<p><button type="button" class="mini" data-zum="1">'+D.ui.zum+'</button> <button type="button" class="mini" data-lsgb="'+id+'" data-txt="'+D.ui.lsgzeigen+'">'+D.ui.lsgzeigen+'</button></p><div class="lsg" data-lsg="'+id+'" hidden>'+t.lsg+'</div>';
+      h+='</div></li>';
+    });
+    h+='</ol></div></div>';
+  });
+  h+='<h3>'+D.ui.hilfen+'</h3>'+hilfenHtml('C',C.hilfen);
+  h+='<h3>'+D.ui.cspiel+'</h3><div class="feld" id="creg"><p class="rl">'+C.regler[0]+'</p><div class="wahl" data-r="vb">'+C.vb.map(function(v){return '<button type="button" data-x="'+v+'">'+v+NB+'km/h</button>';}).join('')+'</div>'+
+     '<p class="rl">'+C.regler[1]+'</p><div class="wahl" data-r="tK">'+C.tK.map(function(v){return '<button type="button" data-x="'+v+'">'+v+NB+'min</button>';}).join('')+'</div>'+
+     '<p class="rl">'+C.regler[2]+'</p><div class="stepper"><button type="button" class="mini" data-ds="-1" aria-label="'+D.ui.kuerzer+'">−</button><output id="cs"></output><button type="button" class="mini" data-ds="1" aria-label="'+D.ui.laenger+'">+</button></div>'+
+     '</div><div class="spiel" id="cspiel"></div>';
+  s.innerHTML=h;
+  function reg(){
+    $$('#creg .wahl',s).forEach(function(w){$$('button',w).forEach(function(b){b.classList.toggle('an',+b.dataset.x===st[w.dataset.r]);});});
+    $('#cs',s).textContent=z(Q(st.s2,2))+NB+'km';
+    $$('[data-ds]',s).forEach(function(b){b.disabled=+b.dataset.ds<0?st.s2<=C.smin:st.s2>=C.smax;});
+  }
+  s.addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.x&&b.parentNode.dataset.r){st[b.parentNode.dataset.r]=+b.dataset.x;reg();feld.neu();}
+    else if(b.dataset.ds){st.s2=Math.max(C.smin,Math.min(C.smax,st.s2+ +b.dataset.ds));reg();feld.neu();}
+    else if(b.dataset.zum){$('#creg',s).scrollIntoView({block:'start'});}
+    else if(b.dataset.o){var w=b.parentNode,id=w.dataset.w,t=wahlDef[id],ok=b.dataset.o===t.richtig,u=$('[data-wu="'+id+'"]',s);
+      $$('button',w).forEach(function(x){x.className=x===b?(ok?'richtig':'falsch'):'';});u.className='urt '+(ok?'gut':'schlecht');u.innerHTML=ok?D.ui.richtig+' '+t.lsg:D.ui.falsch;if(ok)S.ok[id]=1;else delete S.ok[id];save();}
+  });
+  var wahlDef={};
+  C.st.forEach(function(x,i){x.teile.forEach(function(t){var id='C'+(i+1)+t.k;if(t.felder)eingAn(s,id,t);if(t.wahl)wahlDef[id]=t;});});
+  hilfenAn(s);loesungAn(s);
+  feld=spielfeld($('#cspiel',s),mC,'C');reg();
+}
+
+/* ---------- Bereiche umschalten ---------- */
+var gebaut={};
+function zeig(){
+  var id=(location.hash||'#start').slice(1);if(['start','teil-a','teil-b','teil-c'].indexOf(id)<0)id='start';
+  $$('main>section').forEach(function(x){x.hidden=x.id!==id;});
+  $$('.tabs a').forEach(function(a){a.classList.toggle('an',a.dataset.t===id);});
+  if(!gebaut[id]){gebaut[id]=1;({start:bauStart,'teil-a':bauA,'teil-b':bauB,'teil-c':bauC})[id]();}
+  if(id==='start')fertigZeigen();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',zeig);
+window.SPIEL={modell:modell,lage:lage,bericht:bericht,wer:wer,wart:wart,einsatz:einsatz,kosten:kosten,lade:lade,plan:plan,stand:stand,z:z,eur:eur,dauer:dauer,D:D,Q:Q};
+zeig();
+})();
+</script>
+</body>
+</html>
