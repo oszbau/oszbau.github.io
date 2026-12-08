@@ -13,7 +13,7 @@
 [hidden]{display:none!important}
 html{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--a);background:#fff;-webkit-text-size-adjust:100%}
 body{margin:0;padding:0 0 5.6rem}
-.kopf{background:var(--a);padding:.7rem 1rem;position:sticky;top:0;z-index:5}
+.kopf{background:var(--k);padding:.7rem 1rem;position:sticky;top:0;z-index:5}
 .kopf a{color:#fff;text-decoration:none;font-weight:700}
 main{max-width:46rem;margin:0 auto;padding:1rem}
 main>section{scroll-margin-top:6rem}
@@ -22,28 +22,28 @@ h2{font-size:1.35rem;line-height:1.25;margin:.4rem 0 1rem;display:flex;gap:.7rem
 h3{font-size:1rem;letter-spacing:.06em;margin:1.6rem 0 .6rem;color:var(--t);text-transform:uppercase}
 h4{margin:.9rem 0 .4rem;font-size:1.05rem}
 p{margin:.5rem 0}
-.zmarke{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .5rem;font-size:.95rem;letter-spacing:.05em;font-weight:700}
-.st{color:var(--o);letter-spacing:.1em;font-weight:700;font-size:1rem}
+.zmarke{display:inline-block;background:var(--k);color:#fff;border-radius:.3rem;padding:.05rem .5rem;font-size:.95rem;letter-spacing:.05em;font-weight:700}
+.st{color:var(--od);letter-spacing:.1em;font-weight:700;font-size:1rem}
 .leit{font-weight:700;font-size:1.1rem}
 .nachricht{border-left:6px solid var(--o);background:var(--g);border-radius:0 .8rem .8rem 0;padding:.6rem .9rem;margin:0 0 1rem}
 .karte{border:1px solid var(--l);border-radius:.8rem;margin:0 0 .9rem;overflow:hidden;background:#fff;scroll-margin-top:4rem}
 .karte>header{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--g);flex-wrap:wrap;font-weight:700}
 .karte.schnell{border:2px solid var(--o)}
-.karte.schnell>header{background:#fff3dc}
+.karte.schnell>header{background:var(--oh)}
 .text{padding:.6rem .8rem .7rem}
 button{font:inherit;cursor:pointer;color:var(--a)}
 .knopf,.hb,.wahl button,.mini{border:1px solid var(--a);background:#fff;color:var(--a);border-radius:.6rem;padding:.55rem .8rem;min-height:2.75rem}
 .knopf{font-weight:700;text-decoration:none;display:inline-block}
-.knopf.dunkel{background:var(--a);color:#fff}
+.knopf.dunkel{background:var(--k);border-color:var(--k);color:#fff}
 .knopf.gross{background:var(--o);border-color:var(--o)}
 .knopf[disabled],.hb[disabled],.mini[disabled],.wahl button[disabled]{opacity:.4;cursor:default}
-.hb[aria-expanded=true]{background:var(--a);color:#fff}
+.hb[aria-expanded=true]{background:var(--k);border-color:var(--k);color:#fff}
 .hilfen{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
 .hilfe{flex-basis:100%;background:var(--g);border-radius:.6rem;padding:.6rem .8rem}
 .lsg{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--r);color:var(--r)}
 .lsg p{margin:.3rem 0}
 .angaben{border:2px solid var(--a);border-radius:.8rem;margin:.6rem 0 .9rem;padding:.5rem .8rem .6rem;background:#fff}
-.angaben>b{display:inline-block;background:var(--a);color:#fff;border-radius:.3rem;padding:.05rem .45rem;font-size:.95rem;letter-spacing:.05em;margin-bottom:.3rem}
+.angaben>b{display:inline-block;background:var(--k);color:#fff;border-radius:.3rem;padding:.05rem .45rem;font-size:.95rem;letter-spacing:.05em;margin-bottom:.3rem}
 .angaben ul{list-style:none;margin:0;padding:0}
 .angaben li{border-top:1px solid var(--l);padding:.25rem 0}
 .merk{border:1px solid var(--l);border-radius:.8rem;background:var(--g);margin:1rem 0;padding:.2rem .9rem}
@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer;color:var(--a)}
 .merk ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
 .wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
 .wahl button{min-height:2.6rem;padding:.35rem .7rem}
-.wahl button.an{background:var(--a);color:#fff}
+.wahl button.an{background:var(--k);border-color:var(--k);color:#fff}
 .wahl button.richtig{background:#e3f1e5;border-color:var(--gr);color:var(--gr);font-weight:700}
 .wahl button.falsch{background:#fbe9e7;border-color:var(--r);color:var(--r)}
 .rl{font-weight:600;margin:.5rem 0 .1rem}
@@ -102,7 +102,7 @@ td.leer{color:var(--t)}
 input[type=checkbox]{width:1.5rem;height:1.5rem;accent-color:var(--gr);flex:none;margin:.1rem 0 0}
 .fallwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0 1rem}
 .fallwahl button{text-align:left;border:1px solid var(--a);background:#fff;border-radius:.6rem;padding:.5rem .7rem;min-height:3.2rem;line-height:1.25}
-.fallwahl button.an{background:var(--a);color:#fff}
+.fallwahl button.an{background:var(--k);border-color:var(--k);color:#fff}
 .fallwahl button.fertig{border-color:var(--gr);border-width:2px}
 .fallwahl button small{display:block;font-size:.9rem}
 .weg3{display:grid;gap:.5rem;margin:.8rem 0}
@@ -123,9 +123,9 @@ input[type=checkbox]{width:1.5rem;height:1.5rem;accent-color:var(--gr);flex:none
 .rsf .rsja{border-color:var(--r);color:var(--r)}
 .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;background:#fff;border-top:1px solid var(--l);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{display:grid;place-items:center;text-align:center;padding:.6rem .1rem;text-decoration:none;color:var(--t);font-weight:600;font-size:.95rem;line-height:1.15;border-top:4px solid transparent}
-.tabs a.an{color:var(--a);border-top-color:var(--o)}
+.tabs a.an{color:var(--a);border-top-color:var(--od)}
 @media (max-width:30rem){.tabs a{font-size:.85rem}}
-:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+:focus-visible{outline:3px solid var(--od);outline-offset:2px}
 @media print{.tabs,.kopf{display:none}main>section{display:block!important}}
 .klein{font-size:.92rem;color:var(--t)}
 .merk{padding:.4rem .9rem}
@@ -157,10 +157,19 @@ ol.so li{margin:.25rem 0}
 .wahl button{min-width:2.75rem}
 .eing label span:first-child{font-weight:600}
 .leit{margin:.2rem 0 .6rem}
+/* FARBDESIGN Mathematik: Tintenblau mit Himmelblau. Quelle: BGF_Farbdesign-je-Lernfeld.md; erzeugt mit einbau.py ma; nicht von Hand ändern */
+:root{--k:#0e3685;--o:#9ebdff;--od:#47619c;--oh:#e9f0ff;--g:#eef1f6;--l:#d0d5de;--t:#49505c;--mk:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22 opacity=%22.2%22%3E%3Cpath d=%22M0 .5H20M.5 0V20%22 stroke=%22%23ffffff%22 stroke-width=%221%22/%3E%3C/svg%3E");--mr:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22 opacity=%22.1%22%3E%3Cpath d=%22M0 .5H20M.5 0V20%22 stroke=%22%230e3685%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+.kopf::after{content:"";position:absolute;z-index:-1;inset:0 0 0 55%;background-image:var(--mk);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
+.kopf a{display:inline-flex;align-items:center;gap:.55rem;max-width:55%}
+.kopf .lfz{flex:none;width:1.5rem;height:1.5rem;color:var(--o)}
+@media (max-width:34rem){.kopf::after{inset:0 0 0 84%}.kopf a{max-width:84%}}
+@media (min-width:52rem){body{background-color:var(--g);background-image:var(--mr)}main{background:#fff;min-height:100vh}}
+@media print{body{background:none}.kopf::after{display:none}}
+/* /FARBDESIGN */
 </style>
 </head>
 <body>
-<header class="kopf"><a href="#start">Fehler im Rechenweg</a></header>
+<header class="kopf"><a href="#start"><svg class="lfz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4.5L19.5 20z"/><path d="M4 16h4v4M8.2 14.2v2M11 12.4v2"/></svg><span>Fehler im Rechenweg</span></a></header>
 <main>
 <section id="start"></section>
 <section id="teil-a" hidden></section>
